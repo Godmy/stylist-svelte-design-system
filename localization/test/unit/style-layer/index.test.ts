@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import postcss from 'postcss';
+import { parse } from 'svelte/compiler';
 import { HTML_LAYER_ORDER } from '$stylist/html/const/array/html-layer-order';
 
 // Localization components sit over the html skin: the canonical layer order, zero-specificity
@@ -14,20 +14,38 @@ const sources = import.meta.glob<string>('../../../component/*/*/index.svelte', 
 const entries = Object.entries(sources)
 	.map(([path, source]) => ({
 		family: path.replace('../../../component/', '').replace('/index.svelte', ''),
+		source,
 		css: source.includes('<style>')
 			? source.slice(source.indexOf('<style>'), source.indexOf('</style>'))
 			: null
 	}))
-	.filter((entry): entry is { family: string; css: string } => entry.css !== null);
+	.filter((entry): entry is { family: string; source: string; css: string } => entry.css !== null);
 
-/** Parse complete selectors, including multiline :where(), without treating keyframes as rules. */
-function selectors(css: string): string[] {
+/** Complete selectors from the Svelte compiler's CSS AST: multiline :where() stays whole,
+ * Svelte's `:global { }` block is a wrapper, not a selector, and keyframe steps are not rules. */
+function selectors(source: string): string[] {
+	type CssNode = {
+		type: string;
+		name?: string;
+		prelude?: unknown;
+		block?: { children: CssNode[] };
+	};
 	const result: string[] = [];
-	postcss.parse(css.replace(/^<style>/, '')).walkRules((rule) => {
-		if (rule.selector === ':global') return;
-		if (rule.parent?.type === 'atrule' && rule.parent.name.endsWith('keyframes')) return;
-		result.push(...rule.selectors);
-	});
+	const walk = (nodes: CssNode[] = []) => {
+		for (const node of nodes) {
+			if (node.type === 'Atrule') {
+				if (!node.name?.endsWith('keyframes')) walk(node.block?.children);
+				continue;
+			}
+			if (node.type !== 'Rule') continue;
+			const list = (node.prelude as { children: { start: number; end: number }[] }).children.map(
+				(selector) => source.slice(selector.start, selector.end)
+			);
+			if (list.join() !== ':global') result.push(...list);
+			walk(node.block?.children);
+		}
+	};
+	walk((parse(source, { modern: true }).css?.children ?? []) as CssNode[]);
 	return result;
 }
 
@@ -52,8 +70,10 @@ describe('localization style layer', () => {
 		}
 	);
 
-	it.each(entries)('$family uses zero-specificity selectors', ({ css }) => {
-		for (const selector of selectors(css)) expect(selector).toMatch(/^:where\(/);
+	it.each(entries)('$family uses zero-specificity selectors', ({ source }) => {
+		const list = selectors(source);
+		expect(list.length).toBeGreaterThan(0);
+		for (const selector of list) expect(selector).toMatch(/^:where\(/);
 	});
 
 	it.each(entries)('$family leaves the font family and body line height to the skin', ({ css }) => {

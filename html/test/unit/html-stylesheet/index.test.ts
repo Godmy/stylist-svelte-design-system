@@ -1,5 +1,4 @@
 import { transform } from 'lightningcss';
-import postcss from 'postcss';
 import { describe, expect, it } from 'vitest';
 import { ManagerThemeCSS } from '$stylist/theme/class/manager/theme-css';
 import { THEME_MODE_LIGHT } from '$stylist/theme/const/record/theme-mode-light';
@@ -49,19 +48,29 @@ describe('html skin', () => {
 	});
 
 	it('parses as CSS inside one cascade layer', () => {
-		const root = postcss.parse(css);
-		expect(root.nodes).toHaveLength(2);
-		expect(root.first).toMatchObject({
-			type: 'atrule',
-			name: 'layer',
-			params: HTML_LAYER_ORDER.join(', ')
-		});
-		expect(root.last).toMatchObject({ type: 'atrule', name: 'layer', params: 'html' });
-		let count = 0;
-		root.walkRules(() => {
-			count++;
-		});
-		expect(count).toBe(rules.length);
+		// The browser CSSOM of the jsdom test environment: a dropped rule would change the count.
+		const style = document.createElement('style');
+		style.textContent = css;
+		document.head.append(style);
+		try {
+			const top = [...style.sheet!.cssRules];
+			expect(top).toHaveLength(2);
+			expect(top[0]).toBeInstanceOf(CSSLayerStatementRule);
+			expect([...(top[0] as CSSLayerStatementRule).nameList]).toEqual([...HTML_LAYER_ORDER]);
+			expect(top[1]).toBeInstanceOf(CSSLayerBlockRule);
+			expect((top[1] as CSSLayerBlockRule).name).toBe('html');
+			const count = (list: CSSRuleList): number =>
+				[...list].reduce(
+					(sum, rule) =>
+						sum +
+						(rule instanceof CSSStyleRule ? 1 : 0) +
+						('cssRules' in rule ? count((rule as CSSGroupingRule).cssRules) : 0),
+					0
+				);
+			expect(count(style.sheet!.cssRules)).toBe(rules.length);
+		} finally {
+			style.remove();
+		}
 	});
 
 	it('uses only theme tokens, each with a fallback', () => {
