@@ -122,7 +122,7 @@ export function createTranslationEditorState(
 		};
 	}
 	const props = $derived(getProps());
-	const t = useMessage('translation-editor', LOCALIZATION_TRANSLATION_EDITOR_MESSAGE);
+	const t = useMessage(LOCALIZATION_TRANSLATION_EDITOR_MESSAGE);
 	const editor = createTranslationEditorState(() => props.__rest);
 	let fileInput = $state<HTMLInputElement | null>(null);
 	// The chosen file goes to the site as is: only the site knows its format.

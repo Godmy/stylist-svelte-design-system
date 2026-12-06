@@ -19,6 +19,7 @@ export {
 	LOCALIZATION_LOCALE_SWITCHER_MESSAGE,
 	LOCALIZATION_PLURAL_CATEGORY,
 	LOCALIZATION_TRANSLATION_EDITOR_MESSAGE,
+	TOKEN_TEXT_ROLE,
 	TOKEN_TRANSLATION,
 	TOKEN_TRANSLATION_EDITOR_ICON
 } from './const';
@@ -47,6 +48,7 @@ export type {
 	PluralCategory,
 	PluralMessage,
 	TextDirection,
+	TokenTextRole,
 	TokenTranslation,
 	TranslatableText,
 	TranslationLocale

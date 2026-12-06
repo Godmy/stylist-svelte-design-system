@@ -4,6 +4,7 @@ export type {
 	MessageValue,
 	PluralCategory,
 	TextDirection,
+	TokenTextRole,
 	TokenTranslation
 } from './alias';
 export type {

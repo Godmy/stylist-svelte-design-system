@@ -114,7 +114,7 @@ export function createLanguageSelectorComponentState(
 		};
 	}
 	const props = $derived(getProps());
-	const t = useMessage('language-selector', LOCALIZATION_LANGUAGE_SELECTOR_MESSAGE);
+	const t = useMessage(LOCALIZATION_LANGUAGE_SELECTOR_MESSAGE);
 	const selector = createLanguageSelectorState(() => props);
 	let root = $state<HTMLDivElement | null>(null);
 	let trigger = $state<HTMLButtonElement | null>(null);

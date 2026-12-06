@@ -16,7 +16,7 @@
 		class: className
 	}: RecipeLocalePreview = $props();
 
-	const t = useMessage('locale-preview', LOCALIZATION_LOCALE_PREVIEW_MESSAGE);
+	const t = useMessage(LOCALIZATION_LOCALE_PREVIEW_MESSAGE);
 	const format = useFormat();
 	const locale = useLocale();
 </script>

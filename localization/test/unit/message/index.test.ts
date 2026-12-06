@@ -18,8 +18,7 @@ const t = (
 		key,
 		locale,
 		fallback: 'en',
-		namespace: 'locale-preview',
-		overrides,
+		overrides: overrides && new Map(Object.entries(overrides)),
 		values
 	});
 
@@ -34,8 +33,13 @@ describe('resolveMessage', () => {
 		expect(t('ru', 'page')).toBe('page');
 	});
 
-	it('lets site overrides win by namespace.key', () => {
-		expect(t('ru', 'next', undefined, { 'locale-preview.next': 'Продолжить' })).toBe('Продолжить');
+	it('lets site or database texts win by <id>#<key>', () => {
+		expect(
+			t('ru', 'next', undefined, {
+				'localization/component/molecule/locale-preview#next': 'Продолжить'
+			})
+		).toBe('Продолжить');
+		expect(t('ru', 'next', undefined, { 'locale-preview.next': 'Продолжить' })).toBe('Далее');
 	});
 
 	it('chooses CLDR plural forms and formats numbers for the locale', () => {
@@ -51,7 +55,11 @@ describe('resolveMessage', () => {
 	it('keeps unknown placeholders', () => {
 		expect(
 			resolveMessage({
-				catalog: { en: { hello: 'Hi {name} {missing}' } },
+				catalog: {
+					id: 'test',
+					role: { hello: 'content' },
+					text: { en: { hello: 'Hi {name} {missing}' } }
+				},
 				key: 'hello',
 				locale: 'en',
 				fallback: 'en',

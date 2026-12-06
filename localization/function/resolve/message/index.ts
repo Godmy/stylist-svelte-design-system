@@ -3,28 +3,29 @@ import type { MessageCatalog } from '$stylist/localization/type/object/message-c
 import type { MessageValue } from '$stylist/localization/type/alias/message-value';
 
 /**
- * Text of one message: site override `<namespace>.<key>` → catalog in `locale`, then in its
- * language (`ru-RU` → `ru`) → `fallback` → `en` → the key itself. Plural forms are chosen by
- * `values.count` with Intl.PluralRules; `{name}` placeholders take `values`, numbers are
- * formatted for the locale.
+ * Text of one message: site or database entry `<catalog.id>#<key>` → catalog in `locale`, then
+ * in its language (`ru-RU` → `ru`) → `fallback` → `en` → the key itself. Plural forms are
+ * chosen by `values.count` with Intl.PluralRules; `{name}` placeholders take `values`, numbers
+ * are formatted for the locale.
  */
 export function resolveMessage<TKey extends string>(options: {
 	catalog: MessageCatalog<TKey>;
 	key: TKey;
 	locale: LocaleCode;
 	fallback: LocaleCode;
-	namespace?: string;
-	overrides?: Readonly<Record<string, MessageValue>>;
+	/** Texts of the current locale by `<id>#<key>`, e.g. a language pack from the database. */
+	overrides?: ReadonlyMap<string, MessageValue>;
 	values?: Record<string, string | number>;
 }): string {
-	const { catalog, key, locale, fallback, namespace, overrides, values } = options;
+	const { catalog, key, locale, fallback, overrides, values } = options;
+	const { text: texts } = catalog;
 	const language = locale.split('-')[0]!;
 	const candidates: [LocaleCode, MessageValue | undefined][] = [
-		[locale, namespace ? overrides?.[`${namespace}.${key}`] : undefined],
-		[locale, catalog[locale]?.[key]],
-		[language, catalog[language]?.[key]],
-		[fallback, catalog[fallback]?.[key]],
-		['en', catalog.en[key]]
+		[locale, overrides?.get(`${catalog.id}#${key}`)],
+		[locale, texts[locale]?.[key]],
+		[language, texts[language]?.[key]],
+		[fallback, texts[fallback]?.[key]],
+		['en', texts.en[key]]
 	];
 	const found = candidates.find(([, candidate]) => candidate !== undefined);
 	const usedLocale = found?.[0] ?? locale;

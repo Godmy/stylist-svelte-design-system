@@ -29,7 +29,10 @@ describe('LocaleProvider', () => {
 
 	it('applies site overrides and falls back for unknown locales', () => {
 		const view = render(Story, {
-			props: { locale: 'fr', messages: { 'locale-preview.next': 'Continuer' } }
+			props: {
+				locale: 'fr',
+				messages: { 'localization/component/molecule/locale-preview#next': 'Continuer' }
+			}
 		});
 		expect(view.container.textContent).toContain('Continuer');
 		expect(view.container.textContent).toContain('5 files selected');

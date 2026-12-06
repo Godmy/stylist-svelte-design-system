@@ -16,6 +16,13 @@ export function createLocaleProviderComponentState(
 ) {
 	const props = $derived(getProps());
 	const dir = $derived(resolveTextDirection(props['locale']));
+	// One hash table per pack: every `t(key)` is a single Map lookup by `<id>#<key>`.
+	const messages = $derived(
+		props['messages'] instanceof Map
+			? props['messages']
+			: // eslint-disable-next-line svelte/prefer-svelte-reactivity -- read-only lookup table, rebuilt with the pack
+				new Map(Object.entries(props['messages']))
+	);
 	ManagerLocaleContext.set({
 		get locale() {
 			return props['locale'];
@@ -33,7 +40,7 @@ export function createLocaleProviderComponentState(
 			return props['currency'];
 		},
 		get messages() {
-			return props['messages'];
+			return messages;
 		}
 	});
 	$effect(() => {

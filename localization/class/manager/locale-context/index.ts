@@ -11,7 +11,7 @@ export class ManagerLocaleContext {
 		dir: 'ltr',
 		timeZone: undefined,
 		currency: undefined,
-		messages: {}
+		messages: new Map()
 	});
 
 	static set(context: ContractLocaleContext): ContractLocaleContext {

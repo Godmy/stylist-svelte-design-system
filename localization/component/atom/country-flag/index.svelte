@@ -7,7 +7,7 @@
 	import { createCountryFlagState } from '$stylist/localization/component/atom/country-flag/state.svelte';
 
 	let props: RecipeCountryFlag = $props();
-	const t = useMessage('country-flag', LOCALIZATION_COUNTRY_FLAG_MESSAGE);
+	const t = useMessage(LOCALIZATION_COUNTRY_FLAG_MESSAGE);
 	const locale = useLocale();
 	const state = createCountryFlagState(
 		() => props,

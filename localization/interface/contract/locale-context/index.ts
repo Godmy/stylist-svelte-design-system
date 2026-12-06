@@ -14,6 +14,6 @@ export interface ContractLocaleContext {
 	readonly timeZone: string | undefined;
 	/** ISO 4217 currency for money; formatters default to it. */
 	readonly currency: string | undefined;
-	/** Site overrides by `<namespace>.<key>`, checked before component catalogs. */
-	readonly messages: Readonly<Record<string, MessageValue>>;
+	/** Texts of the current locale by `<id>#<key>` (site or database), checked before catalogs. */
+	readonly messages: ReadonlyMap<string, MessageValue>;
 }

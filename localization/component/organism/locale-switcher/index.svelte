@@ -26,7 +26,7 @@
 
 	let { onLocaleChange, onTimezoneChange, ...stateProps }: RecipeLocaleSwitcher = $props();
 	const id = $props.id();
-	const t = useMessage('locale-switcher', LOCALIZATION_LOCALE_SWITCHER_MESSAGE);
+	const t = useMessage(LOCALIZATION_LOCALE_SWITCHER_MESSAGE);
 	const state = createLocaleSwitcherState(() => stateProps, useLocale());
 </script>
 
