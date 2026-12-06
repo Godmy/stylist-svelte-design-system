@@ -79,9 +79,9 @@ flowchart LR
    чтобы компонент работал справа налево.
 6. Проверка: тест `test/unit/message-catalog` находит все каталоги рабочей папки и требует
    полноты `en` и `ru` (`LOCALIZATION_LOCALE_REQUIRED`), тип у каждого текста, плейсхолдеры из
-   `en` и `id`, равный адресу компонента. `yarn locale:extract` выгружает все ID с текстами для
-   базы переводов. В песочнице язык меняется настройкой
-   «Language» на панели.
+   `en` и `id`, равный адресу компонента. После правки каталога — `yarn locale:seed`, иначе
+   упадёт тест `test/unit/translation-seed`. В песочнице язык меняется настройкой «Language» на
+   панели.
 
 ## Пакет языка и переопределения сайта
 
@@ -100,10 +100,45 @@ flowchart LR
 </LocaleProvider>
 ```
 
+## База переводов: seed и эталон
+
+Центральный каталог переводов — три таблицы:
+
+| Таблица       | Строка                                                                                                              |
+| ------------- | ------------------------------------------------------------------------------------------------------------------- |
+| `locale`      | язык: `code`, `name`, `native_name`, `dir`, `fallback` (`pt-BR` → `pt` → `en`), `enabled`, `revision`               |
+| `node`        | ID: компонент `<domain>/<cluster>/<joint>/<family>` или его текст `<id>#<key>` с `parent_id`, `role`, `source` (en) |
+| `translation` | перевод текста на язык: `value`, `status` (`TOKEN_TRANSLATION`), `updated_by`, `updated_at`                         |
+
+Seed `data/json/translation-seed/index.json` переносим: `schema` описывает таблицы (колонки `text`
+или `integer`, ключи, ссылки, допустимые значения), `tables` — их строки ровно в том виде, в каком
+они лежат в базе. Любой продукт создаёт такие же таблицы по `schema` (`yarn locale:sql` печатает
+DDL) и вставляет строки.
+
+```mermaid
+flowchart LR
+	code[Каталоги кода: ID, en, ru] -->|yarn locale:seed| seed[(seed JSON)]
+	seed -->|yarn locale:db| db[(Эталонная SQLite)]
+	db -->|yarn locale:dump| seed
+	seed --> other[Другие продукты: те же таблицы]
+```
+
+- **Сейчас источник истины — seed.** `yarn locale:seed` сверяет его с каталогами кода: код задаёт
+  ID и английский текст, seed хранит переводы. Новый текст приходит с переводами каталога
+  (`updated_by: code`); изменённый английский переводит его переводы в `needs-review`; перевод из
+  кода заменяет перевод в seed, только пока его никто не правил; ушедший из кода текст получает
+  `removed_at`. Язык с изменениями получает `revision + 1`. `yarn locale:seed --check` и тест
+  `test/unit/translation-seed` падают, если seed отстал от кода.
+- **Эталонная база** строится из seed: `yarn locale:db` → `../.stylist/translation/reference.sqlite`
+  (путь меняет `--db`). Круговой прогон seed → база → seed (`yarn locale:dump`) даёт тот же файл.
+- **Потом эталоном станет таблица в базе**: переводчики правят её, а `yarn locale:dump` пишет seed
+  для других продуктов.
+
 ## Состав
 
 | Кластер     | Сущности                                                                                                                                                                              |
 | ----------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `data`      | `data/json/translation-seed` — seed базы переводов (схема и строки `locale`, `node`, `translation`)                                                                                   |
 | `const`     | `LOCALIZATION_LOCALE_FALLBACK`, `LOCALIZATION_LOCALE_REQUIRED`, `LOCALIZATION_LOCALE_RTL`, `LOCALIZATION_PLURAL_CATEGORY`, `TOKEN_TEXT_ROLE`, `LOCALIZATION_LOCALE_CONTEXT`, каталоги |
 | `type`      | `LocaleCode`, `PluralCategory`, `PluralMessage`, `MessageValue`, `MessageCatalog`, `LocalizedText`, `TextDirection`, `TokenTextRole`                                                  |
 | `interface` | `ContractLocaleContext`, `RecipeLocaleProvider`, `RecipeLocalePreview`                                                                                                                |
