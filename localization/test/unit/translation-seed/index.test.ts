@@ -1,12 +1,15 @@
 import { describe, expect, it } from 'vitest';
 import seed from '$stylist/localization/data/json/translation-seed/index.json';
-import modules from '/modules.json';
 import type { MessageCatalog } from '$stylist/localization/type/object/message-catalog';
 
 // The seed of the translation database must hold every text of the public modules with its
 // current English source and role; `yarn locale:seed` brings it up to date. Private modules stay
 // out of it: the seed is published with design-system and the npm package.
-const hidden = Object.values(modules as Record<string, { path: string; private?: boolean }>)
+const registry = import.meta.glob<Record<string, { path: string; private?: boolean }>>(
+	'/modules.json',
+	{ eager: true, import: 'default' }
+);
+const hidden = Object.values(registry['/modules.json'] ?? {})
 	.filter((module) => module.private)
 	.map((module) => `/${module.path}/`);
 const catalogs = Object.fromEntries(
