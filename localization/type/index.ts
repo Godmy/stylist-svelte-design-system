@@ -13,5 +13,6 @@ export type {
 	MessageCatalog,
 	PluralMessage,
 	TranslatableText,
-	TranslationLocale
+	TranslationLocale,
+	TranslationTables
 } from './object';

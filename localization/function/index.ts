@@ -13,7 +13,8 @@ export {
 export {
 	pickLocalized,
 	resolveMessage,
-	resolveTextDirection
+	resolveTextDirection,
+	resolveTranslationPack
 } from './resolve';
 export {
 	formatDay,

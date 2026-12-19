@@ -35,6 +35,7 @@ export {
 	pickLocalized,
 	resolveMessage,
 	resolveTextDirection,
+	resolveTranslationPack,
 	useFormat,
 	useLocale,
 	useMessage
@@ -51,7 +52,8 @@ export type {
 	TokenTextRole,
 	TokenTranslation,
 	TranslatableText,
-	TranslationLocale
+	TranslationLocale,
+	TranslationTables
 } from './type';
 export type {
 	ContractLocaleContext,
