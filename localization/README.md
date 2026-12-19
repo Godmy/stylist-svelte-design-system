@@ -1,5 +1,19 @@
 # localization
 
+## Согласование доменов — 2026-12-19
+
+Первичные аудиты всех восьми доменов завершены. [Общий обзор design-system](../README.md) · [Backlog localization](../../../.docs/backlog/localization.md).
+
+| Связь | Совместная проверка при исправлении |
+| --- | --- |
+| [html](../html/README.md): wrappers/controls/story/layers | Lang/dir, DOM refs, events и доступные имена selector/editor |
+| [design-token](../design-token/README.md): size/color-tone types и controls | LanguageSelector props/CSS/controls; catalog/seed failures не относятся к токенам |
+| [theme](../theme/README.md), [typography](../typography/README.md) | DSIAP/theme slots и SlotTypography; locale и theme contexts имеют отдельные lifecycle |
+| [svg](../svg/README.md): Icon/Flag | Props и accessible names selector/switcher |
+| [layout](../layout/README.md): потребитель useFormat | Timeline labels при смене locale/timeZone; календарная span validation остаётся в layout |
+
+Приоритет — LOC-003/004: resolver lookup и plural validation; затем identity каталогов и seed sync с их владельцами. Исторический запуск от 2026-12-18: 788 passed / 128 failed (124 seed, 4 catalog identity). Locale выбирает сайт, домен не читает URL/storage за него. При обновлении README tests/compiler/browser/build, seed generation и DB operations не запускались.
+
 Язык компонентов библиотеки: перевод собственного интерфейса компонентов, форматы дат,
 чисел и денег, направление письма. Контент (заголовки и тексты из props) переводит сайт;
 для него есть тип `LocalizedText` и функция `pickLocalized`.
@@ -167,3 +181,80 @@ flowchart LR
 
 Шрифты для письменностей (`:lang(zh)`, `:lang(hi)`, `:lang(ar)`) в теме и зеркалирование
 направленных иконок (`chevron-*`, `arrow-*`) в `dir="rtl"`.
+
+## Аудит — 2026-12-18
+
+Владелец — **stylist-svelte-design-system**, HEAD `fbbc1d8b0918`. Localization не зарегистрирован отдельным submodule в `.gitmodules` design-system: это домен внутри общего репозитория. [Замечания и порядок исправлений](../../../.docs/backlog/localization.md). Исходники и seed в ходе аудита не менялись.
+
+### Инвентаризация
+
+118 файлов до изменений документации: 61 production TS/Svelte, 10 stories, 11 test suites и один Svelte test harness, 32 generated re-export files, один ручной deprecated forwarding file, один JSON seed и README. Marker AUTO-GENERATED сам по себе недостаточен для классификации: часть агрегаторов содержит иной заголовок.
+
+| Кластер / joint    | Состав                                                                                                                                                                                                       |
+| ------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| data/json          | translation-seed: locale/node/translation tables и schema                                                                                                                                                    |
+| const              | 6 array, 5 record-каталогов компонентов, 2 value (fallback и context key)                                                                                                                                    |
+| type               | 6 alias: locale-code, message-value, plural-category, text-direction, text-role, translation; 6 object: country-flag, localized-text, message-catalog, plural-message, translatable-text, translation-locale |
+| interface          | contract/locale-context, 6 recipe, 3 slot: language-selector-style-classes, locale-switcher-locale, number-format-options                                                                                    |
+| function           | 14 функций: check/message-catalog; hook/use-locale,use-message,use-format; resolve/message,localized-text,text-direction; 7 transform/format-*                                                               |
+| class/manager      | ManagerLocaleContext: Svelte context и defaults без provider                                                                                                                                                 |
+| component/atom     | CountryFlag, LocaleProvider                                                                                                                                                                                  |
+| component/molecule | LocalePreview                                                                                                                                                                                                |
+| component/organism | LanguageSelector, LocaleSwitcher, TranslationEditor                                                                                                                                                          |
+| state              | 5 соседних state.svelte.ts; LocalePreview обходится без state                                                                                                                                                |
+| stories            | 6 ContractStory и 4 custom renders; показывают provider, смену локали, RTL, selector/editor                                                                                                                  |
+| test               | 9 unit suites (включая проверки каталогов всего workspace) и 2 render suites; unit/style-layer и unit/message-catalog зависят от component и требуют пересмотра размещения                                   |
+
+`function/format-date-time/index.ts` — отдельный legacy forwarding file с тремя ручными re-exports, а не корректный family-address или generated barrel. Его статус описан в LOC-007; документация выше о deprecated-пути не делает структуру допустимой.
+
+### Зависимости между репозиториями
+
+| Git-владелец / домен                        | Production                                            | Stories / tests                                                                          |
+| ------------------------------------------- | ----------------------------------------------------- | ---------------------------------------------------------------------------------------- |
+| stylist-svelte-design-system / html         | Native wrappers для всех 6 компонентов                | ContractStory (6 контрактов), HTML_LAYER_ORDER                                           |
+| stylist-svelte-design-system / design-token | Color-tone и size types для LanguageSelector          | Token arrays для controls                                                                |
+| stylist-svelte-theme / theme                | ComputeIntersectAll (6 recipes), theme и border slots | Совместимость DSIAP и theme vars                                                         |
+| stylist-svelte-typography / typography      | SlotTypography через number-format-options            | Совместимость shared props                                                               |
+| stylist-svelte-svg / svg                    | Icon и Flag                                           | Флаговые/иконные story-примеры                                                           |
+| npm / runtime                               | svelte context/runes, svelte/elements, Intl API среды | Vitest, Testing Library, Svelte compiler                                                 |
+| Umbrella scripts и все каталоги workspace   | Скрипты locale:seed / locale:dump вне домена          | Глобальные glob-проверки каталогов и seed: тест домена может падать из-за соседних repos |
+
+Обратные зависимости: **697 production-файлов, 19 Git-владельцев** в modules/src текущего checkout. Подсчёт по AST import declarations для `$stylist/localization/` и `stylist-svelte/localization/`, исключены собственные файлы, stories и tests. Type/value — число import declarations, не отдельных имён; package .js imports учитывались как зависимости, доступность опубликованного tarball не проверялась.
+
+| Git-владелец (путь)                | Файлов | Type imports | Value imports |
+| ---------------------------------- | -----: | -----------: | ------------: |
+| modules/science                    |    255 |          129 |           139 |
+| modules/management                 |    114 |           51 |            84 |
+| modules/information                |    101 |           48 |            60 |
+| modules/customer                   |     70 |           35 |            46 |
+| modules/architecture               |     50 |           24 |            26 |
+| modules/global                     |     26 |           12 |            21 |
+| modules/customer/auth              |     26 |           13 |            14 |
+| modules/global/geo                 |     20 |           10 |            18 |
+| modules/management/access-control  |      8 |            4 |             4 |
+| modules/sandbox                    |      6 |            3 |             4 |
+| modules/management/object-registry |      4 |            2 |             2 |
+| modules/business/stuff             |      4 |            1 |             3 |
+| modules/architecture/treejs        |      4 |            2 |             2 |
+| modules/global/weather             |      2 |            1 |             1 |
+| modules/global/maplibre            |      2 |            1 |             1 |
+| modules/interaction                |      2 |            1 |             1 |
+| modules/design-system/layout       |      1 |            0 |             1 |
+| modules/business/school            |      1 |            0 |             1 |
+| modules/business/admin             |      1 |            0 |             1 |
+
+Наиболее частые точные адреса: useMessage — 338 declarations, MessageCatalog — 325, useFormat — 76; дополнительно есть package-alias imports. Поэтому resolver/catalog changes требуют проверки соседних доменов. Строковые упоминания, generated re-exports и внешние приложения в эти числа не входят. Полный cycle analysis не выполнялся.
+
+### Чек-лист и фактические результаты
+
+- [x] Определены Git-владелец, адреса, кластерный состав и поток provider → context → hooks → DOM/Intl; seed связан с внешним процессом синхронизации каталогов.
+- [x] Прочитаны реализации функций, manager, компонентов/state, контракты, story-сценарии и tests; замечания отделены от вопросов о контракте.
+- [x] Учтены исходящие зависимости и обратные потребители по Git-границам.
+- [x] Проверены 203 статических `$stylist` imports по modules.json: все физические цели существуют, включая state.svelte.ts.
+- [x] В памяти скомпилированы 11 Svelte-файлов (components, custom stories и harness) и 5 states, client/server, предупреждений нет. Это не общий type-check.
+- [x] Запущен `yarn test:unit modules/design-system/localization/test --maxWorkers=2`: **9 suites passed, 2 failed; 788 tests passed, 128 failed, всего 916**. 124 failures — translation-seed; 4 — message-catalog identity. Render suites прошли.
+- [x] Probes resolver/pickLocalized: prototype-ключи и placeholder; checkMessageCatalog: пустая plural one при непустой other не замечается.
+- [ ] Исправить причины упавших tests согласованно с владельцами каталогов; затем обновить seed отдельным действием и повторить проверки.
+- [ ] Добавить regression-сценарии для найденных дефектов, согласовать поведение document sync и invalid Intl inputs.
+- [ ] Проверить keyboard/focus и SSR hydration LocaleSwitcher в настоящем браузере; now создаётся отдельно при server/client init.
+- [ ] Выполнить общий type-check/build после исправлений. Генерация, DB operations, публикация и внешний browser audit сейчас не выполнялись.
