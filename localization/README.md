@@ -1,16 +1,49 @@
 # localization
 
+## Публичный seed в проекте
+
+`resolveTranslationPack` из `localization/function/resolve/translation-pack`
+принимает locale и необязательные `TranslationTables` (экспорт переводческой БД).
+По умолчанию он читает `data/json/translation-seed/index.json`. Результат —
+`Record<message-id, MessageValue>` для LocaleProvider.messages. Учитываются
+enabled locales, региональный и цепочечный fallback, removed_at, untranslated
+и CLDR plural objects. Циклическая fallback-цепочка завершается; повреждённые
+plural payloads дают явную диагностическую ошибку.
+
+```svelte
+<script lang="ts">
+	import LocaleProvider from '$stylist/localization/component/atom/locale-provider/index.svelte';
+	import { resolveTranslationPack } from '$stylist/localization/function/resolve/translation-pack';
+	let { locale, projectOverrides, children } = $props();
+	const messages = $derived({ ...resolveTranslationPack(locale), ...projectOverrides });
+</script>
+
+<LocaleProvider {locale} {messages} document>{@render children()}</LocaleProvider>
+```
+
+Для совместимого экспорта БД передайте его `tables` вторым аргументом. После
+однократного подключения обновление seed обновляет интерфейс по тем же ID.
+Публичный seed не содержит закрытый admin: приватные пакеты подключаются
+отдельно, после публичного пакета и перед переопределениями проекта.
+
+В итерации 2026-12-19 исправлены own-property lookup в resolveMessage и
+pickLocalized, подстановки inherited свойств, проверка пустых plural forms
+и устаревшие ID в LocaleProvider story. Новые unit/render regression tests
+проверяют региональный fallback, перенос правок из seed в UI и смену locale
+у компонентов theme/layout/svg. Исторические результаты первичного аудита
+ниже описывают состояние до этих исправлений.
+
 ## Согласование доменов — 2026-12-19
 
 Первичные аудиты всех восьми доменов завершены. [Общий обзор design-system](../README.md) · [Backlog localization](../../../.docs/backlog/localization.md).
 
-| Связь | Совместная проверка при исправлении |
-| --- | --- |
-| [html](../html/README.md): wrappers/controls/story/layers | Lang/dir, DOM refs, events и доступные имена selector/editor |
-| [design-token](../design-token/README.md): size/color-tone types и controls | LanguageSelector props/CSS/controls; catalog/seed failures не относятся к токенам |
-| [theme](../theme/README.md), [typography](../typography/README.md) | DSIAP/theme slots и SlotTypography; locale и theme contexts имеют отдельные lifecycle |
-| [svg](../svg/README.md): Icon/Flag | Props и accessible names selector/switcher |
-| [layout](../layout/README.md): потребитель useFormat | Timeline labels при смене locale/timeZone; календарная span validation остаётся в layout |
+| Связь                                                                       | Совместная проверка при исправлении                                                      |
+| --------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------- |
+| [html](../html/README.md): wrappers/controls/story/layers                   | Lang/dir, DOM refs, events и доступные имена selector/editor                             |
+| [design-token](../design-token/README.md): size/color-tone types и controls | LanguageSelector props/CSS/controls; catalog/seed failures не относятся к токенам        |
+| [theme](../theme/README.md), [typography](../typography/README.md)          | DSIAP/theme slots и SlotTypography; locale и theme contexts имеют отдельные lifecycle    |
+| [svg](../svg/README.md): Icon/Flag                                          | Props и accessible names selector/switcher                                               |
+| [layout](../layout/README.md): потребитель useFormat                        | Timeline labels при смене locale/timeZone; календарная span validation остаётся в layout |
 
 Приоритет — LOC-003/004: resolver lookup и plural validation; затем identity каталогов и seed sync с их владельцами. Исторический запуск от 2026-12-18: 788 passed / 128 failed (124 seed, 4 catalog identity). Locale выбирает сайт, домен не читает URL/storage за него. При обновлении README tests/compiler/browser/build, seed generation и DB operations не запускались.
 

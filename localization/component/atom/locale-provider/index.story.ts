@@ -54,8 +54,9 @@ export default {
 		messages: {
 			type: 'json',
 			label: 'Messages',
-			description: 'Site overrides by <namespace>.<key>, checked before component catalogs.',
-			example: { 'locale-preview.next': 'Continue' }
+			description:
+				'Site overrides by <component-address>#<key>, checked before component catalogs.',
+			example: { 'localization/component/molecule/locale-preview#next': 'Continue' }
 		},
 		document: {
 			type: 'boolean',
@@ -72,7 +73,10 @@ export default {
 		Arabic: { locale: 'ar', timeZone: 'Asia/Dubai', currency: 'AED' },
 		Hebrew: { locale: 'he', timeZone: 'Asia/Jerusalem', currency: 'ILS' },
 		'Missing locale falls back': { locale: 'fr', fallback: 'en', currency: 'EUR' },
-		'Site override': { locale: 'ru', messages: { 'locale-preview.next': 'Продолжить' } }
+		'Site override': {
+			locale: 'ru',
+			messages: { 'localization/component/molecule/locale-preview#next': 'Продолжить' }
+		}
 	},
 	layout: 'padded'
 } satisfies ContractStory<RecipeLocaleProvider>;

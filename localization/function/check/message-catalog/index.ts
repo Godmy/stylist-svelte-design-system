@@ -26,12 +26,18 @@ export function checkMessageCatalog(
 			gaps.push(`role.${key}`);
 	}
 	for (const locale of new Set([...required, ...Object.keys(texts)])) {
-		const messages = texts[locale];
+		const messages = Object.hasOwn(texts, locale) ? texts[locale] : undefined;
 		for (const key of Object.keys(texts.en)) {
-			const value = messages?.[key];
+			const value = messages && Object.hasOwn(messages, key) ? messages[key] : undefined;
 			if (value === undefined) {
 				if (required.includes(locale)) gaps.push(`${locale}.${key}`);
-			} else if (typeof value === 'string' ? !value.trim() : !value.other?.trim())
+			} else if (
+				typeof value === 'string'
+					? !value.trim()
+					: !Object.hasOwn(value, 'other') ||
+						!value.other?.trim() ||
+						Object.values(value).some((form) => typeof form !== 'string' || !form.trim())
+			)
 				gaps.push(`${locale}.${key}`);
 			else {
 				const known = names(texts.en[key]);

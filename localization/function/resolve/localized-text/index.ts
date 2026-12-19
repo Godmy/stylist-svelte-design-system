@@ -9,5 +9,6 @@ export function pickLocalized(
 	fallback: LocaleCode = LOCALIZATION_LOCALE_FALLBACK
 ): string {
 	if (typeof text === 'string') return text;
-	return text[locale] || text[locale.split('-')[0]!] || text[fallback] || text.en;
+	const read = (tag: string) => (Object.hasOwn(text, tag) ? text[tag] : undefined);
+	return read(locale) || read(locale.split('-')[0]!) || read(fallback) || read('en') || '';
 }

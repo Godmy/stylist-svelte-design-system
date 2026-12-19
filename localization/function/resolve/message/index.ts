@@ -19,13 +19,17 @@ export function resolveMessage<TKey extends string>(options: {
 }): string {
 	const { catalog, key, locale, fallback, overrides, values } = options;
 	const { text: texts } = catalog;
+	const lookup = (tag: string) => {
+		const messages = Object.hasOwn(texts, tag) ? texts[tag] : undefined;
+		return messages && Object.hasOwn(messages, key) ? messages[key] : undefined;
+	};
 	const language = locale.split('-')[0]!;
 	const candidates: [LocaleCode, MessageValue | undefined][] = [
 		[locale, overrides?.get(`${catalog.id}#${key}`)],
-		[locale, texts[locale]?.[key]],
-		[language, texts[language]?.[key]],
-		[fallback, texts[fallback]?.[key]],
-		['en', texts.en[key]]
+		[locale, lookup(locale)],
+		[language, lookup(language)],
+		[fallback, lookup(fallback)],
+		['en', lookup('en')]
 	];
 	const found = candidates.find(([, candidate]) => candidate !== undefined);
 	const usedLocale = found?.[0] ?? locale;
@@ -41,11 +45,11 @@ export function resolveMessage<TKey extends string>(options: {
 	if (typeof value === 'string') text = value;
 	else {
 		const category = new Intl.PluralRules(canonical).select(Number(values?.count ?? 0));
-		text = value[category] ?? value.other;
+		text = (Object.hasOwn(value, category) ? value[category] : undefined) ?? value.other;
 	}
 	if (!values) return text;
 	return text.replace(/\{(\w+)\}/g, (match, name: string) => {
-		const replacement = values[name];
+		const replacement = Object.hasOwn(values, name) ? values[name] : undefined;
 		if (replacement === undefined) return match;
 		return typeof replacement === 'number'
 			? new Intl.NumberFormat(canonical).format(replacement)
