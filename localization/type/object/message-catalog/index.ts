@@ -3,8 +3,8 @@ import type { MessageValue } from '$stylist/localization/type/alias/message-valu
 import type { TokenTextRole } from '$stylist/localization/type/alias/text-role';
 
 /**
- * Texts of one component in the central translation catalog. `id` is the component address
- * `<domain>/<cluster>/<joint>/<family>`; each text is `<id>#<key>`. `role` gives every key its
+ * Texts owned by a component or shared by several consumers. `id` is the component address
+ * or the shared catalog's own `<domain>/const/record/<family>` address; each text is `<id>#<key>`. `role` gives every key its
  * kind. `text.en` is complete (it is the fallback and the source for translators); other
  * locales may be partial and fall back key by key.
  */

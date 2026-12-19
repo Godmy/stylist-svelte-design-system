@@ -22,7 +22,7 @@ const catalogs = Object.fromEntries(
 			.map(async ([path]) => [path, await loaders[path]!()] as const)
 	)
 );
-// Component addresses `<domain>/component/<joint>/<family>`, the ids of their catalogs.
+// Component-owned catalogs use a component address; shared catalogs use their own record address.
 const addresses = Object.keys(import.meta.glob('/modules/**/component/*/*/index.svelte')).map(
 	(path) => path.match(/([^/]+\/component\/[^/]+\/[^/]+)\/index\.svelte$/)![1]!
 );
@@ -49,17 +49,23 @@ describe('message catalogs', () => {
 		expect(Object.keys(catalogs).length).toBeGreaterThan(0);
 	});
 
+	it('assigns a unique id to every catalog', () => {
+		const ids = Object.values(catalogs).map((module) => Object.values(module)[0]!.id);
+		expect(new Set(ids).size).toBe(ids.length);
+	});
+
 	it.each(Object.entries(catalogs))('%s covers en and ru and types every text', (_, module) => {
 		const [catalog] = Object.values(module);
 		expect(checkMessageCatalog(catalog!)).toEqual([]);
 	});
 
-	it.each(Object.entries(catalogs))('%s is identified by its component address', (path, module) => {
-		const [catalog] = Object.values(module);
-		const [, domain] = path.match(/([^/]+)\/const\/record\/[^/]+\/index\.ts$/)!;
-		const owners = addresses.filter(
-			(address) => address.startsWith(`${domain}/component/`) && address === catalog!.id
-		);
-		expect(owners).toEqual([catalog!.id]);
-	});
+	it.each(Object.entries(catalogs))(
+		'%s identifies its component or its own shared record',
+		(path, module) => {
+			const [catalog] = Object.values(module);
+			const [, domain, record] = path.match(/([^/]+)\/(const\/record\/[^/]+)\/index\.ts$/)!;
+			const owners = addresses.filter((address) => address.startsWith(`${domain}/component/`));
+			expect([...owners, `${domain}/${record}`]).toContain(catalog!.id);
+		}
+	);
 });

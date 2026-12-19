@@ -1,5 +1,10 @@
 # localization
 
+Каталоги обнаруживаются по структуре `MessageCatalog` в `const/record/<family>/index.ts`;
+суффикс `-message` необязателен. Для каталога одного компонента `id` равен адресу компонента.
+Общий словарь нескольких потребителей использует собственный адрес
+`<domain>/const/record/<family>`. ID каталогов уникальны; ключ перевода — `<id>#<key>`.
+
 ## Публичный seed в проекте
 
 `resolveTranslationPack` из `localization/function/resolve/translation-pack`

@@ -206,7 +206,7 @@
 			{"code":"he","name":"Hebrew","native_name":"עברית","dir":"rtl","fallback":"en","enabled":1,"revision":1},
 			{"code":"hi","name":"Hindi","native_name":"हिन्दी","dir":"ltr","fallback":"en","enabled":1,"revision":1},
 			{"code":"ka","name":"Georgian","native_name":"ქართული","dir":"ltr","fallback":"en","enabled":1,"revision":1},
-			{"code":"ru","name":"Russian","native_name":"русский","dir":"ltr","fallback":"en","enabled":1,"revision":2},
+			{"code":"ru","name":"Russian","native_name":"русский","dir":"ltr","fallback":"en","enabled":1,"revision":3},
 			{"code":"zh","name":"Chinese","native_name":"中文","dir":"ltr","fallback":"en","enabled":1,"revision":1}
 		],
 		"node": [
@@ -2286,6 +2286,7 @@
 			{"id":"table/component/organism/data-table-shell#previous","kind":"text","parent_id":"table/component/organism/data-table-shell","role":"action","plural":0,"placeholders":"[]","source":"‹ Prev","source_hash":"ad218904c8503e6a","file":"modules/information/table/const/record/data-table-shell-message/index.ts","removed_at":null},
 			{"id":"table/component/organism/data-table-shell#showColumns","kind":"text","parent_id":"table/component/organism/data-table-shell","role":"action","plural":0,"placeholders":"[]","source":"Show column settings","source_hash":"e78dd69b61a006e5","file":"modules/information/table/const/record/data-table-shell-message/index.ts","removed_at":null},
 			{"id":"table/component/organism/table-list-panel","kind":"component","parent_id":null,"role":null,"plural":0,"placeholders":null,"source":null,"source_hash":null,"file":"modules/information/table/const/record/table-list-panel-message/index.ts","removed_at":null},
+			{"id":"table/component/organism/table-list-panel#database","kind":"text","parent_id":"table/component/organism/table-list-panel","role":"label","plural":0,"placeholders":"[]","source":"Choose a database","source_hash":"c7bd40bc64cc1051","file":"modules/information/table/const/record/table-list-panel-message/index.ts","removed_at":null},
 			{"id":"table/component/organism/table-list-panel#empty","kind":"text","parent_id":"table/component/organism/table-list-panel","role":"empty","plural":0,"placeholders":"[]","source":"No tables found","source_hash":"21334397b7fbab6e","file":"modules/information/table/const/record/table-list-panel-message/index.ts","removed_at":null},
 			{"id":"table/component/organism/table-list-panel#rows","kind":"text","parent_id":"table/component/organism/table-list-panel","role":"status","plural":1,"placeholders":"[\"count\"]","source":"{\"one\":\"{count} row\",\"other\":\"{count} rows\"}","source_hash":"d32fc00500ae2db5","file":"modules/information/table/const/record/table-list-panel-message/index.ts","removed_at":null},
 			{"id":"table/component/organism/table-list-panel#search","kind":"text","parent_id":"table/component/organism/table-list-panel","role":"placeholder","plural":0,"placeholders":"[]","source":"Search tables...","source_hash":"771f5d2c0599dcf4","file":"modules/information/table/const/record/table-list-panel-message/index.ts","removed_at":null},
@@ -4607,6 +4608,7 @@
 			{"node_id":"table/component/organism/data-table-shell#perPage","locale":"ru","value":"{size} на странице","status":"translated","updated_by":"code","updated_at":"2026-12-06T09:49:29.496Z"},
 			{"node_id":"table/component/organism/data-table-shell#previous","locale":"ru","value":"‹ Назад","status":"translated","updated_by":"code","updated_at":"2026-12-06T09:49:29.496Z"},
 			{"node_id":"table/component/organism/data-table-shell#showColumns","locale":"ru","value":"Показать настройку столбцов","status":"translated","updated_by":"code","updated_at":"2026-12-06T09:49:29.496Z"},
+			{"node_id":"table/component/organism/table-list-panel#database","locale":"ru","value":"Выбрать базу данных","status":"translated","updated_by":"code","updated_at":"2026-12-19T20:18:21.023Z"},
 			{"node_id":"table/component/organism/table-list-panel#empty","locale":"ru","value":"Таблицы не найдены","status":"translated","updated_by":"code","updated_at":"2026-12-06T09:49:29.496Z"},
 			{"node_id":"table/component/organism/table-list-panel#rows","locale":"ru","value":"{\"one\":\"{count} строка\",\"few\":\"{count} строки\",\"many\":\"{count} строк\",\"other\":\"{count} строки\"}","status":"translated","updated_by":"code","updated_at":"2026-12-06T09:49:29.496Z"},
 			{"node_id":"table/component/organism/table-list-panel#search","locale":"ru","value":"Поиск таблиц…","status":"translated","updated_by":"code","updated_at":"2026-12-06T09:49:29.496Z"},
