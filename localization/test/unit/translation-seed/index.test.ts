@@ -1,4 +1,6 @@
 import { describe, expect, it } from 'vitest';
+import { resolve } from 'node:path';
+import { pathToFileURL } from 'node:url';
 import seed from '$stylist/localization/data/json/translation-seed/index.json';
 import type { MessageCatalog } from '$stylist/localization/type/object/message-catalog';
 
@@ -12,15 +14,25 @@ const registry = import.meta.glob<Record<string, { path: string; private?: boole
 const hidden = Object.values(registry['/modules.json'] ?? {})
 	.filter((module) => module.private)
 	.map((module) => `/${module.path}/`);
+const { isMessageCatalogSource }: { isMessageCatalogSource: (source: string) => boolean } =
+	await import(/* @vite-ignore */ pathToFileURL(resolve('scripts/locale-catalog.mjs')).href);
+const sources = import.meta.glob<string>('/modules/**/const/record/*/index.ts', {
+	eager: true,
+	query: '?raw',
+	import: 'default'
+});
+const loaders = import.meta.glob<Record<string, MessageCatalog>>(
+	'/modules/**/const/record/*/index.ts'
+);
 const catalogs = Object.fromEntries(
-	Object.entries(
-		import.meta.glob<Record<string, MessageCatalog>>(
-			'/modules/**/const/record/*-message/index.ts',
-			{
-				eager: true
-			}
-		)
-	).filter(([path]) => !hidden.some((prefix) => path.startsWith(prefix)))
+	await Promise.all(
+		Object.entries(sources)
+			.filter(
+				([path, source]) =>
+					!hidden.some((prefix) => path.startsWith(prefix)) && isMessageCatalogSource(source)
+			)
+			.map(async ([path]) => [path, await loaders[path]!()] as const)
+	)
 );
 const nodes = new Map(seed.tables.node.map((node) => [node.id, node]));
 

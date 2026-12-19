@@ -1,11 +1,26 @@
 import { describe, expect, it } from 'vitest';
+import { resolve } from 'node:path';
+import { pathToFileURL } from 'node:url';
 import { checkMessageCatalog } from '$stylist/localization/function/check/message-catalog';
 import type { MessageCatalog } from '$stylist/localization/type/object/message-catalog';
 
-// Every component catalog of the workspace: `<domain>/const/record/<family>-message/index.ts`.
-const catalogs = import.meta.glob<Record<string, MessageCatalog>>(
-	'/modules/**/const/record/*-message/index.ts',
-	{ eager: true }
+// Catalog identity comes from its contract, independently of the record's family name.
+const { isMessageCatalogSource }: { isMessageCatalogSource: (source: string) => boolean } =
+	await import(/* @vite-ignore */ pathToFileURL(resolve('scripts/locale-catalog.mjs')).href);
+const sources = import.meta.glob<string>('/modules/**/const/record/*/index.ts', {
+	eager: true,
+	query: '?raw',
+	import: 'default'
+});
+const loaders = import.meta.glob<Record<string, MessageCatalog>>(
+	'/modules/**/const/record/*/index.ts'
+);
+const catalogs = Object.fromEntries(
+	await Promise.all(
+		Object.entries(sources)
+			.filter(([, source]) => isMessageCatalogSource(source))
+			.map(async ([path]) => [path, await loaders[path]!()] as const)
+	)
 );
 // Component addresses `<domain>/component/<joint>/<family>`, the ids of their catalogs.
 const addresses = Object.keys(import.meta.glob('/modules/**/component/*/*/index.svelte')).map(
@@ -41,9 +56,9 @@ describe('message catalogs', () => {
 
 	it.each(Object.entries(catalogs))('%s is identified by its component address', (path, module) => {
 		const [catalog] = Object.values(module);
-		const [, domain, family] = path.match(/([^/]+)\/const\/record\/([^/]+)-message\/index\.ts$/)!;
-		const owners = addresses.filter((address) =>
-			new RegExp(`^${domain}/component/[^/]+/${family}$`).test(address)
+		const [, domain] = path.match(/([^/]+)\/const\/record\/[^/]+\/index\.ts$/)!;
+		const owners = addresses.filter(
+			(address) => address.startsWith(`${domain}/component/`) && address === catalog!.id
 		);
 		expect(owners).toEqual([catalog!.id]);
 	});
