@@ -157,6 +157,7 @@ export {
 } from './const';
 export {
 	applyHtmlAttributes,
+	asyncGetJsonSource,
 	checkHtmlChild,
 	checkHtmlConstraints,
 	checkHtmlNode,

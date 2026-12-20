@@ -1,4 +1,5 @@
 /** AREA: STYLIST CODER MODEL -> AUTO-GENERATED */
+export { asyncGetJsonSource } from './async-get';
 export {
 	checkHtmlChild,
 	checkHtmlConstraints,
