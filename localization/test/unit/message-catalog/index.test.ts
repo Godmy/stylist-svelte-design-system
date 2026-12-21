@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
+import { readFileSync } from 'node:fs';
 import { checkMessageCatalog } from '$stylist/localization/function/check/message-catalog';
 import type { MessageCatalog } from '$stylist/localization/type/object/message-catalog';
 
@@ -23,8 +24,20 @@ const catalogs = Object.fromEntries(
 	)
 );
 // Component-owned catalogs use a component address; shared catalogs use their own record address.
+const domainRoots = Object.entries(
+	JSON.parse(readFileSync(resolve('modules.json'), 'utf8')) as Record<
+		string,
+		{ path: string; domainRoot?: boolean }
+	>
+)
+	.filter(([, entry]) => entry.domainRoot)
+	.map(([domain, entry]) => ({ domain, path: `/${entry.path}/` }));
 const addresses = Object.keys(import.meta.glob('/modules/**/component/*/*/index.svelte')).map(
-	(path) => path.match(/([^/]+\/component\/[^/]+\/[^/]+)\/index\.svelte$/)![1]!
+	(path) => {
+		const address = path.match(/([^/]+\/component\/[^/]+\/[^/]+)\/index\.svelte$/)![1]!;
+		const owner = domainRoots.find((root) => path.startsWith(root.path));
+		return owner ? address.replace(/^[^/]+/, owner.domain) : address;
+	}
 );
 
 describe('message catalogs', () => {
@@ -63,7 +76,8 @@ describe('message catalogs', () => {
 		'%s identifies its component or its own shared record',
 		(path, module) => {
 			const [catalog] = Object.values(module);
-			const [, domain, record] = path.match(/([^/]+)\/(const\/record\/[^/]+)\/index\.ts$/)!;
+			const [, folder, record] = path.match(/([^/]+)\/(const\/record\/[^/]+)\/index\.ts$/)!;
+			const domain = domainRoots.find((root) => path.startsWith(root.path))?.domain ?? folder;
 			const owners = addresses.filter((address) => address.startsWith(`${domain}/component/`));
 			expect([...owners, `${domain}/${record}`]).toContain(catalog!.id);
 		}
