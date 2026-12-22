@@ -206,7 +206,7 @@
 			{"code":"he","name":"Hebrew","native_name":"עברית","dir":"rtl","fallback":"en","enabled":1,"revision":1},
 			{"code":"hi","name":"Hindi","native_name":"हिन्दी","dir":"ltr","fallback":"en","enabled":1,"revision":1},
 			{"code":"ka","name":"Georgian","native_name":"ქართული","dir":"ltr","fallback":"en","enabled":1,"revision":1},
-			{"code":"ru","name":"Russian","native_name":"русский","dir":"ltr","fallback":"en","enabled":1,"revision":13},
+			{"code":"ru","name":"Russian","native_name":"русский","dir":"ltr","fallback":"en","enabled":1,"revision":14},
 			{"code":"zh","name":"Chinese","native_name":"中文","dir":"ltr","fallback":"en","enabled":1,"revision":1}
 		],
 		"node": [
@@ -2379,6 +2379,7 @@
 			{"id":"domain/const/record/interface-message#loadingpreviewc02130","kind":"text","parent_id":"domain/const/record/interface-message","role":"value","plural":0,"placeholders":"[]","source":"Loading preview...","source_hash":"c02130fa90ee3e85","file":"modules/sandbox/domain/const/record/interface-message/index.ts","removed_at":null},
 			{"id":"domain/const/record/interface-message#loadingsourceed4821","kind":"text","parent_id":"domain/const/record/interface-message","role":"value","plural":0,"placeholders":"[]","source":"Loading source...","source_hash":"ed4821316fe6134e","file":"modules/sandbox/domain/const/record/interface-message/index.ts","removed_at":null},
 			{"id":"domain/const/record/interface-message#loadingstoryd2bb97","kind":"text","parent_id":"domain/const/record/interface-message","role":"value","plural":0,"placeholders":"[]","source":"Loading story…","source_hash":"d2bb97a083329eb8","file":"modules/sandbox/domain/const/record/interface-message/index.ts","removed_at":null},
+			{"id":"domain/const/record/interface-message#localMcpBoundary","kind":"text","parent_id":"domain/const/record/interface-message","role":"hint","plural":0,"placeholders":"[]","source":"It answers only loopback requests and never exists on the public site. Projects outside the workspace register once and lease paths under their own root.","source_hash":"e0c552e11a19143e","file":"modules/sandbox/domain/const/record/interface-message/index.ts","removed_at":null},
 			{"id":"domain/const/record/interface-message#localdevelopment92bb50","kind":"text","parent_id":"domain/const/record/interface-message","role":"value","plural":0,"placeholders":"[]","source":"Local development","source_hash":"92bb50afc1e8975c","file":"modules/sandbox/domain/const/record/interface-message/index.ts","removed_at":null},
 			{"id":"domain/const/record/interface-message#localdevelopmentconnectingyour29173a","kind":"text","parent_id":"domain/const/record/interface-message","role":"value","plural":0,"placeholders":"[]","source":"Local development: connecting your packages","source_hash":"29173a5b9a184e38","file":"modules/sandbox/domain/const/record/interface-message/index.ts","removed_at":null},
 			{"id":"domain/const/record/interface-message#localdevserverac417b","kind":"text","parent_id":"domain/const/record/interface-message","role":"value","plural":0,"placeholders":"[]","source":"Local dev server","source_hash":"ac417bb6bcd4b93d","file":"modules/sandbox/domain/const/record/interface-message/index.ts","removed_at":null},
@@ -6846,6 +6847,7 @@
 			{"node_id":"domain/const/record/interface-message#loadingpreviewc02130","locale":"ru","value":"Загрузка предпросмотра…","status":"translated","updated_by":"code","updated_at":"2026-12-21T13:33:28.820Z"},
 			{"node_id":"domain/const/record/interface-message#loadingsourceed4821","locale":"ru","value":"Загрузка исходника…","status":"translated","updated_by":"code","updated_at":"2026-12-21T13:33:28.820Z"},
 			{"node_id":"domain/const/record/interface-message#loadingstoryd2bb97","locale":"ru","value":"Загрузка истории…","status":"translated","updated_by":"code","updated_at":"2026-12-21T13:33:28.820Z"},
+			{"node_id":"domain/const/record/interface-message#localMcpBoundary","locale":"ru","value":"Он отвечает только на локальные loopback-запросы и отсутствует на публичном сайте. Проекты за пределами рабочего пространства регистрируются один раз и арендуют пути внутри собственного корня.","status":"translated","updated_by":"code","updated_at":"2026-12-22T04:40:14.391Z"},
 			{"node_id":"domain/const/record/interface-message#localdevelopment92bb50","locale":"ru","value":"Локальная разработка","status":"translated","updated_by":"code","updated_at":"2026-12-21T13:33:28.820Z"},
 			{"node_id":"domain/const/record/interface-message#localdevelopmentconnectingyour29173a","locale":"ru","value":"Локальная разработка: подключение пакетов","status":"translated","updated_by":"code","updated_at":"2026-12-21T13:33:28.820Z"},
 			{"node_id":"domain/const/record/interface-message#localdevserverac417b","locale":"ru","value":"Локальный сервер разработки","status":"translated","updated_by":"code","updated_at":"2026-12-21T13:33:28.820Z"},
