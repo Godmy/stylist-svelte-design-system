@@ -206,7 +206,7 @@
 			{"code":"he","name":"Hebrew","native_name":"עברית","dir":"rtl","fallback":"en","enabled":1,"revision":1},
 			{"code":"hi","name":"Hindi","native_name":"हिन्दी","dir":"ltr","fallback":"en","enabled":1,"revision":1},
 			{"code":"ka","name":"Georgian","native_name":"ქართული","dir":"ltr","fallback":"en","enabled":1,"revision":1},
-			{"code":"ru","name":"Russian","native_name":"русский","dir":"ltr","fallback":"en","enabled":1,"revision":12},
+			{"code":"ru","name":"Russian","native_name":"русский","dir":"ltr","fallback":"en","enabled":1,"revision":13},
 			{"code":"zh","name":"Chinese","native_name":"中文","dir":"ltr","fallback":"en","enabled":1,"revision":1}
 		],
 		"node": [
@@ -1938,6 +1938,7 @@
 			{"id":"domain/component/organism/domain-settings#resetIcons","kind":"text","parent_id":"domain/component/organism/domain-settings","role":"action","plural":0,"placeholders":"[]","source":"Reset icon sizes","source_hash":"d67c01c6851a469c","file":"modules/sandbox/domain/const/record/domain-settings-message/index.ts","removed_at":null},
 			{"id":"domain/component/organism/domain-settings#schemeHint","kind":"text","parent_id":"domain/component/organism/domain-settings","role":"hint","plural":0,"placeholders":"[]","source":"Choose the palette used by the explorer.","source_hash":"e859fed5b7c08e59","file":"modules/sandbox/domain/const/record/domain-settings-message/index.ts","removed_at":null},
 			{"id":"domain/component/organism/domain-settings#search","kind":"text","parent_id":"domain/component/organism/domain-settings","role":"label","plural":0,"placeholders":"[]","source":"Search","source_hash":"49c266baaaa70981","file":"modules/sandbox/domain/const/record/domain-settings-message/index.ts","removed_at":null},
+			{"id":"domain/component/organism/domain-settings#system","kind":"text","parent_id":"domain/component/organism/domain-settings","role":"label","plural":0,"placeholders":"[]","source":"As in the system","source_hash":"5482495ab4e94226","file":"modules/sandbox/domain/const/record/domain-settings-message/index.ts","removed_at":null},
 			{"id":"domain/component/organism/domain-settings#title","kind":"text","parent_id":"domain/component/organism/domain-settings","role":"title","plural":0,"placeholders":"[]","source":"Settings","source_hash":"74a883a037bc227f","file":"modules/sandbox/domain/const/record/domain-settings-message/index.ts","removed_at":null},
 			{"id":"domain/component/page/stylist-components","kind":"component","parent_id":null,"role":null,"plural":0,"placeholders":null,"source":null,"source_hash":null,"file":"modules/sandbox/domain/const/record/stylist-preview-message/index.ts","removed_at":null},
 			{"id":"domain/component/page/stylist-components#aiGenerated","kind":"text","parent_id":"domain/component/page/stylist-components","role":"value","plural":0,"placeholders":"[]","source":"AI-Generated","source_hash":"7d176b1331d446ec","file":"modules/sandbox/domain/const/record/stylist-preview-message/index.ts","removed_at":null},
@@ -6408,6 +6409,7 @@
 			{"node_id":"domain/component/organism/domain-settings#resetIcons","locale":"ru","value":"Сбросить размеры","status":"translated","updated_by":"code","updated_at":"2026-12-21T08:18:56.187Z"},
 			{"node_id":"domain/component/organism/domain-settings#schemeHint","locale":"ru","value":"Палитра рабочей области.","status":"translated","updated_by":"code","updated_at":"2026-12-21T08:18:56.187Z"},
 			{"node_id":"domain/component/organism/domain-settings#search","locale":"ru","value":"Поиск","status":"translated","updated_by":"code","updated_at":"2026-12-21T08:18:56.187Z"},
+			{"node_id":"domain/component/organism/domain-settings#system","locale":"ru","value":"Как в системе","status":"translated","updated_by":"code","updated_at":"2026-12-22T04:14:59.947Z"},
 			{"node_id":"domain/component/organism/domain-settings#title","locale":"ru","value":"Настройки","status":"translated","updated_by":"code","updated_at":"2026-12-21T08:18:56.187Z"},
 			{"node_id":"domain/component/page/stylist-components#aiGenerated","locale":"ru","value":"Создано ИИ","status":"translated","updated_by":"code","updated_at":"2026-12-19T11:21:37.245Z"},
 			{"node_id":"domain/component/page/stylist-components#categories","locale":"ru","value":"Категории","status":"translated","updated_by":"code","updated_at":"2026-12-19T11:21:37.245Z"},
