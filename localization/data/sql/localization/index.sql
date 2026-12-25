@@ -1,5 +1,6 @@
 -- Variant C. owner is the source language, lang is the display language.
--- Bind Axiom bits as signed int64. Duplicate keys fail for manual resolution.
+-- A concept has a text key (code); its id is hashAxiom of the key in UTF-8, bound as signed
+-- int64 (BigInt.asIntN(64, bits)). Duplicate keys and ids fail for manual resolution.
 -- Enable foreign keys on every connection. Bootstrap the first language and
 -- its concept in one transaction, e.g. (owner, id) = (1001, 1001) in both.
 PRAGMA foreign_keys = ON;
@@ -23,6 +24,7 @@ CREATE TABLE IF NOT EXISTS concept_nodes (
     parent_id  INTEGER CHECK (parent_id <> id),
     next_id    INTEGER CHECK (next_id <> id),
     prev_id    INTEGER CHECK (prev_id <> id),
+    code       TEXT CHECK (length(trim(code)) > 0),
     PRIMARY KEY (owner, id),
     CHECK (prev_id <> next_id),
     FOREIGN KEY (owner, parent_id) REFERENCES concept_nodes(owner, id)
@@ -34,6 +36,8 @@ CREATE TABLE IF NOT EXISTS concept_nodes (
 ) WITHOUT ROWID;
 
 CREATE INDEX IF NOT EXISTS idx_concept_nodes_parent ON concept_nodes(owner, parent_id);
+CREATE UNIQUE INDEX IF NOT EXISTS idx_concept_nodes_code
+    ON concept_nodes(owner, code) WHERE code IS NOT NULL;
 CREATE UNIQUE INDEX IF NOT EXISTS idx_concept_nodes_next_id
     ON concept_nodes(owner, next_id) WHERE next_id IS NOT NULL;
 CREATE UNIQUE INDEX IF NOT EXISTS idx_concept_nodes_prev_id
