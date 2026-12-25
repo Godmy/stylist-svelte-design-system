@@ -39,6 +39,15 @@
 
 Суммарно в `const` — **45** сущностей.
 
+### Токены из layout — 2026-12-25
+
+Из `layout` перенесены 48 сущностей: 22 массива (`const/array`), 2 словаря (`const/map`: `aspect-ratio`, `cursor`) и 24 типа (`type/alias`). Таблица выше описывает состав до переноса.
+
+- Имена сохранены, меняется только домен адреса: `$stylist/layout/const/array/orientation` → `$stylist/design-token/const/array/orientation`.
+- Исключение — `shape`: в `design-token` уже был `TOKEN_SHAPE` (`circle`, `square`, `rounded`, `none`) для иконок. Девять геометрических фигур из `layout` получили адрес `shape-figure` и имена `TOKEN_SHAPE_FIGURE`, `TokenShapeFigure`.
+- `const/array/density` (`TOKEN_DENSITY`: `default`, `compact`, `spacious`) — варианты свойства компонента; `const/preset/density` (`DESIGN_TOKEN_DENSITY`) — отступы темы. Это разные сущности.
+- `overlay-layout-align` — единственный перенесённый тип без константы: union записан прямо в типе.
+
 ## Основные соглашения
 
 - `TOKEN_SPACE`, `TOKEN_RADIUS`, `TOKEN_FONT_SIZE`: шаг `0.25rem`; половина шага записывается через дефис (`3-5` → `0.875rem`). Описание шага как 4px предполагает корневой размер шрифта 16px.
