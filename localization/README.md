@@ -48,7 +48,7 @@ pickLocalized, подстановки inherited свойств, проверка
 | [design-token](../design-token/README.md): size/color-tone types и controls | LanguageSelector props/CSS/controls; catalog/seed failures не относятся к токенам        |
 | [theme](../theme/README.md), [typography](../typography/README.md)          | DSIAP/theme slots и SlotTypography; locale и theme contexts имеют отдельные lifecycle    |
 | [svg](../svg/README.md): Icon/Flag                                          | Props и accessible names selector/switcher                                               |
-| [layout](../layout/README.md): потребитель useFormat                        | Timeline labels при смене locale/timeZone; календарная span validation остаётся в layout |
+| [layout](../../layout/layout/README.md): потребитель useFormat                        | Timeline labels при смене locale/timeZone; календарная span validation остаётся в layout |
 
 Приоритет — LOC-003/004: resolver lookup и plural validation; затем identity каталогов и seed sync с их владельцами. Исторический запуск от 2026-12-18: 788 passed / 128 failed (124 seed, 4 catalog identity). Locale выбирает сайт, домен не читает URL/storage за него. При обновлении README tests/compiler/browser/build, seed generation и DB operations не запускались.
 

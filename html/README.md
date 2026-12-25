@@ -9,7 +9,7 @@
 | [typography](../typography/README.md): TYPOGRAPHY_PRESET → HTML_STYLE; wrappers → text components | Проверить preset/skin и DOM props отдельно; встречные repo imports не доказывают cycle конкретных модулей |
 | [theme](../theme/README.md): DSIAP/CSS; [design-token](../design-token/README.md): косвенные шкалы | Required vars и snapshot после skin/emission changes; прямых production imports design-token в html аудит не нашёл |
 | [svg](../svg/README.md), [mathml](../mathml/README.md) | Foreign roots, namespace, текст/атрибуты и round-trip; HtmlNode не универсальная модель всех трёх языков |
-| [layout](../layout/README.md), [localization](../localization/README.md) | Wrappers/attrs/events, DOM refs, focus binding, lang/dir и native controls |
+| [layout](../../layout/layout/README.md), [localization](../localization/README.md) | Wrappers/attrs/events, DOM refs, focus binding, lang/dir и native controls |
 
 Сначала исправляются validator/serializer/DOM attrs и state/dialog defects с регрессиями; отдельно восстанавливается check-html-domain. Исторические 224 passed от 2026-12-18 сохраняются вместе с неуспешным запуском этого скрипта (код 1, alias resolution в SSR). При обновлении README tests/compiler/browser/build/generation не запускались.
 

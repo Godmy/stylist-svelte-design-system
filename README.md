@@ -48,7 +48,7 @@ identity внешних каталогов kanban, scrum, skalar и stylist-prev
 | [svg](svg/README.md)                   | SVG primitives/assets, Icon/Flag, SvgNode и timeline/playback                     | stylist-svelte-svg, вложенный подмодуль        | [SVG](../../.docs/backlog/svg.md)          |
 | [theme](theme/README.md)               | Семантика темы, CSS emission, provider/context, режим и общие DSIAP-типы          | stylist-svelte-theme, вложенный подмодуль      | [TH](../../.docs/backlog/theme.md)         |
 | [typography](typography/README.md)     | Текстовые компоненты, shared text slots и TYPOGRAPHY_PRESET                       | stylist-svelte-typography, вложенный подмодуль | [TYP](../../.docs/backlog/typography.md)   |
-| [layout](layout/README.md)             | Компоновка/поверхности, landing/framework layouts и shared contracts              | stylist-svelte-layout, вложенный подмодуль     | [LAYOUT](../../.docs/backlog/layout.md)    |
+| [layout](../layout/layout/README.md)             | Компоновка/поверхности, landing/framework layouts и shared contracts              | stylist-svelte-layout, модуль `modules/layout`     | [LAYOUT](../../.docs/backlog/layout.md)    |
 
 Development, aliases, индексация, sandbox discovery, tests и упаковка управляются umbrella. Наличие source-адреса или generated export не подтверждает доступность сущности в опубликованном tarball. Исходное извлечение модуля из stylist-svelte связано с коммитом afb6258628fba28b6a9bfec6b959f1ea9dd3e4ea; это историческая справка, не текущая ревизия всех вложенных репозиториев.
 
