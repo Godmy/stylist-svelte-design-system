@@ -7,7 +7,7 @@ import Switcher from '$stylist/theme/component/molecule/theme-switcher/index.sve
 import Toggle from '$stylist/theme/component/atom/theme-mode-toggle/index.svelte';
 import NavBar from '$stylist/layout/component/molecule/nav-bar/index.svelte';
 import Drawer from '$stylist/layout/component/organism/site-navigation-drawer/index.svelte';
-import Hero from '$stylist/layout/component/organism/hero-banner/index.svelte';
+import Hero from '$stylist/hero/component/organism/hero-banner/index.svelte';
 import Shorts from '$stylist/svg/component/molecule/svg-shorts/index.svelte';
 import { ManagerThemeSettings } from '$stylist/theme/class/manager/theme-settings';
 import { ManagerThemeModeToggle } from '$stylist/theme/class/manager/theme-mode-toggle';
