@@ -14,12 +14,17 @@
 	<svg viewBox="0 0 460 260" role="img" aria-label={t('label')}>
 		<!-- Optic nerve, then the layers from outside in. -->
 		<path d="M92 176L22 204L32 232L108 200Z" fill="#e8b45c" stroke="#8a5a1c" />
-		<path d="M226 78Q286 130 226 182Z" fill="#cfe6f2" stroke="#5d8ba3" stroke-width="3" />
 		<circle cx="150" cy="130" r="102" fill="#f4efe4" stroke="#9b9482" />
 		<circle cx="150" cy="130" r="92" fill="#a8463c" />
 		<circle cx="150" cy="130" r="83" fill="#f2a65a" />
 		<circle cx="150" cy="130" r="75" fill="#fbe3dc" />
-		<path d="M208 72Q262 130 208 188Q222 130 208 72Z" fill="#cfe6f2" />
+		<!-- The front opens: the cornea and the chamber behind it cover the layers. -->
+		<path
+			d="M224 76Q292 130 224 184Q214 130 224 76Z"
+			fill="#cfe6f2"
+			stroke="#5d8ba3"
+			stroke-width="3"
+		/>
 		<path d="M224 74L231 110M224 186L231 150" stroke="#3b6b4a" stroke-width="9" />
 		<ellipse cx="216" cy="130" rx="14" ry="31" fill="#fff6c4" stroke="#a89640" />
 		<!-- Rays from the ends of the object cross in the lens. -->

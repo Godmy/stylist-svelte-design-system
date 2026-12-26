@@ -19,7 +19,15 @@
 	aria-label={t(state.model)}
 >
 	<defs>
-		<marker id="{id}-arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7">
+		<marker
+			id="{id}-arrow"
+			orient="auto"
+			viewBox="0 0 8 8"
+			refX="7"
+			refY="4"
+			markerWidth="7"
+			markerHeight="7"
+		>
 			<path d="M0 0L8 4L0 8Z" fill="context-stroke" />
 		</marker>
 	</defs>
