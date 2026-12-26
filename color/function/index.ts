@@ -8,18 +8,29 @@ export {
 } from './create';
 export {
 	mergeColorAdditive,
+	mergeColorBlend,
 	mergeColorSubtractive
 } from './merge';
 export {
+	resolveChordTones,
 	resolveColorComplement,
 	resolveColorContrast,
 	resolveGlassIndex,
-	resolveRefraction
+	resolveKeyColor,
+	resolveKeyScale,
+	resolveRefraction,
+	resolveToneColor,
+	resolveToneFrequency,
+	resolveToneName
 } from './resolve';
+export { serializeMelodyNotation } from './serialize';
 export {
 	transformHexToRgb,
 	transformLinearToSrgb,
+	transformNotationToMelody,
 	transformRgbToHex,
 	transformSrgbToLinear,
+	transformTextToMelody,
+	transformTextToSyllables,
 	transformWavelengthToHex
 } from './transform';

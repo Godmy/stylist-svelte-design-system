@@ -1,12 +1,20 @@
 /** AREA: STYLIST CODER MODEL -> AUTO-GENERATED */
+export type { RecipeColorAlphabet } from './color-alphabet';
+export type { RecipeColorChord } from './color-chord';
 export type { RecipeColorCircle } from './color-circle';
+export type { RecipeColorComposer } from './color-composer';
 export type { RecipeColorHatch } from './color-hatch';
+export type { RecipeColorKeyScale } from './color-key-scale';
 export type { RecipeColorKeyTable } from './color-key-table';
+export type { RecipeColorKeyboard } from './color-keyboard';
+export type { RecipeColorMelody } from './color-melody';
 export type { RecipeColorMixAdditive } from './color-mix-additive';
 export type { RecipeColorMixFigure } from './color-mix-figure';
 export type { RecipeColorMixSubtractive } from './color-mix-subtractive';
+export type { RecipeColorRules } from './color-rules';
 export type { RecipeColorScale } from './color-scale';
 export type { RecipeColorSign } from './color-sign';
+export type { RecipeColorText } from './color-text';
 export type { RecipeColorTopic } from './color-topic';
 export type { RecipeColorVisionModel } from './color-vision-model';
 export type { RecipeElectromagneticScale } from './electromagnetic-scale';

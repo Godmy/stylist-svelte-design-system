@@ -1,0 +1,77 @@
+import { afterEach, describe, expect, it, vi } from 'vitest';
+import { cleanup, fireEvent, render, screen } from '@testing-library/svelte';
+import ColorAlphabet from '$stylist/color/component/molecule/color-alphabet/index.svelte';
+import ColorChord from '$stylist/color/component/molecule/color-chord/index.svelte';
+import ColorKeyScale from '$stylist/color/component/molecule/color-key-scale/index.svelte';
+import ColorKeyboard from '$stylist/color/component/molecule/color-keyboard/index.svelte';
+import ColorText from '$stylist/color/component/molecule/color-text/index.svelte';
+import ColorComposer from '$stylist/color/component/organism/color-composer/index.svelte';
+import ColorRules from '$stylist/color/component/organism/color-rules/index.svelte';
+import { ManagerLocaleContext } from '$stylist/localization/class/manager/locale-context';
+import { LOCALIZATION_LOCALE_CONTEXT } from '$stylist/localization/const/value/locale-context';
+
+afterEach(cleanup);
+
+const ru = () =>
+	new Map([[LOCALIZATION_LOCALE_CONTEXT, { ...ManagerLocaleContext.DEFAULT, locale: 'ru' }]]);
+
+describe('colour music components', () => {
+	it('reports the pressed key', async () => {
+		const onnote = vi.fn();
+		render(ColorKeyboard, { props: { octaves: [3, 4], onnote }, context: ru() });
+		expect(screen.getAllByRole('button')).toHaveLength(24);
+		await fireEvent.click(screen.getByRole('button', { name: 'F♯4, изумрудный' }));
+		expect(onnote).toHaveBeenCalledWith({ step: 'emerald', octave: 4 });
+	});
+
+	it('names the chord from the bass up', () => {
+		render(ColorChord, { props: { root: 'scarlet', inversion: 1 } });
+		expect(screen.getByRole('img').getAttribute('aria-label')).toBe(
+			'C major chord from the bass up: E, G, C'
+		);
+	});
+
+	it('shows seven colours of a key and its general colour', () => {
+		render(ColorKeyScale, { props: { tonic: 'scarlet' }, context: ru() });
+		expect(screen.getAllByRole('listitem')).toHaveLength(7);
+		expect(screen.getByText('общий колорит: жёлтый')).toBeTruthy();
+	});
+
+	it('makes vowels buttons only with a handler', async () => {
+		const view = render(ColorAlphabet, { context: ru() });
+		expect(screen.queryByRole('button')).toBeNull();
+		const onvowel = vi.fn();
+		await view.rerender({ onvowel });
+		await fireEvent.click(screen.getByRole('button', { name: 'у: пурпурный, A♯' }));
+		expect(onvowel).toHaveBeenCalledWith({ step: 'purple', octave: 4 });
+	});
+
+	it('reads as the source text in both modes', async () => {
+		const text = 'Белый снег,  идёт\nс утрА';
+		const view = render(ColorText, { props: { text } });
+		expect(view.container.querySelector('p')!.textContent).toBe(text);
+		await view.rerender({ mode: 'syllables' });
+		expect(view.container.querySelector('p')!.textContent).toBe(text);
+	});
+
+	it('composes from a verse, marks notes outside the key and undoes', async () => {
+		render(ColorComposer, { props: { text: 'мама, у', key: 'c' }, context: ru() });
+		await fireEvent.click(screen.getByRole('button', { name: 'Превратить стихи в мелодию' }));
+		const notes = screen.getByRole<HTMLTextAreaElement>('textbox', { name: 'Ноты' });
+		expect(notes.value).toBe('D4 D4 - A#4');
+		expect(screen.getAllByRole('img', { name: 'вне тональности' })).toHaveLength(1);
+		await fireEvent.click(screen.getByRole('button', { name: 'Отменить' }));
+		await fireEvent.click(screen.getByRole('button', { name: 'Пауза' }));
+		expect(notes.value).toBe('D4 D4 - -');
+		await fireEvent.input(notes, { target: { value: 'C4 хм' } });
+		expect(screen.getByRole('alert').textContent).toContain('хм');
+	});
+
+	it('lists the rules and skips unknown keys', async () => {
+		const view = render(ColorRules, { context: ru() });
+		expect(screen.getAllByRole('listitem')).toHaveLength(9);
+		expect(screen.getByText('Гласная — это цвет и нота')).toBeTruthy();
+		await view.rerender({ rules: ['note', 'missing'] });
+		expect(screen.getAllByRole('listitem')).toHaveLength(1);
+	});
+});

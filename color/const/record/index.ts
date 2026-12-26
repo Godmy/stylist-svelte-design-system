@@ -1,9 +1,18 @@
 /** AREA: STYLIST CODER MODEL -> AUTO-GENERATED */
+export { COLOR_ALPHABET_MESSAGE } from './color-alphabet-message';
+export { COLOR_CHORD_MESSAGE } from './color-chord-message';
 export { COLOR_CIRCLE_MESSAGE } from './color-circle-message';
+export { COLOR_COMPOSER_MESSAGE } from './color-composer-message';
 export { COLOR_HATCH_PATH } from './color-hatch-path';
 export { COLOR_KEY_ASSOCIATION } from './color-key-association';
+export { COLOR_KEY_SCALE_MESSAGE } from './color-key-scale-message';
 export { COLOR_KEY_TABLE_MESSAGE } from './color-key-table-message';
+export { COLOR_KEY_TONIC } from './color-key-tonic';
+export { COLOR_KEYBOARD_MESSAGE } from './color-keyboard-message';
+export { COLOR_MELODY_MESSAGE } from './color-melody-message';
 export { COLOR_MIX_MESSAGE } from './color-mix-message';
+export { COLOR_OCTAVE_TINT } from './color-octave-tint';
+export { COLOR_RULE } from './color-rule';
 export { COLOR_SCALE } from './color-scale';
 export { COLOR_SCALE_MESSAGE } from './color-scale-message';
 export { COLOR_SCALE_VIEW_MESSAGE } from './color-scale-view-message';
@@ -11,6 +20,7 @@ export { COLOR_SIGN_PATH } from './color-sign-path';
 export { COLOR_TOPIC } from './color-topic';
 export { COLOR_TOPIC_MESSAGE } from './color-topic-message';
 export { COLOR_VISION_MODEL_MESSAGE } from './color-vision-model-message';
+export { COLOR_VOWEL_STEP } from './color-vowel-step';
 export { ELECTROMAGNETIC_RANGE } from './electromagnetic-range';
 export { COLOR_ELECTROMAGNETIC_SCALE_MESSAGE } from './electromagnetic-scale-message';
 export { COLOR_EYE_DIAGRAM_MESSAGE } from './eye-diagram-message';

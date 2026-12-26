@@ -4,11 +4,17 @@ export {
 	ColorSign
 } from './atom';
 export {
+	ColorAlphabet,
+	ColorChord,
 	ColorCircle,
+	ColorKeyScale,
+	ColorKeyboard,
+	ColorMelody,
 	ColorMixAdditive,
 	ColorMixFigure,
 	ColorMixSubtractive,
 	ColorScale,
+	ColorText,
 	ColorVisionModel,
 	ElectromagneticScale,
 	EyeDiagram,
@@ -17,6 +23,8 @@ export {
 	SpectrumBand
 } from './molecule';
 export {
+	ColorComposer,
 	ColorKeyTable,
+	ColorRules,
 	ColorTopic
 } from './organism';
