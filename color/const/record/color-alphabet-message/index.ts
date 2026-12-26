@@ -5,7 +5,7 @@ export const COLOR_ALPHABET_MESSAGE = {
 	id: 'color/component/molecule/color-alphabet',
 	role: { plain: 'label', iotated: 'label', weak: 'label' },
 	text: {
-		en: { plain: 'Plain vowels', iotated: 'Iotated vowels', weak: 'Unstressed о and е' },
-		ru: { plain: 'Простые гласные', iotated: 'Йотированные', weak: 'Безударные о и е' }
+		en: { plain: 'Plain vowels', iotated: 'Iotated vowels', weak: 'Unstressed е' },
+		ru: { plain: 'Простые гласные', iotated: 'Йотированные', weak: 'Безударная е' }
 	}
 } as const satisfies MessageCatalog;

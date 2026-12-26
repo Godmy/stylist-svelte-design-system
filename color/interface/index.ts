@@ -8,6 +8,7 @@ export type {
 	RecipeColorKeyScale,
 	RecipeColorKeyTable,
 	RecipeColorKeyboard,
+	RecipeColorLightPart,
 	RecipeColorMelody,
 	RecipeColorMixAdditive,
 	RecipeColorMixFigure,

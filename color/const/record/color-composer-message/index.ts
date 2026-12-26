@@ -4,6 +4,9 @@ import type { MessageCatalog } from '$stylist/localization/type/object/message-c
 export const COLOR_COMPOSER_MESSAGE = {
 	id: 'color/component/organism/color-composer',
 	role: {
+		work: 'label',
+		none: 'value',
+		stack: 'label',
 		screen: 'aria-label',
 		text: 'label',
 		hint: 'hint',
@@ -24,6 +27,9 @@ export const COLOR_COMPOSER_MESSAGE = {
 	},
 	text: {
 		en: {
+			work: 'Example',
+			none: 'choose a work',
+			stack: 'Add to the last chord',
 			screen: 'Color of the current sound',
 			text: 'Verse',
 			hint: 'Mark stress with a capital vowel inside a word: the stressed note is longer.',
@@ -43,6 +49,9 @@ export const COLOR_COMPOSER_MESSAGE = {
 			empty: 'Write a verse or press the keys.'
 		},
 		ru: {
+			work: 'Пример',
+			none: 'выберите произведение',
+			stack: 'Добавлять к последнему аккорду',
 			screen: 'Цвет текущего звука',
 			text: 'Стихи',
 			hint: 'Отметьте ударение заглавной гласной внутри слова: ударная нота длиннее.',

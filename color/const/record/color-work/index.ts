@@ -1,0 +1,61 @@
+import type { ColorWork } from '$stylist/color/type/object/color-work';
+
+/** Works that Yuryev coloured in the filmstrip; all of them are in the public domain. */
+export const COLOR_WORK: Readonly<Record<string, ColorWork>> = {
+	kimigayo: {
+		title: { en: 'Kimigayo, the opening', ru: '«Кимигайо», начало' },
+		author: { en: 'the anthem of Japan', ru: 'гимн Японии' },
+		source: { en: 'frame 103', ru: 'кадр 103' },
+		tempo: 70,
+		notation:
+			'D4[ki] C4[mi] D4[ga] E4 G4[yo] E4 D4[wa]:2 E4[chi] G4[yo] A4[ni] G4:0.5 A4:0.5 D5[ya] B4[chi] A4[yo] G4[ni]'
+	},
+	'ave-maria': {
+		title: { en: 'Ave Maria, the opening', ru: '«Аве Мария», начало' },
+		author: { en: 'Franz Schubert', ru: 'Франц Шуберт' },
+		source: { en: 'Prometheus, table 28b', ru: '«Прометей», таблица 28б' },
+		note: {
+			en: 'Written in C major, as in the table.',
+			ru: 'Записано в до мажоре, как в таблице.'
+		},
+		tempo: 50,
+		key: 'c',
+		notation: 'C5[А]:1.5 B4[вэ]:0.25 C5[Ма]:0.25 E5[ри]:1.75 D5[и]:0.25 C5[я]'
+	},
+	blessing: {
+		title: { en: 'I Bless You, Forests, the opening', ru: '«Благословляю вас, леса», начало' },
+		author: {
+			en: 'Pyotr Tchaikovsky, words by Aleksey Tolstoy',
+			ru: 'П. И. Чайковский, слова А. К. Толстого'
+		},
+		source: {
+			en: 'frame 92; Prometheus, table 28b',
+			ru: 'кадр 92; «Прометей», таблица 28б'
+		},
+		tempo: 60,
+		key: 'd',
+		notation:
+			'F#3[Бла]:0.5 G3[го]:0.5 A3[слов]:0.5 A3[ля]:0.5 C#3[ю]:0.5 D3[вас]:0.5 E3[ле]:0.5 F#3[са]:1.5'
+	},
+	basho: {
+		title: { en: 'Haiku about the autumn wind', ru: 'Хайку об осеннем ветре' },
+		author: { en: 'Matsuo Bashō', ru: 'Мацуо Басё' },
+		source: { en: 'frame 104', ru: 'кадр 104' },
+		note: {
+			en: 'Japanese written in Cyrillic. The last syllable is spelled дзэ, as it sounds and as it is colored in the frame.',
+			ru: 'Японский текст кириллицей. Последний слог записан как «дзэ»: так он звучит и так раскрашен в кадре.'
+		},
+		tempo: 90,
+		text: 'Иси яма-но\nиси ёри сироси\nаки-но кадзэ'
+	},
+	mayakovsky: {
+		title: {
+			en: 'An Extraordinary Adventure, an excerpt',
+			ru: '«Необычайное приключение», отрывок'
+		},
+		author: { en: 'Vladimir Mayakovsky', ru: 'Владимир Маяковский' },
+		source: { en: 'frame 98', ru: 'кадр 98' },
+		tempo: 140,
+		text: 'ПойдЁм, поЭт,\nвзорИм,\nвспоЁм,\nу мИра в сЕром хлАме.\nЯ бУду сОлнце лить своЁ,\nа ты — своЁ,\nстихАми!'
+	}
+};

@@ -6,7 +6,7 @@ import type { ColorSyllable } from '$stylist/color/type/object/color-syllable';
  *
  * Stress is marked with an acute accent (`а́`) or a capital vowel inside a word (`пУть`); `ё` and
  * the vowel of a one-syllable word of three letters or more are stressed as well. Where stress is
- * known, an unstressed `е` becomes emerald and an unstressed `о` orange (frame 97). A sonorant
+ * known, an unstressed `е` becomes emerald (frames 97 and 98). A sonorant
  * before another consonant closes its syllable: `ла-зур-ная`.
  */
 export function transformTextToSyllables(text: string): readonly ColorSyllable[] {
@@ -45,12 +45,7 @@ export function transformTextToSyllables(text: string): readonly ColorSyllable[]
 				before,
 				vowel,
 				after: word.slice(open, start),
-				step:
-					weak && letter === 'е'
-						? 'emerald'
-						: weak && letter === 'о'
-							? 'orange'
-							: COLOR_VOWEL_STEP[letter],
+				step: weak && letter === 'е' ? 'emerald' : COLOR_VOWEL_STEP[letter],
 				stressed: marked[index]
 			};
 		});

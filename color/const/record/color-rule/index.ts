@@ -64,12 +64,12 @@ export const COLOR_RULE: Readonly<Record<string, ColorRuleEntry>> = {
 	stress: {
 		title: { en: 'Stress is length', ru: 'Ударение — это длительность' },
 		text: {
-			en: 'A stressed syllable lasts twice as long. An unstressed Е shifts to emerald and an unstressed О to orange, as they sound weaker.',
-			ru: 'Ударный слог длится вдвое дольше. Безударная е уходит в изумрудный, а безударная о — в оранжевый: звучат они слабее.'
+			en: 'A stressed syllable lasts twice as long. An unstressed Е shifts to emerald; the other vowels keep their colors.',
+			ru: 'Ударный слог длится вдвое дольше. Безударная е уходит в изумрудный, остальные гласные цвет сохраняют.'
 		},
 		source: {
-			en: 'reconstructed from frames 97 and 99',
-			ru: 'восстановлено по кадрам 97 и 99'
+			en: 'reconstructed from frames 97 and 98',
+			ru: 'восстановлено по кадрам 97 и 98'
 		}
 	},
 	rest: {

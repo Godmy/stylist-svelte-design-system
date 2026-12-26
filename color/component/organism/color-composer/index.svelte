@@ -7,29 +7,30 @@
 	import { COLOR_COMPOSER_MESSAGE } from '$stylist/color/const/record/color-composer-message';
 	import { COLOR_KEY_TABLE_MESSAGE } from '$stylist/color/const/record/color-key-table-message';
 	import type { RecipeColorComposer } from '$stylist/color/interface/recipe/color-composer';
+	import { useLocale } from '$stylist/localization/function/hook/use-locale';
 	import { useMessage } from '$stylist/localization/function/hook/use-message';
+	import { pickLocalized } from '$stylist/localization/function/resolve/localized-text';
 
 	let {
 		text = $bindable(''),
 		notation = $bindable(''),
 		tempo = $bindable(120),
 		key = $bindable(''),
+		works,
 		class: className,
 		...rest
 	}: RecipeColorComposer = $props();
 
-	const state = createColorComposerState(() => ({ text, notation, tempo, key }));
+	const state = createColorComposerState(() => ({ text, notation, tempo, key, works }));
+	const locale = useLocale();
 	const t = useMessage(COLOR_COMPOSER_MESSAGE);
 	const keyName = useMessage(COLOR_KEY_TABLE_MESSAGE);
 </script>
 
 <div {...rest} class={['c-color-composer', className]}>
-	<div
-		class="c-color-composer__screen"
-		role="img"
-		aria-label={t('screen')}
-		style:background-color={state.screen}
-	></div>
+	<div class="c-color-composer__screen" role="img" aria-label={t('screen')}>
+		{#each state.screen as hex, order (order)}<span style:background-color={hex}></span>{/each}
+	</div>
 
 	<div class="c-color-composer__bar">
 		<button
@@ -50,7 +51,29 @@
 				{#each TOKEN_COLOR_KEY as item (item)}<option value={item}>{keyName(item)}</option>{/each}
 			</select>
 		</label>
+		<label
+			>{t('work')}
+			<select
+				onchange={(event) => {
+					const chosen = state.open(event.currentTarget.value);
+					if (chosen) ({ text, notation, tempo, key } = chosen);
+				}}
+			>
+				<option value="">{t('none')}</option>
+				{#each Object.entries(state.works) as [id, item] (id)}
+					<option value={id}>{pickLocalized(item.title, locale.locale, locale.fallback)}</option>
+				{/each}
+			</select>
+		</label>
 	</div>
+
+	{#if state.work}
+		<p class="c-color-composer__hint">
+			{pickLocalized(state.work.author, locale.locale, locale.fallback)}
+			({pickLocalized(state.work.source, locale.locale, locale.fallback)}).
+			{#if state.work.note}{pickLocalized(state.work.note, locale.locale, locale.fallback)}{/if}
+		</p>
+	{/if}
 
 	{#if state.notes.length}
 		<ColorMelody notes={state.notes} active={state.active} scale={state.scale} />
@@ -85,6 +108,10 @@
 					{#each [0.5, 1, 2, 3, 4] as value (value)}<option {value}>{value}</option>{/each}
 				</select>
 			</label>
+			<label class="c-color-composer__check"
+				><input type="checkbox" bind:checked={state.stacking} />
+				{t('stack')}</label
+			>
 			<button type="button" onclick={() => (notation = state.append())}>{t('rest')}</button>
 			<button type="button" disabled={!state.notes.length} onclick={() => (notation = state.undo())}
 				>{t('undo')}</button
@@ -118,18 +145,23 @@
 	}
 
 	.c-color-composer__screen {
+		display: flex;
+		flex-direction: column;
+		overflow: hidden;
 		height: 9rem;
+		background: #000000;
 		border: 1px solid var(--color-border-primary);
 		border-radius: 0.5rem;
 	}
 
 	/* Fast flashes of colour are uncomfortable and may be dangerous: fade between them. */
-	.c-color-composer__screen {
+	.c-color-composer__screen span {
+		flex: 1;
 		transition: background-color 180ms ease;
 	}
 
 	@media (prefers-reduced-motion: reduce) {
-		.c-color-composer__screen {
+		.c-color-composer__screen span {
 			transition-duration: 1s;
 		}
 	}
@@ -155,6 +187,13 @@
 	.c-color-composer label {
 		display: grid;
 		gap: 0.25rem;
+	}
+
+	.c-color-composer label.c-color-composer__check {
+		display: flex;
+		align-items: center;
+		gap: 0.5rem;
+		padding-block: 0.5rem;
 	}
 
 	.c-color-composer__hint {

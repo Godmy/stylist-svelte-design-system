@@ -14,7 +14,7 @@ export class ManagerColorMelodyPlayer {
 	/** Plays one tone at once. */
 	sound(tone: ColorTone, seconds = 0.4): void {
 		const context = this.#open();
-		this.#voice(context, tone, context.currentTime, seconds);
+		this.#voice(context, tone, context.currentTime, seconds, 0.25);
 	}
 
 	/** Plays the notes in turn; `onnote` gets the index of each one and `undefined` at the end. */
@@ -29,7 +29,10 @@ export class ManagerColorMelodyPlayer {
 				return;
 			}
 			const seconds = (note.beats * 60) / tempo;
-			if (note.tone) this.#voice(context, note.tone, context.currentTime, seconds);
+			const tones = note.tone ? [note.tone, ...(note.chord ?? [])] : [];
+			// The sum of the voices stays below the clipping level.
+			const loudness = Math.min(0.25, 0.8 / Math.max(tones.length, 1));
+			for (const tone of tones) this.#voice(context, tone, context.currentTime, seconds, loudness);
 			onnote(index);
 			this.#timer = setTimeout(() => next(index + 1), seconds * 1000);
 		};
@@ -57,15 +60,21 @@ export class ManagerColorMelodyPlayer {
 		return this.#context;
 	}
 
-	#voice(context: AudioContext, tone: ColorTone, start: number, seconds: number): void {
+	#voice(
+		context: AudioContext,
+		tone: ColorTone,
+		start: number,
+		seconds: number,
+		loudness: number
+	): void {
 		const voice = context.createOscillator();
 		const volume = context.createGain();
 		voice.type = 'triangle';
 		voice.frequency.value = resolveToneFrequency(tone);
 		// Short fades keep the edges of the note from clicking.
 		volume.gain.setValueAtTime(0, start);
-		volume.gain.linearRampToValueAtTime(0.25, start + 0.02);
-		volume.gain.setValueAtTime(0.25, start + Math.max(seconds - 0.08, 0.03));
+		volume.gain.linearRampToValueAtTime(loudness, start + 0.02);
+		volume.gain.setValueAtTime(loudness, start + Math.max(seconds - 0.08, 0.03));
 		volume.gain.linearRampToValueAtTime(0, start + Math.max(seconds, 0.05));
 		voice.connect(volume).connect(context.destination);
 		voice.onended = () => this.#voices.delete(voice);

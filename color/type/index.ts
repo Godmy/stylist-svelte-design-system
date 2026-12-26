@@ -12,6 +12,8 @@ export type {
 	EyePart
 } from './alias';
 export type {
+	ColorLightRemark,
+	ColorLightRun,
 	ColorMixture,
 	ColorNote,
 	ColorPoint,
@@ -20,5 +22,6 @@ export type {
 	ColorScaleEntry,
 	ColorSyllable,
 	ColorTone,
-	ColorTopicEntry
+	ColorTopicEntry,
+	ColorWork
 } from './object';

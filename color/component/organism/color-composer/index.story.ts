@@ -14,5 +14,8 @@ export default {
 		tempo: { type: 'range', min: 40, max: 240, step: 5 },
 		key: { type: 'select', options: ['', ...TOKEN_COLOR_KEY] }
 	},
-	presets: { scale: { notation: 'C4 D4 E4 F4 G4 A4 B4 C5:2', key: 'c' } }
+	presets: {
+		scale: { notation: 'C4 D4 E4 F4 G4 A4 B4 C5:2', key: 'c' },
+		chords: { notation: 'C4+E4+G4:2 F4+A4+C5:2 G4+B4+D5:2 C4+E4+G4+C5:4', key: 'c' }
+	}
 } satisfies ContractStory<RecipeColorComposer>;

@@ -3,7 +3,7 @@ import { COLOR_SCALE } from '$stylist/color/const/record/color-scale';
 import type { RecipeColorAlphabet } from '$stylist/color/interface/recipe/color-alphabet';
 import type { ColorScaleStep } from '$stylist/color/type/alias/color-scale-step';
 
-/** Rows of ColorAlphabet: plain vowels, iotated ones and, in Cyrillic, the weak о and е. */
+/** Rows of ColorAlphabet: plain vowels, iotated ones and, in Cyrillic, the weak е. */
 export function createColorAlphabetState(getProps: () => RecipeColorAlphabet) {
 	const props = $derived(getProps());
 	const rows = $derived.by(() => {
@@ -16,10 +16,7 @@ export function createColorAlphabetState(getProps: () => RecipeColorAlphabet) {
 				? [
 						{
 							kind: 'weak' as const,
-							cells: [
-								{ step: 'orange' as const, letter: 'о' },
-								{ step: 'emerald' as const, letter: 'е' }
-							]
+							cells: [{ step: 'emerald' as const, letter: 'е' }]
 						}
 					]
 				: [])

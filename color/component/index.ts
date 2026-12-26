@@ -25,6 +25,7 @@ export {
 export {
 	ColorComposer,
 	ColorKeyTable,
+	ColorLightPart,
 	ColorRules,
 	ColorTopic
 } from './organism';

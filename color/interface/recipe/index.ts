@@ -7,6 +7,7 @@ export type { RecipeColorHatch } from './color-hatch';
 export type { RecipeColorKeyScale } from './color-key-scale';
 export type { RecipeColorKeyTable } from './color-key-table';
 export type { RecipeColorKeyboard } from './color-keyboard';
+export type { RecipeColorLightPart } from './color-light-part';
 export type { RecipeColorMelody } from './color-melody';
 export type { RecipeColorMixAdditive } from './color-mix-additive';
 export type { RecipeColorMixFigure } from './color-mix-figure';

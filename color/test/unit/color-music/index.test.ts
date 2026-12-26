@@ -130,7 +130,7 @@ describe('alphabet and music', () => {
 
 	it('turns a verse into notes with stress and rests', () => {
 		expect(serializeMelodyNotation(transformTextToMelody('МАма, он дОма.'))).toBe(
-			'D4:2 D4 - C#4 C4:2 D4'
+			'D4[МА]:2 D4[ма] - C4[он] C4[дО]:2 D4[ма]'
 		);
 		expect(transformTextToMelody('… , !')).toEqual([]);
 	});

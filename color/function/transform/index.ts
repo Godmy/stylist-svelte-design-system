@@ -1,5 +1,6 @@
 /** AREA: STYLIST CODER MODEL -> AUTO-GENERATED */
 export { transformHexToRgb } from './hex-to-rgb';
+export { transformLightStrand } from './light-strand';
 export { transformLinearToSrgb } from './linear-to-srgb';
 export { transformNotationToMelody } from './notation-to-melody';
 export { transformRgbToHex } from './rgb-to-hex';

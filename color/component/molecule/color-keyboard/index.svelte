@@ -37,7 +37,8 @@
 						'c-color-keyboard__key',
 						sharp && 'c-color-keyboard__key--sharp',
 						outside && 'c-color-keyboard__key--outside',
-						active?.step === step && active.octave === octave && 'c-color-keyboard__key--active'
+						active?.some((item) => item.step === step && item.octave === octave) &&
+							'c-color-keyboard__key--active'
 					]}
 					style:background-color={hex}
 					style:color={resolveColorContrast(hex)}

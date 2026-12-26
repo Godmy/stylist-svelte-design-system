@@ -18,6 +18,7 @@ export {
 	resolveGlassIndex,
 	resolveKeyColor,
 	resolveKeyScale,
+	resolveNoteLayers,
 	resolveRefraction,
 	resolveToneColor,
 	resolveToneFrequency,
@@ -26,6 +27,7 @@ export {
 export { serializeMelodyNotation } from './serialize';
 export {
 	transformHexToRgb,
+	transformLightStrand,
 	transformLinearToSrgb,
 	transformNotationToMelody,
 	transformRgbToHex,
