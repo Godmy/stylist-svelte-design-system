@@ -5,6 +5,15 @@ export type {
 	ColorScaleAchromatic,
 	ColorScaleLayer,
 	ColorScaleStep,
-	ColorTriple
+	ColorTopicKey,
+	ColorTriple,
+	ElectromagneticBand,
+	EyePart
 } from './alias';
-export type { ColorMixture, ColorRgb, ColorScaleEntry } from './object';
+export type {
+	ColorMixture,
+	ColorPoint,
+	ColorRgb,
+	ColorScaleEntry,
+	ColorTopicEntry
+} from './object';

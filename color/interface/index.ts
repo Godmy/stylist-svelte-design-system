@@ -8,5 +8,11 @@ export type {
 	RecipeColorMixSubtractive,
 	RecipeColorScale,
 	RecipeColorSign,
+	RecipeColorTopic,
+	RecipeColorVisionModel,
+	RecipeElectromagneticScale,
+	RecipeEyeDiagram,
+	RecipeEyeSensitivity,
+	RecipePrismDispersion,
 	RecipeSpectrumBand
 } from './recipe';
