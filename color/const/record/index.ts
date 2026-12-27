@@ -27,7 +27,7 @@ export { COLOR_NOTE_ASSOCIATION } from './color-note-association';
 export { COLOR_NOTE_TABLE_MESSAGE } from './color-note-table-message';
 export { COLOR_OCTAVE_TINT } from './color-octave-tint';
 export { COLOR_OCTAVE_WARMTH } from './color-octave-warmth';
-export { COLOR_PALETTE_MESSAGE } from './color-palette-message';
+export { COLOR_ROW_MESSAGE } from './color-row-message';
 export { COLOR_RULE } from './color-rule';
 export { COLOR_SCALE } from './color-scale';
 export { COLOR_SCALE_MESSAGE } from './color-scale-message';

@@ -22,7 +22,7 @@ export type { RecipeColorMixFigure } from './color-mix-figure';
 export type { RecipeColorMixLaw } from './color-mix-law';
 export type { RecipeColorMixSubtractive } from './color-mix-subtractive';
 export type { RecipeColorNoteTable } from './color-note-table';
-export type { RecipeColorPalette } from './color-palette';
+export type { RecipeColorRow } from './color-row';
 export type { RecipeColorRules } from './color-rules';
 export type { RecipeColorScale } from './color-scale';
 export type { RecipeColorSign } from './color-sign';

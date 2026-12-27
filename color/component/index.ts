@@ -15,7 +15,7 @@ export {
 	ColorMixFigure,
 	ColorMixLaw,
 	ColorMixSubtractive,
-	ColorPalette,
+	ColorRow,
 	ColorScale,
 	ColorSignScore,
 	ColorSolid,

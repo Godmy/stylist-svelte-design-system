@@ -1,12 +1,12 @@
-import StoryComponent from '$stylist/color/component/molecule/color-palette/index.svelte';
-import type { RecipeColorPalette } from '$stylist/color/interface/recipe/color-palette';
+import StoryComponent from '$stylist/color/component/molecule/color-row/index.svelte';
+import type { RecipeColorRow } from '$stylist/color/interface/recipe/color-row';
 import type { ContractStory } from '$stylist/html/interface/contract/story';
 
 export default {
 	component: StoryComponent,
-	title: 'ColorPalette',
+	title: 'ColorRow',
 	description: 'Sixteen steps with pairs, or the twenty-four colours of Gidoni’s console.',
 	args: { palette: 'sixteen' },
 	controls: { palette: { type: 'select', options: ['sixteen', 'console'] } },
 	presets: { console: { palette: 'console' } }
-} satisfies ContractStory<RecipeColorPalette>;
+} satisfies ContractStory<RecipeColorRow>;

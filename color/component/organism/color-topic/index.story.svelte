@@ -19,7 +19,7 @@
 	import ColorDisc from '$stylist/color/component/molecule/color-disc/index.svelte';
 	import ChromaticityDiagram from '$stylist/color/component/molecule/chromaticity-diagram/index.svelte';
 	import ColorSolid from '$stylist/color/component/molecule/color-solid/index.svelte';
-	import ColorPalette from '$stylist/color/component/molecule/color-palette/index.svelte';
+	import ColorRow from '$stylist/color/component/molecule/color-row/index.svelte';
 	import ColorNoteTable from '$stylist/color/component/organism/color-note-table/index.svelte';
 	import ColorVowelTable from '$stylist/color/component/organism/color-vowel-table/index.svelte';
 	import { TOKEN_COLOR_SCALE_STEP } from '$stylist/color/const/array/color-scale-step';
@@ -52,7 +52,7 @@
 	{:else if props.topic === 'color-disc'}<ColorDisc colors={['#ffcb06', '#3e59a8']} />
 	{:else if props.topic === 'chromaticity-diagram'}<ChromaticityDiagram />
 	{:else if props.topic === 'color-solid'}<ColorSolid />
-	{:else if props.topic === 'color-palette'}<ColorPalette />
+	{:else if props.topic === 'color-row'}<ColorRow />
 	{:else if props.topic === 'color-note-table'}<ColorNoteTable />
 	{:else if props.topic === 'color-vowel-table'}<ColorVowelTable />{/if}
 </ColorTopic>

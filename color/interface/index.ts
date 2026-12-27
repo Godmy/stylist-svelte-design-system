@@ -23,7 +23,7 @@ export type {
 	RecipeColorMixLaw,
 	RecipeColorMixSubtractive,
 	RecipeColorNoteTable,
-	RecipeColorPalette,
+	RecipeColorRow,
 	RecipeColorRules,
 	RecipeColorScale,
 	RecipeColorSign,

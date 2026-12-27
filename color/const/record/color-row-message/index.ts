@@ -1,8 +1,8 @@
 import type { MessageCatalog } from '$stylist/localization/type/object/message-catalog';
 
-/** Messages of ColorPalette. */
-export const COLOR_PALETTE_MESSAGE = {
-	id: 'color/component/molecule/color-palette',
+/** Messages of ColorRow. */
+export const COLOR_ROW_MESSAGE = {
+	id: 'color/component/molecule/color-row',
 	role: {
 		sixteen: 'aria-label',
 		console: 'aria-label',

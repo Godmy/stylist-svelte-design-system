@@ -53,7 +53,7 @@
 | `molecule/color-disc`            | вертушка Максвелла                                                                         | кадр 41                    |
 | `molecule/chromaticity-diagram`  | цветовой график и линия смешения                                                           | кадр 41                    |
 | `molecule/color-solid`           | срез цветового тела                                                                        | кадр 42                    |
-| `molecule/color-palette`         | ряд из 16 ступеней, пульт Гидони                                                           | таблицы 3, 9б              |
+| `molecule/color-row`             | ряд из 16 ступеней, пульт Гидони                                                           | таблицы 3, 9б              |
 | `page/color-atlas`               | всё вместе на одной странице                                                               | —                          |
 
 ## Поток данных

@@ -249,7 +249,7 @@ export const COLOR_TOPIC: Readonly<Record<ColorTopicKey, ColorTopicEntry>> = {
 		},
 		source: { en: 'filmstrip, frame 42', ru: 'диафильм, кадр 42' }
 	},
-	'color-palette': {
+	'color-row': {
 		title: {
 			en: 'Sixteen steps and twenty-four colors',
 			ru: 'Шестнадцать ступеней и двадцать четыре цвета'

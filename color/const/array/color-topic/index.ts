@@ -19,7 +19,7 @@ export const TOKEN_COLOR_TOPIC = [
 	'color-disc',
 	'chromaticity-diagram',
 	'color-solid',
-	'color-palette',
+	'color-row',
 	'color-note-table',
 	'color-vowel-table'
 ] as const;

@@ -13,7 +13,7 @@ export { ColorMixAdditive } from './color-mix-additive/index';
 export { ColorMixFigure } from './color-mix-figure/index';
 export { ColorMixLaw } from './color-mix-law/index';
 export { ColorMixSubtractive } from './color-mix-subtractive/index';
-export { ColorPalette } from './color-palette/index';
+export { ColorRow } from './color-row/index';
 export { ColorScale } from './color-scale/index';
 export { ColorSignScore } from './color-sign-score/index';
 export { ColorSolid } from './color-solid/index';

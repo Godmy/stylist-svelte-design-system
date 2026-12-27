@@ -6,7 +6,7 @@
 	import ColorDisc from '$stylist/color/component/molecule/color-disc/index.svelte';
 	import ColorImpression from '$stylist/color/component/molecule/color-impression/index.svelte';
 	import ColorMixLaw from '$stylist/color/component/molecule/color-mix-law/index.svelte';
-	import ColorPalette from '$stylist/color/component/molecule/color-palette/index.svelte';
+	import ColorRow from '$stylist/color/component/molecule/color-row/index.svelte';
 	import ColorSolid from '$stylist/color/component/molecule/color-solid/index.svelte';
 	import ColorTranslation from '$stylist/color/component/molecule/color-translation/index.svelte';
 	import ColorCombination from '$stylist/color/component/organism/color-combination/index.svelte';
@@ -62,10 +62,10 @@
 			<ColorTopic topic="color-disc"><ColorDisc colors={state.palette} /></ColorTopic>
 		</div>
 	</div>
-	<ColorTopic topic="color-palette">
+	<ColorTopic topic="color-row">
 		<div class="c-color-atlas__stack">
-			<ColorPalette />
-			<ColorPalette palette="console" />
+			<ColorRow />
+			<ColorRow palette="console" />
 		</div>
 	</ColorTopic>
 	{#each TOKEN_COLOR_HARMONY_AUTHOR as author (author)}<ColorHarmony {author} />{/each}
