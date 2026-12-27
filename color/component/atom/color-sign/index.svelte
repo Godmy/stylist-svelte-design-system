@@ -4,7 +4,13 @@
 	import type { RecipeColorSign } from '$stylist/color/interface/recipe/color-sign';
 	import { useMessage } from '$stylist/localization/function/hook/use-message';
 
-	let { step, decorative = false, class: className, ...rest }: RecipeColorSign = $props();
+	let {
+		step,
+		decorative = false,
+		filled = false,
+		class: className,
+		...rest
+	}: RecipeColorSign = $props();
 
 	const t = useMessage(COLOR_SCALE_MESSAGE);
 </script>
@@ -21,7 +27,7 @@
 >
 	<path
 		d={COLOR_SIGN_PATH[step]}
-		fill="none"
+		fill={filled ? 'currentColor' : 'none'}
 		stroke="currentColor"
 		stroke-width="1.75"
 		stroke-linejoin="round"

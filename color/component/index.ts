@@ -1,20 +1,28 @@
 /** AREA: STYLIST CODER MODEL -> AUTO-GENERATED */
+export { ColorHatch, ColorSign } from './atom';
 export {
-	ColorHatch,
-	ColorSign
-} from './atom';
-export {
+	ChromaticityDiagram,
 	ColorAlphabet,
+	ColorCharacter,
 	ColorChord,
 	ColorCircle,
+	ColorDisc,
+	ColorImpression,
 	ColorKeyScale,
 	ColorKeyboard,
 	ColorMelody,
 	ColorMixAdditive,
 	ColorMixFigure,
+	ColorMixLaw,
 	ColorMixSubtractive,
+	ColorPalette,
 	ColorScale,
+	ColorSignScore,
+	ColorSolid,
+	ColorSpiral,
+	ColorStaff,
 	ColorText,
+	ColorTranslation,
 	ColorVisionModel,
 	ElectromagneticScale,
 	EyeDiagram,
@@ -23,9 +31,15 @@ export {
 	SpectrumBand
 } from './molecule';
 export {
+	ColorCombination,
 	ColorComposer,
+	ColorHarmony,
+	ColorKeyCircle,
 	ColorKeyTable,
 	ColorLightPart,
+	ColorNoteTable,
 	ColorRules,
-	ColorTopic
+	ColorTopic,
+	ColorVowelTable
 } from './organism';
+export { ColorAtlas } from './page';

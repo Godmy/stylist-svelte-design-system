@@ -6,6 +6,8 @@ export type ColorNote = {
 	/** Other tones that sound together with it. */
 	readonly chord?: readonly ColorTone[];
 	readonly beats: number;
+	/** Quiet or very loud; ordinary when omitted. */
+	readonly loudness?: 'p' | 'ff';
 	/** Syllable the note was made from. */
 	readonly lyric?: string;
 };

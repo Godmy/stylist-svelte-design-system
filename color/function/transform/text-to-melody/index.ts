@@ -5,9 +5,13 @@ import type { ColorNote } from '$stylist/color/type/object/color-note';
  * Melody hidden in a text: every vowel is a note, a stressed syllable lasts two beats, a comma or
  * a dash rests for one beat, the end of a phrase or a line for two.
  */
-export function transformTextToMelody(text: string, octave = 4): readonly ColorNote[] {
+export function transformTextToMelody(
+	text: string,
+	octave = 4,
+	language?: 'de'
+): readonly ColorNote[] {
 	const notes: ColorNote[] = [];
-	for (const { before, vowel, after, step, stressed } of transformTextToSyllables(text)) {
+	for (const { before, vowel, after, step, stressed } of transformTextToSyllables(text, language)) {
 		if (step) {
 			notes.push({
 				tone: { step, octave },

@@ -1,11 +1,20 @@
 <script lang="ts">
 	import ColorKeyboard from '$stylist/color/component/molecule/color-keyboard/index.svelte';
 	import ColorMelody from '$stylist/color/component/molecule/color-melody/index.svelte';
+	import ColorSignScore from '$stylist/color/component/molecule/color-sign-score/index.svelte';
+	import ColorSpiral from '$stylist/color/component/molecule/color-spiral/index.svelte';
+	import ColorStaff from '$stylist/color/component/molecule/color-staff/index.svelte';
 	import ColorText from '$stylist/color/component/molecule/color-text/index.svelte';
 	import createColorComposerState from '$stylist/color/component/organism/color-composer/state.svelte';
 	import { TOKEN_COLOR_KEY } from '$stylist/color/const/array/color-key';
+	import { TOKEN_COLOR_MELODY_VIEW } from '$stylist/color/const/array/color-melody-view';
+	import { TOKEN_COLOR_MODE } from '$stylist/color/const/array/color-mode';
+	import { TOKEN_COLOR_NOTE_AUTHOR } from '$stylist/color/const/array/color-note-author';
+	import { TOKEN_COLOR_TIMBRE } from '$stylist/color/const/array/color-timbre';
 	import { COLOR_COMPOSER_MESSAGE } from '$stylist/color/const/record/color-composer-message';
+	import { COLOR_KEY_MINOR_MESSAGE } from '$stylist/color/const/record/color-key-minor-message';
 	import { COLOR_KEY_TABLE_MESSAGE } from '$stylist/color/const/record/color-key-table-message';
+	import { COLOR_NOTE_TABLE_MESSAGE } from '$stylist/color/const/record/color-note-table-message';
 	import type { RecipeColorComposer } from '$stylist/color/interface/recipe/color-composer';
 	import { useLocale } from '$stylist/localization/function/hook/use-locale';
 	import { useMessage } from '$stylist/localization/function/hook/use-message';
@@ -16,20 +25,48 @@
 		notation = $bindable(''),
 		tempo = $bindable(120),
 		key = $bindable(''),
+		mode = $bindable('major'),
+		author = $bindable('yuryev'),
+		octaves = $bindable('saturation'),
+		timbre = $bindable('steady'),
+		view = $bindable('strip'),
 		works,
 		class: className,
 		...rest
 	}: RecipeColorComposer = $props();
 
-	const state = createColorComposerState(() => ({ text, notation, tempo, key, works }));
+	const state = createColorComposerState(() => ({
+		text,
+		notation,
+		tempo,
+		key,
+		mode,
+		author,
+		octaves,
+		timbre,
+		works
+	}));
 	const locale = useLocale();
 	const t = useMessage(COLOR_COMPOSER_MESSAGE);
-	const keyName = useMessage(COLOR_KEY_TABLE_MESSAGE);
+	const major = useMessage(COLOR_KEY_TABLE_MESSAGE);
+	const minor = useMessage(COLOR_KEY_MINOR_MESSAGE);
+	const authorName = useMessage(COLOR_NOTE_TABLE_MESSAGE);
 </script>
 
 <div {...rest} class={['c-color-composer', className]}>
 	<div class="c-color-composer__screen" role="img" aria-label={t('screen')}>
-		{#each state.screen as hex, order (order)}<span style:background-color={hex}></span>{/each}
+		<!-- A new note starts the timbre again; notes too short for it shine evenly. -->
+		{#key timbre === 'steady' ? undefined : state.active}
+			<div
+				class={[
+					'c-color-composer__light',
+					state.playing && state.seconds >= 0.4 && `c-color-composer__light--${timbre}`
+				]}
+				style:--note="{state.seconds}s"
+			>
+				{#each state.screen as hex, order (order)}<span style:background-color={hex}></span>{/each}
+			</div>
+		{/key}
 	</div>
 
 	<div class="c-color-composer__bar">
@@ -48,7 +85,15 @@
 			>{t('key')}
 			<select bind:value={key}>
 				<option value="">{t('any')}</option>
-				{#each TOKEN_COLOR_KEY as item (item)}<option value={item}>{keyName(item)}</option>{/each}
+				{#each TOKEN_COLOR_KEY as item (item)}<option value={item}
+						>{mode === 'minor' ? minor(item) : major(item)}</option
+					>{/each}
+			</select>
+		</label>
+		<label
+			>{t('mode')}
+			<select bind:value={mode}>
+				{#each TOKEN_COLOR_MODE as item (item)}<option value={item}>{t(item)}</option>{/each}
 			</select>
 		</label>
 		<label
@@ -56,13 +101,45 @@
 			<select
 				onchange={(event) => {
 					const chosen = state.open(event.currentTarget.value);
-					if (chosen) ({ text, notation, tempo, key } = chosen);
+					if (chosen) ({ text, notation, tempo, key, mode } = chosen);
 				}}
 			>
 				<option value="">{t('none')}</option>
 				{#each Object.entries(state.works) as [id, item] (id)}
 					<option value={id}>{pickLocalized(item.title, locale.locale, locale.fallback)}</option>
 				{/each}
+			</select>
+		</label>
+	</div>
+
+	<div class="c-color-composer__bar">
+		<label
+			>{t('view')}
+			<select bind:value={view}>
+				{#each TOKEN_COLOR_MELODY_VIEW as item (item)}<option value={item}>{t(item)}</option>{/each}
+			</select>
+		</label>
+		<label
+			>{t('author')}
+			<select bind:value={author}>
+				{#each TOKEN_COLOR_NOTE_AUTHOR as item (item)}<option value={item}
+						>{authorName(item)}</option
+					>{/each}
+			</select>
+		</label>
+		{#if author === 'yuryev'}
+			<label
+				>{t('octaves')}
+				<select bind:value={octaves}>
+					<option value="saturation">{t('saturation')}</option>
+					<option value="warm-cold">{t('warmCold')}</option>
+				</select>
+			</label>
+		{/if}
+		<label
+			>{t('timbre')}
+			<select bind:value={timbre} onchange={() => state.stop()}>
+				{#each TOKEN_COLOR_TIMBRE as item (item)}<option value={item}>{t(item)}</option>{/each}
 			</select>
 		</label>
 	</div>
@@ -76,7 +153,20 @@
 	{/if}
 
 	{#if state.notes.length}
-		<ColorMelody notes={state.notes} active={state.active} scale={state.scale} />
+		{#if view === 'staff'}
+			<ColorStaff notes={state.notes} active={state.active} system={state.system} />
+		{:else if view === 'signs'}
+			<ColorSignScore notes={state.notes} active={state.active} />
+		{:else if view === 'spiral'}
+			<ColorSpiral notes={state.notes} active={state.active} system={state.system} />
+		{:else}
+			<ColorMelody
+				notes={state.notes}
+				active={state.active}
+				scale={state.scale}
+				system={state.system}
+			/>
+		{/if}
 	{:else}
 		<p class="c-color-composer__hint">{t('empty')}</p>
 	{/if}
@@ -87,7 +177,7 @@
 			<textarea rows="3" bind:value={text}></textarea>
 		</label>
 		<p class="c-color-composer__hint">{t('hint')}</p>
-		{#if text}<ColorText {text} active={state.syllable} />{/if}
+		{#if text}<ColorText {text} language={state.language} active={state.syllable} />{/if}
 		<button type="button" disabled={!text.trim()} onclick={() => (notation = state.compose())}
 			>{t('compose')}</button
 		>
@@ -99,6 +189,7 @@
 			octaves={[3, 4, 5]}
 			active={state.current}
 			scale={state.scale}
+			system={state.system}
 			onnote={(tone) => (notation = state.append(tone))}
 		/>
 		<div class="c-color-composer__bar">
@@ -106,6 +197,14 @@
 				>{t('beats')}
 				<select bind:value={state.beats}>
 					{#each [0.5, 1, 2, 3, 4] as value (value)}<option {value}>{value}</option>{/each}
+				</select>
+			</label>
+			<label
+				>{t('loudness')}
+				<select bind:value={state.loudness}>
+					<option value="">{t('ordinary')}</option>
+					<option value="p">{t('quiet')}</option>
+					<option value="ff">{t('loud')}</option>
 				</select>
 			</label>
 			<label class="c-color-composer__check"
@@ -145,13 +244,61 @@
 	}
 
 	.c-color-composer__screen {
-		display: flex;
-		flex-direction: column;
 		overflow: hidden;
 		height: 9rem;
 		background: #000000;
 		border: 1px solid var(--color-border-primary);
 		border-radius: 0.5rem;
+	}
+
+	.c-color-composer__light {
+		display: flex;
+		flex-direction: column;
+		height: 100%;
+	}
+
+	.c-color-composer__light--impulse {
+		animation: c-color-composer-impulse var(--note) ease-in-out both;
+	}
+
+	.c-color-composer__light--strike {
+		animation: c-color-composer-strike var(--note) ease-out both;
+	}
+
+	/* Two soft waves a second: faster ones could trigger a seizure. */
+	.c-color-composer__light--vibration {
+		animation: c-color-composer-vibration 500ms ease-in-out infinite alternate;
+	}
+
+	@keyframes c-color-composer-impulse {
+		0%,
+		100% {
+			opacity: 0.25;
+		}
+
+		45% {
+			opacity: 1;
+		}
+	}
+
+	@keyframes c-color-composer-strike {
+		0% {
+			opacity: 1;
+		}
+
+		100% {
+			opacity: 0.2;
+		}
+	}
+
+	@keyframes c-color-composer-vibration {
+		from {
+			opacity: 1;
+		}
+
+		to {
+			opacity: 0.7;
+		}
 	}
 
 	/* Fast flashes of colour are uncomfortable and may be dangerous: fade between them. */
@@ -161,6 +308,10 @@
 	}
 
 	@media (prefers-reduced-motion: reduce) {
+		.c-color-composer__light {
+			animation: none;
+		}
+
 		.c-color-composer__screen span {
 			transition-duration: 1s;
 		}

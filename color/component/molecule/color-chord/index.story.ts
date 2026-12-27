@@ -6,16 +6,20 @@ import type { ContractStory } from '$stylist/html/interface/contract/story';
 export default {
 	component: StoryComponent,
 	title: 'ColorChord',
-	description: 'Triad as nested colours: the bass is outside in major and at the bottom in minor.',
-	args: { root: 'orange', mode: 'major', inversion: 0 },
+	description:
+		'Triad as nested colours, the bass outside: circles are naturals, diamonds sharps, squares flats.',
+	args: { root: 'orange', mode: 'major', inversion: 0, view: 'nested' },
 	controls: {
 		root: { type: 'select', options: TOKEN_COLOR_SCALE_STEP },
 		mode: { type: 'select', options: ['major', 'minor'] },
-		inversion: { type: 'select', options: [0, 1, 2] }
+		inversion: { type: 'select', options: [0, 1, 2] },
+		view: { type: 'select', options: ['nested', 'layers'] }
 	},
 	presets: {
+		natural: { root: 'scarlet' },
+		sharp: { root: 'yellow' },
 		sixth: { inversion: 1 },
 		sixFour: { inversion: 2 },
-		minor: { root: 'purple', mode: 'minor' }
+		minor: { root: 'purple', mode: 'minor', view: 'layers' }
 	}
 } satisfies ContractStory<RecipeColorChord>;

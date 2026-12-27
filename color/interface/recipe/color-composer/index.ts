@@ -1,5 +1,10 @@
 import type { HTMLAttributes } from 'svelte/elements';
 import type { ColorKey } from '$stylist/color/type/alias/color-key';
+import type { ColorMelodyView } from '$stylist/color/type/alias/color-melody-view';
+import type { ColorMode } from '$stylist/color/type/alias/color-mode';
+import type { ColorNoteAuthor } from '$stylist/color/type/alias/color-note-author';
+import type { ColorOctaveSystem } from '$stylist/color/type/alias/color-octave-system';
+import type { ColorTimbre } from '$stylist/color/type/alias/color-timbre';
 import type { ColorWork } from '$stylist/color/type/object/color-work';
 import type { ComputeIntersectAll } from '$stylist/theme/type/compute/intersect-all';
 
@@ -12,6 +17,16 @@ export interface RecipeColorComposer extends ComputeIntersectAll<[HTMLAttributes
 	works?: Readonly<Record<string, ColorWork>>;
 	/** Beats per minute. Bindable. */
 	tempo?: number;
-	/** Major key whose palette is kept to, or none. Bindable. */
+	/** Key whose palette is kept to, or none. Bindable. */
 	key?: ColorKey | '';
+	/** Mode of the key. Bindable. */
+	mode?: ColorMode;
+	/** Whose colours of notes to use. Bindable. */
+	author?: ColorNoteAuthor;
+	/** How Yuryev's scale colours octaves. Bindable. */
+	octaves?: ColorOctaveSystem;
+	/** Course of light and sound inside a note. Bindable. */
+	timbre?: ColorTimbre;
+	/** How the melody is written. Bindable. */
+	view?: ColorMelodyView;
 }

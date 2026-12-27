@@ -9,6 +9,8 @@ export type ColorWork = {
 	readonly note?: LocalizedText;
 	readonly tempo: number;
 	readonly key?: ColorKey;
+	/** Language whose digraphs matter for the colours. */
+	readonly language?: 'de';
 	/** Verse with marked stress. Its melody is made from it when there is no notation. */
 	readonly text?: string;
 	readonly notation?: string;

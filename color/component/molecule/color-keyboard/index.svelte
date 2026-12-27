@@ -13,6 +13,7 @@
 		octaves = [4, 5],
 		active,
 		scale,
+		system,
 		onnote,
 		class: className,
 		...rest
@@ -29,7 +30,7 @@
 				{@const tone = { step, octave }}
 				{@const sharp = [1, 3, 6, 8, 10].includes(index)}
 				{@const outside = !!scale && !scale.includes(step)}
-				{@const full = resolveToneColor(tone)}
+				{@const full = resolveToneColor(tone, system)}
 				{@const hex = sharp && outside ? mergeColorBlend(full, '#000000', 0.6) : full}
 				<button
 					type="button"
@@ -43,7 +44,9 @@
 					style:background-color={hex}
 					style:color={resolveColorContrast(hex)}
 					style:grid-column="{index + (index > 4 ? 2 : 1)} / span 2"
-					aria-label="{resolveToneName(tone)}, {name(step)}"
+					aria-label={system?.author && system.author !== 'yuryev'
+						? resolveToneName(tone)
+						: `${resolveToneName(tone)}, ${name(step)}`}
 					onclick={() => onnote?.(tone)}
 				>
 					<span aria-hidden="true">{resolveToneName(tone)}</span>

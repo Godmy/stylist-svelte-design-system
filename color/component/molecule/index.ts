@@ -1,15 +1,26 @@
 /** AREA: STYLIST CODER MODEL -> AUTO-GENERATED */
+export { ChromaticityDiagram } from './chromaticity-diagram/index';
 export { ColorAlphabet } from './color-alphabet/index';
+export { ColorCharacter } from './color-character/index';
 export { ColorChord } from './color-chord/index';
 export { ColorCircle } from './color-circle/index';
+export { ColorDisc } from './color-disc/index';
+export { ColorImpression } from './color-impression/index';
 export { ColorKeyScale } from './color-key-scale/index';
 export { ColorKeyboard } from './color-keyboard/index';
 export { ColorMelody } from './color-melody/index';
 export { ColorMixAdditive } from './color-mix-additive/index';
 export { ColorMixFigure } from './color-mix-figure/index';
+export { ColorMixLaw } from './color-mix-law/index';
 export { ColorMixSubtractive } from './color-mix-subtractive/index';
+export { ColorPalette } from './color-palette/index';
 export { ColorScale } from './color-scale/index';
+export { ColorSignScore } from './color-sign-score/index';
+export { ColorSolid } from './color-solid/index';
+export { ColorSpiral } from './color-spiral/index';
+export { ColorStaff } from './color-staff/index';
 export { ColorText } from './color-text/index';
+export { ColorTranslation } from './color-translation/index';
 export { ColorVisionModel } from './color-vision-model/index';
 export { ElectromagneticScale } from './electromagnetic-scale/index';
 export { EyeDiagram } from './eye-diagram/index';

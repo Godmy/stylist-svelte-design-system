@@ -7,4 +7,6 @@ export type ColorScaleEntry = {
 	readonly note?: string;
 	readonly cyrillic?: string;
 	readonly latin?: string;
+	readonly bengali?: string;
+	readonly katakana?: string;
 };

@@ -4,8 +4,10 @@
 	import { COLOR_SCALE } from '$stylist/color/const/record/color-scale';
 	import { COLOR_SCALE_MESSAGE } from '$stylist/color/const/record/color-scale-message';
 	import { resolveColorContrast } from '$stylist/color/function/resolve/color-contrast';
+	import { resolveKeyAccidental } from '$stylist/color/function/resolve/key-accidental';
 	import { resolveKeyColor } from '$stylist/color/function/resolve/key-color';
 	import { resolveKeyScale } from '$stylist/color/function/resolve/key-scale';
+	import { resolveStepName } from '$stylist/color/function/resolve/step-name';
 	import type { RecipeColorKeyScale } from '$stylist/color/interface/recipe/color-key-scale';
 	import { useMessage } from '$stylist/localization/function/hook/use-message';
 
@@ -14,13 +16,14 @@
 	const t = useMessage(COLOR_KEY_SCALE_MESSAGE);
 	const name = useMessage(COLOR_SCALE_MESSAGE);
 	const scale = $derived(resolveKeyScale(tonic, mode));
+	const spelling = $derived(resolveKeyAccidental(tonic, mode));
 	const general = $derived(resolveKeyColor(tonic, mode));
 </script>
 
 <div {...rest} class={['c-color-key-scale', className]}>
 	<div class="c-color-key-scale__title">
 		<span class="c-color-key-scale__general" style:background-color={general}></span>
-		<strong>{t(mode, { note: COLOR_SCALE[tonic].note ?? '' })}</strong>
+		<strong>{t(mode, { note: resolveStepName(tonic, spelling) })}</strong>
 		<span
 			>{t('color', { name: name(scale.find((step) => COLOR_SCALE[step].hex === general)!) })}</span
 		>
@@ -32,7 +35,7 @@
 				style:color={resolveColorContrast(COLOR_SCALE[step].hex)}
 			>
 				<ColorSign {step} />
-				{COLOR_SCALE[step].note}
+				{resolveStepName(step, spelling)}
 			</li>
 		{/each}
 	</ol>

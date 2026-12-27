@@ -8,4 +8,8 @@ export interface RecipeColorChord extends ComputeIntersectAll<[SVGAttributes<SVG
 	mode?: ColorMode;
 	/** 0 is the root position, 1 the sixth chord, 2 the six-four chord. */
 	inversion?: 0 | 1 | 2;
+	/** `nested` puts the bass outside (frame 79), `layers` puts it at the bottom (frame 78). */
+	view?: 'nested' | 'layers';
+	/** Leaves the chord to the text around it. */
+	decorative?: boolean;
 }

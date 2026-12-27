@@ -57,5 +57,38 @@ export const COLOR_WORK: Readonly<Record<string, ColorWork>> = {
 		source: { en: 'frame 98', ru: 'кадр 98' },
 		tempo: 140,
 		text: 'ПойдЁм, поЭт,\nвзорИм,\nвспоЁм,\nу мИра в сЕром хлАме.\nЯ бУду сОлнце лить своЁ,\nа ты — своЁ,\nстихАми!'
+	},
+	'blok-azure': {
+		title: { en: 'Approaches, Meetings, Burnings', ru: '«Приближений, сближений, сгораний»' },
+		author: { en: 'Alexander Blok', ru: 'Александр Блок' },
+		source: { en: 'frame 97', ru: 'кадр 97' },
+		tempo: 100,
+		text: 'ПриближЕний, сближЕний, сгорАний\nне приЕмлет лазУрная тишь…'
+	},
+	'blok-twelve': {
+		title: { en: 'The Twelve, an excerpt', ru: '«Двенадцать», отрывок' },
+		author: { en: 'Alexander Blok', ru: 'Александр Блок' },
+		source: { en: 'frame 97', ru: 'кадр 97' },
+		tempo: 140,
+		text: 'РеволюцьОнный держИте шаг!\nНеугомОнный не дрЕмлет враг!'
+	},
+	'blok-path': {
+		title: { en: 'The Road Is Open', ru: '«Открытый путь за далью вольной»' },
+		author: { en: 'Alexander Blok', ru: 'Александр Блок' },
+		source: { en: 'frame 102', ru: 'кадр 102' },
+		tempo: 100,
+		text: 'ОткрЫтый пУть за дАлью вОльной,\nно берегИтесь, вдАль стремЯсь,\nчтоб гОлос мЕди колокОльной\nне опрокИнулся на вАс.'
+	},
+	'heine-pine': {
+		title: { en: 'A Pine Tree Stands Alone', ru: '«Ein Fichtenbaum steht einsam»' },
+		author: { en: 'Heinrich Heine', ru: 'Генрих Гейне' },
+		source: { en: 'frame 101', ru: 'кадр 101' },
+		note: {
+			en: 'In German, by its own reading: ei sounds like а, ö like ё, ü like ю.',
+			ru: 'По-немецки, с немецким чтением: ei звучит как «а», ö — как «ё», ü — как «ю».'
+		},
+		tempo: 100,
+		language: 'de',
+		text: 'Ein Fichtenbaum steht einsam\nim Norden auf kahler Höh.\nIhn schläfert; mit weißer Decke\numhüllen ihn Eis und Schnee.'
 	}
 };

@@ -6,7 +6,7 @@
 	import type { RecipeColorMelody } from '$stylist/color/interface/recipe/color-melody';
 	import { useMessage } from '$stylist/localization/function/hook/use-message';
 
-	let { notes, active, scale, class: className, ...rest }: RecipeColorMelody = $props();
+	let { notes, active, scale, system, class: className, ...rest }: RecipeColorMelody = $props();
 
 	const t = useMessage(COLOR_MELODY_MESSAGE);
 	const name = useMessage(COLOR_SCALE_MESSAGE);
@@ -14,7 +14,7 @@
 
 <ol aria-label={t('label')} {...rest} class={['c-color-melody', className]}>
 	{#each notes as note, index (index)}
-		{@const layers = resolveNoteLayers(note)}
+		{@const layers = resolveNoteLayers(note, system)}
 		{@const outside =
 			!!note.tone &&
 			!!scale &&
@@ -43,6 +43,7 @@
 				></span>
 			{/each}
 			{#if note.tone}
+				{#if note.loudness}<em>{note.loudness}</em>{/if}
 				<span>{note.lyric ?? ''}</span>
 				{#if layers.length > 1}
 					<span class="c-color-melody__hidden">{layers.map((layer) => layer.name).join(', ')}</span>

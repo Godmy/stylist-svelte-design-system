@@ -1,11 +1,22 @@
 /** AREA: STYLIST CODER MODEL -> AUTO-GENERATED */
+export type { ColorAccidental } from './color-accidental';
+export type { ColorCharacterSystem } from './color-character-system';
+export type { ColorHarmonyAuthor } from './color-harmony-author';
+export type { ColorImpressionQuality } from './color-impression-quality';
 export type { ColorKey } from './color-key';
 export type { ColorKeyAuthor } from './color-key-author';
+export type { ColorMelodyView } from './color-melody-view';
 export type { ColorMode } from './color-mode';
+export type { ColorNoteAuthor } from './color-note-author';
+export type { ColorOctaveSystem } from './color-octave-system';
 export type { ColorScaleAchromatic } from './color-scale-achromatic';
 export type { ColorScaleLayer } from './color-scale-layer';
 export type { ColorScaleStep } from './color-scale-step';
+export type { ColorScript } from './color-script';
+export type { ColorTimbre } from './color-timbre';
 export type { ColorTopicKey } from './color-topic';
 export type { ColorTriple } from './color-triple';
+export type { ColorVowelAuthor } from './color-vowel-author';
+export type { ColorVowelSwatch } from './color-vowel-swatch';
 export type { ElectromagneticBand } from './electromagnetic-band';
 export type { EyePart } from './eye-part';

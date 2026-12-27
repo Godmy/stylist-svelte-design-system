@@ -115,7 +115,7 @@ describe('colour music components', () => {
 
 	it('lists the rules and skips unknown keys', async () => {
 		const view = render(ColorRules, { context: ru() });
-		expect(screen.getAllByRole('listitem')).toHaveLength(9);
+		expect(screen.getAllByRole('listitem')).toHaveLength(11);
 		expect(screen.getByText('Гласная — это цвет и нота')).toBeTruthy();
 		await view.rerender({ rules: ['note', 'missing'] });
 		expect(screen.getAllByRole('listitem')).toHaveLength(1);

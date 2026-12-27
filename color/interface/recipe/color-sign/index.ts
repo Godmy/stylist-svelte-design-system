@@ -6,4 +6,6 @@ export interface RecipeColorSign extends ComputeIntersectAll<[SVGAttributes<SVGS
 	step: ColorScaleStep;
 	/** Hide from assistive technology when the colour is named nearby. */
 	decorative?: boolean;
+	/** Solid sign, as short notes are written in table 28a. */
+	filled?: boolean;
 }

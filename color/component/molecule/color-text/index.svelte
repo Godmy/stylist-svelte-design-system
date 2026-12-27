@@ -2,9 +2,17 @@
 	import createColorTextState from '$stylist/color/component/molecule/color-text/state.svelte';
 	import type { RecipeColorText } from '$stylist/color/interface/recipe/color-text';
 
-	let { text, mode = 'vowels', active, class: className, ...rest }: RecipeColorText = $props();
+	let {
+		text,
+		mode = 'vowels',
+		author,
+		language,
+		active,
+		class: className,
+		...rest
+	}: RecipeColorText = $props();
 
-	const state = createColorTextState(() => ({ text }));
+	const state = createColorTextState(() => ({ text, author, language }));
 </script>
 
 <!-- No spaces between the pieces: the markup must read exactly as the text. -->

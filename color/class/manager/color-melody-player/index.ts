@@ -1,5 +1,6 @@
 import { resolveToneFrequency } from '$stylist/color/function/resolve/tone-frequency';
 import type { ColorNote } from '$stylist/color/type/object/color-note';
+import type { ColorTimbre } from '$stylist/color/type/alias/color-timbre';
 import type { ColorTone } from '$stylist/color/type/object/color-tone';
 
 /**
@@ -18,7 +19,12 @@ export class ManagerColorMelodyPlayer {
 	}
 
 	/** Plays the notes in turn; `onnote` gets the index of each one and `undefined` at the end. */
-	play(notes: readonly ColorNote[], tempo: number, onnote: (index?: number) => void): void {
+	play(
+		notes: readonly ColorNote[],
+		tempo: number,
+		onnote: (index?: number) => void,
+		timbre: ColorTimbre = 'steady'
+	): void {
 		this.stop();
 		const context = this.#open();
 		const next = (index: number) => {
@@ -31,8 +37,13 @@ export class ManagerColorMelodyPlayer {
 			const seconds = (note.beats * 60) / tempo;
 			const tones = note.tone ? [note.tone, ...(note.chord ?? [])] : [];
 			// The sum of the voices stays below the clipping level.
-			const loudness = Math.min(0.25, 0.8 / Math.max(tones.length, 1));
-			for (const tone of tones) this.#voice(context, tone, context.currentTime, seconds, loudness);
+			const count = Math.max(tones.length, 1);
+			const loudness =
+				note.loudness === 'ff'
+					? Math.min(0.45, 0.95 / count)
+					: Math.min(0.25, 0.8 / count) * (note.loudness === 'p' ? 0.4 : 1);
+			for (const tone of tones)
+				this.#voice(context, tone, context.currentTime, seconds, loudness, timbre);
 			onnote(index);
 			this.#timer = setTimeout(() => next(index + 1), seconds * 1000);
 		};
@@ -65,21 +76,44 @@ export class ManagerColorMelodyPlayer {
 		tone: ColorTone,
 		start: number,
 		seconds: number,
-		loudness: number
+		loudness: number,
+		timbre: ColorTimbre = 'steady'
 	): void {
 		const voice = context.createOscillator();
 		const volume = context.createGain();
 		voice.type = 'triangle';
 		voice.frequency.value = resolveToneFrequency(tone);
+		const end = start + Math.max(seconds, 0.05);
 		// Short fades keep the edges of the note from clicking.
 		volume.gain.setValueAtTime(0, start);
-		volume.gain.linearRampToValueAtTime(loudness, start + 0.02);
-		volume.gain.setValueAtTime(loudness, start + Math.max(seconds - 0.08, 0.03));
-		volume.gain.linearRampToValueAtTime(0, start + Math.max(seconds, 0.05));
+		if (timbre === 'impulse') {
+			volume.gain.linearRampToValueAtTime(loudness, start + (end - start) * 0.45);
+		} else if (timbre === 'strike') {
+			volume.gain.linearRampToValueAtTime(loudness, start + 0.006);
+			volume.gain.linearRampToValueAtTime(loudness * 0.25, start + (end - start) * 0.4);
+		} else {
+			volume.gain.linearRampToValueAtTime(loudness, start + 0.02);
+			volume.gain.setValueAtTime(loudness, start + Math.max(seconds - 0.08, 0.03));
+		}
+		volume.gain.linearRampToValueAtTime(0, end);
+		if (timbre === 'vibration') this.#tremble(context, voice, start, end);
 		voice.connect(volume).connect(context.destination);
 		voice.onended = () => this.#voices.delete(voice);
 		this.#voices.add(voice);
 		voice.start(start);
-		voice.stop(start + Math.max(seconds, 0.05) + 0.02);
+		voice.stop(end + 0.02);
+	}
+
+	/** Vibrato: the pitch swings around the note like that of a bowed string. */
+	#tremble(context: AudioContext, voice: OscillatorNode, start: number, end: number): void {
+		const swing = context.createOscillator();
+		const depth = context.createGain();
+		swing.frequency.value = 5.5;
+		depth.gain.value = voice.frequency.value * 0.008;
+		swing.connect(depth).connect(voice.frequency);
+		swing.onended = () => this.#voices.delete(swing);
+		this.#voices.add(swing);
+		swing.start(start);
+		swing.stop(end + 0.02);
 	}
 }

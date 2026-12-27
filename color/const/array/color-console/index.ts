@@ -1,0 +1,27 @@
+/** Colours 1 to 24 of Gidoni's console for light and colour (table 3 of "Prometheus"). */
+export const TOKEN_COLOR_CONSOLE = [
+	'#f6ed09',
+	'#ffdd00',
+	'#ffc20a',
+	'#fba61c',
+	'#f47922',
+	'#f16523',
+	'#f03f23',
+	'#ee1b3b',
+	'#ec0677',
+	'#ec008d',
+	'#c6178d',
+	'#b41e8e',
+	'#6c4098',
+	'#295caa',
+	'#303192',
+	'#0071bb',
+	'#0095da',
+	'#00b3f0',
+	'#00abbc',
+	'#00a88e',
+	'#00a77e',
+	'#20b14a',
+	'#8dc63f',
+	'#cbdb2b'
+] as const;

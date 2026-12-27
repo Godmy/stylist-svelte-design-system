@@ -7,4 +7,6 @@ export type ColorSyllable = {
 	readonly after: string;
 	readonly step?: ColorScaleStep;
 	readonly stressed: boolean;
+	/** Known to be unstressed: the stress of the word is marked on another vowel. */
+	readonly weak: boolean;
 };

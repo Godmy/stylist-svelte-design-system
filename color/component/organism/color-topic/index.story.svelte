@@ -12,6 +12,16 @@
 	import SpectrumBand from '$stylist/color/component/molecule/spectrum-band/index.svelte';
 	import ColorKeyTable from '$stylist/color/component/organism/color-key-table/index.svelte';
 	import ColorTopic from '$stylist/color/component/organism/color-topic/index.svelte';
+	import ColorKeyCircle from '$stylist/color/component/organism/color-key-circle/index.svelte';
+	import ColorImpression from '$stylist/color/component/molecule/color-impression/index.svelte';
+	import ColorCharacter from '$stylist/color/component/molecule/color-character/index.svelte';
+	import ColorMixLaw from '$stylist/color/component/molecule/color-mix-law/index.svelte';
+	import ColorDisc from '$stylist/color/component/molecule/color-disc/index.svelte';
+	import ChromaticityDiagram from '$stylist/color/component/molecule/chromaticity-diagram/index.svelte';
+	import ColorSolid from '$stylist/color/component/molecule/color-solid/index.svelte';
+	import ColorPalette from '$stylist/color/component/molecule/color-palette/index.svelte';
+	import ColorNoteTable from '$stylist/color/component/organism/color-note-table/index.svelte';
+	import ColorVowelTable from '$stylist/color/component/organism/color-vowel-table/index.svelte';
 	import { TOKEN_COLOR_SCALE_STEP } from '$stylist/color/const/array/color-scale-step';
 	import type { RecipeColorTopic } from '$stylist/color/interface/recipe/color-topic';
 
@@ -34,5 +44,15 @@
 		<div style="display: flex; flex-wrap: wrap; gap: 0.5rem">
 			{#each TOKEN_COLOR_SCALE_STEP as step (step)}<ColorHatch {step} tinted />{/each}
 		</div>
-	{:else if props.topic === 'color-key-table'}<ColorKeyTable />{/if}
+	{:else if props.topic === 'color-key-table'}<ColorKeyTable />
+	{:else if props.topic === 'color-key-circle'}<ColorKeyCircle />
+	{:else if props.topic === 'color-impression'}<ColorImpression />
+	{:else if props.topic === 'color-character'}<ColorCharacter />
+	{:else if props.topic === 'color-mix-law'}<ColorMixLaw />
+	{:else if props.topic === 'color-disc'}<ColorDisc colors={['#ffcb06', '#3e59a8']} />
+	{:else if props.topic === 'chromaticity-diagram'}<ChromaticityDiagram />
+	{:else if props.topic === 'color-solid'}<ColorSolid />
+	{:else if props.topic === 'color-palette'}<ColorPalette />
+	{:else if props.topic === 'color-note-table'}<ColorNoteTable />
+	{:else if props.topic === 'color-vowel-table'}<ColorVowelTable />{/if}
 </ColorTopic>

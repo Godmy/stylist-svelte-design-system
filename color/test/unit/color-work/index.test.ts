@@ -7,8 +7,10 @@ import { transformNotationToMelody } from '$stylist/color/function/transform/not
 import { transformTextToMelody } from '$stylist/color/function/transform/text-to-melody';
 
 const colours = (key: string) => {
-	const { text = '', notation } = COLOR_WORK[key];
-	const notes = notation ? transformNotationToMelody(notation).notes : transformTextToMelody(text);
+	const { text = '', notation, language } = COLOR_WORK[key];
+	const notes = notation
+		? transformNotationToMelody(notation).notes
+		: transformTextToMelody(text, 4, language);
 	return notes.flatMap((note) => note.tone?.step ?? []).join(' ');
 };
 
@@ -28,6 +30,18 @@ describe('works coloured by Yuryev', () => {
 		[
 			'mayakovsky',
 			'scarlet pink scarlet warm-green scarlet sky scarlet pink purple sky yellow green scarlet yellow emerald yellow-green purple purple scarlet emerald sky scarlet pink yellow blue scarlet pink sky yellow sky'
+		],
+		[
+			'blok-azure',
+			'sky sky green sky sky green sky scarlet yellow sky emerald sky green emerald yellow purple yellow yellow-green sky'
+		],
+		[
+			'blok-twelve',
+			'emerald scarlet violet scarlet blue emerald sky emerald yellow emerald purple scarlet scarlet blue emerald green emerald yellow'
+		],
+		[
+			'heine-pine',
+			'yellow sky green yellow purple green yellow yellow sky scarlet green yellow purple yellow green pink sky green green sky yellow green green green purple violet green sky yellow purple green green'
 		]
 	])('matches the source: %s', (key, expected) => {
 		expect(colours(key)).toBe(expected);

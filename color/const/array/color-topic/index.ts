@@ -11,5 +11,15 @@ export const TOKEN_COLOR_TOPIC = [
 	'color-circle',
 	'color-scale',
 	'color-hatch',
-	'color-key-table'
+	'color-key-table',
+	'color-key-circle',
+	'color-impression',
+	'color-character',
+	'color-mix-law',
+	'color-disc',
+	'chromaticity-diagram',
+	'color-solid',
+	'color-palette',
+	'color-note-table',
+	'color-vowel-table'
 ] as const;

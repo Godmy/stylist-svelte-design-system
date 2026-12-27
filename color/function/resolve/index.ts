@@ -1,12 +1,22 @@
 /** AREA: STYLIST CODER MODEL -> AUTO-GENERATED */
 export { resolveChordTones } from './chord-tones';
+export { resolveColorCombinations } from './color-combinations';
 export { resolveColorComplement } from './color-complement';
 export { resolveColorContrast } from './color-contrast';
 export { resolveGlassIndex } from './glass-index';
+export { resolveGrayShare } from './gray-share';
+export { resolveKeyAccidental } from './key-accidental';
 export { resolveKeyColor } from './key-color';
 export { resolveKeyScale } from './key-scale';
+export { resolveLetterColor } from './letter-color';
 export { resolveNoteLayers } from './note-layers';
 export { resolveRefraction } from './refraction';
+export { resolveRelativeTonic } from './relative-tonic';
+export { resolveStepKey } from './step-key';
+export { resolveStepName } from './step-name';
+export { resolveSyllableColor } from './syllable-color';
+export { resolveToneAccidental } from './tone-accidental';
 export { resolveToneColor } from './tone-color';
 export { resolveToneFrequency } from './tone-frequency';
 export { resolveToneName } from './tone-name';
+export { resolveToneNumber } from './tone-number';

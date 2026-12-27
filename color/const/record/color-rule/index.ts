@@ -13,20 +13,20 @@ export const COLOR_RULE: Readonly<Record<string, ColorRuleEntry>> = {
 	octave: {
 		title: { en: 'An octave is lightness', ru: 'Октава — это светлота' },
 		text: {
-			en: 'The same note keeps its color in every octave. Higher octaves whiten it, lower ones darken it.',
-			ru: 'Одна и та же нота во всех октавах сохраняет свой цвет. Выше он белеет, ниже темнеет.'
+			en: 'The same note keeps its color in every octave. Higher octaves whiten it, lower ones darken it. Another way is to shift the hue a little along the spectrum.',
+			ru: 'Одна и та же нота во всех октавах сохраняет свой цвет. Выше он белеет, ниже темнеет. Есть и второй способ: немного сдвигать оттенок по спектру.'
 		},
-		source: { en: 'Prometheus, table 25', ru: '«Прометей», таблица 25' }
+		source: { en: 'Prometheus, tables 24 and 25', ru: '«Прометей», таблицы 24 и 25' }
 	},
 	key: {
 		title: { en: 'A key is a palette', ru: 'Тональность — это палитра' },
 		text: {
-			en: 'A key gives a melody seven colors that go together. The general color of the piece is the color of its second degree, the middle of the seven notes laid out by fifths: C major is yellow, like D.',
-			ru: 'Тональность даёт мелодии семь сочетающихся цветов. Общий колорит — цвет второй ступени, середины этих семи нот по квинтам: до мажор жёлтый, как ре.'
+			en: 'A key gives a melody seven colors that go together. The general color of the piece is the color of its second degree, the middle of the seven notes laid out by fifths: C major is yellow, like D. A minor key has the color of its relative major.',
+			ru: 'Тональность даёт мелодии семь сочетающихся цветов. Общий колорит — цвет второй ступени, середины этих семи нот по квинтам: до мажор жёлтый, как ре. У минора цвет параллельного мажора.'
 		},
 		source: {
-			en: 'Prometheus, tables 22 and 27',
-			ru: '«Прометей», таблицы 22 и 27'
+			en: 'Prometheus, tables 22, 26 and 27',
+			ru: '«Прометей», таблицы 22, 26 и 27'
 		}
 	},
 	fifth: {
@@ -40,10 +40,13 @@ export const COLOR_RULE: Readonly<Record<string, ColorRuleEntry>> = {
 	chord: {
 		title: { en: 'A chord is nested shapes', ru: 'Аккорд — это вложенные фигуры' },
 		text: {
-			en: 'In a major chord the bass is the outer shape and the top note is the center. The root and the fifth are squares, the third is a circle. A minor chord is drawn as circles that rise from the bass to the top note.',
-			ru: 'В мажорном аккорде бас — внешняя фигура, верхняя нота — середина. Основной тон и квинта — квадраты, терция — круг. Минорный аккорд рисуют кругами, которые поднимаются от баса к верхней ноте.'
+			en: 'The bass is the outer shape, the top note is the center. The shape tells the sign of the note: a circle is a natural, a diamond is a sharp, a square is a flat. Major chords stand on white, minor ones on black.',
+			ru: 'Бас — внешняя фигура, верхняя нота — середина. Фигура показывает знак ноты: круг — без знака, ромб — диез, квадрат — бемоль. Мажорный аккорд стоит на белом, минорный — на чёрном.'
 		},
-		source: { en: 'frame 78', ru: 'кадр 78' }
+		source: {
+			en: 'frames 78 and 79; Prometheus, table 26',
+			ru: 'кадры 78 и 79; «Прометей», таблица 26'
+		}
 	},
 	vowel: {
 		title: { en: 'A vowel is a color and a note', ru: 'Гласная — это цвет и нота' },
@@ -62,22 +65,38 @@ export const COLOR_RULE: Readonly<Record<string, ColorRuleEntry>> = {
 		source: { en: 'frame 95', ru: 'кадр 95' }
 	},
 	stress: {
-		title: { en: 'Stress is length', ru: 'Ударение — это длительность' },
+		title: { en: 'Stress is length and light', ru: 'Ударение — это длительность и свет' },
 		text: {
-			en: 'A stressed syllable lasts twice as long. An unstressed Е shifts to emerald; the other vowels keep their colors.',
-			ru: 'Ударный слог длится вдвое дольше. Безударная е уходит в изумрудный, остальные гласные цвет сохраняют.'
+			en: 'A stressed syllable lasts twice as long and is lighter than the others. An unstressed Е shifts to emerald; the other vowels keep their hue but darken.',
+			ru: 'Ударный слог длится вдвое дольше и светлее остальных. Безударная е уходит в изумрудный, остальные гласные цвет сохраняют, но темнеют.'
 		},
 		source: {
-			en: 'reconstructed from frames 97 and 98',
-			ru: 'восстановлено по кадрам 97 и 98'
+			en: 'reconstructed from frames 97, 98 and 102',
+			ru: 'восстановлено по кадрам 97, 98 и 102'
 		}
 	},
 	rest: {
 		title: { en: 'Silence is black', ru: 'Тишина — это чёрный' },
 		text: {
-			en: 'A rest is a black gap. In Yuryev’s table gray also stands for quiet sound and white for very loud.',
-			ru: 'Пауза — чёрный промежуток. Ещё у Юрьева серый означает тихий звук, а белый — очень громкий.'
+			en: 'A rest is a black gap.',
+			ru: 'Пауза — чёрный промежуток.'
 		},
 		source: { en: 'frame 99', ru: 'кадр 99' }
+	},
+	loudness: {
+		title: { en: 'Loudness is gray and white', ru: 'Громкость — это серый и белый' },
+		text: {
+			en: 'A quiet sound (p) leans toward gray, a very loud one (ff) toward white. In the notes it is written after a tilde: C4~p, C4~ff. How strongly to lean is our choice.',
+			ru: 'Тихий звук (p) уходит в серый, очень громкий (ff) — в белый. В нотах это пишут после тильды: C4~p, C4~ff. Насколько сильно менять цвет, решили мы.'
+		},
+		source: { en: 'frame 99', ru: 'кадр 99' }
+	},
+	timbre: {
+		title: { en: 'Light has a timbre', ru: 'У света есть тембр' },
+		text: {
+			en: 'Light may shine evenly, swell and fade like a wind instrument, flash like a percussion one or vibrate like a bowed string.',
+			ru: 'Свет может гореть ровно, плавно нарастать и гаснуть, как звук духовых, резко вспыхивать, как удар, или вибрировать, как струна под смычком.'
+		},
+		source: { en: 'Prometheus, texts 1 and 2', ru: '«Прометей», тексты 1 и 2' }
 	}
 };

@@ -158,5 +158,134 @@ export const COLOR_TOPIC: Readonly<Record<ColorTopicKey, ColorTopicEntry>> = {
 			en: 'filmstrip, frames 73–75; Prometheus, tables 5 and 27',
 			ru: 'диафильм, кадры 73–75; «Прометей», таблицы 5 и 27'
 		}
+	},
+	'color-key-circle': {
+		title: { en: 'Twenty-four keys by fifths', ru: 'Двадцать четыре тональности по квинтам' },
+		text: {
+			en: 'Neighboring keys differ in one note, so their colors pass into each other softly. Major chords are outside on white, minor ones inside on black; a pair in one sector shares seven notes and a general color. A circle marks a natural, a diamond a sharp, a square a flat.',
+			ru: 'Соседние тональности отличаются одной нотой, поэтому их цвета переходят друг в друга мягко. Мажорные аккорды снаружи на белом, минорные внутри на чёрном; у пары в одном секторе общие семь нот и общий колорит. Круг — нота без знака, ромб — диез, квадрат — бемоль.'
+		},
+		note: {
+			en: 'The colors belong to Yuryev’s system: with another scale of notes the circle would look different.',
+			ru: 'Цвета взяты из системы Юрьева: с другим цветорядом круг выглядел бы иначе.'
+		},
+		source: {
+			en: 'filmstrip, frame 79; Prometheus, table 26',
+			ru: 'диафильм, кадр 79; «Прометей», таблица 26'
+		}
+	},
+	'color-impression': {
+		title: { en: 'What color seems to be', ru: 'Чем кажется цвет' },
+		text: {
+			en: 'Red and orange seem warm and near, blue and green cold and far; dark violet seems heavy, yellow light. The parts of the figure have one temperature and one distance to the eye: the difference is only in perception.',
+			ru: 'Красный и оранжевый кажутся тёплыми и близкими, синий и зелёный — холодными и далёкими; тёмный фиолетовый кажется тяжёлым, жёлтый — лёгким. У всех частей рисунка одна температура и одно расстояние до глаза: разница только в восприятии.'
+		},
+		note: {
+			en: 'Lightness and surroundings matter as much as hue: a dark yellow is heavy, a pale violet is light.',
+			ru: 'Светлота и окружение важны не меньше оттенка: тёмный жёлтый тяжёл, бледный фиолетовый лёгок.'
+		},
+		source: { en: 'filmstrip, frames 52–53', ru: 'диафильм, кадры 52–53' }
+	},
+	'color-character': {
+		title: { en: 'Characters of color', ru: 'Характеры цвета' },
+		text: {
+			en: 'Yuryev puts eight colors in a circle so that opposite places have opposite characters: warm against cold, light against heavy, active against passive, solemn against simple. Goethe linked colors with feelings: orange with gladness, blue with sadness, green with calmness.',
+			ru: 'Юрьев расставил восемь цветов по кругу так, что напротив стоят противоположные характеры: тёплый и холодный, лёгкий и тяжёлый, активный и пассивный, торжественный и простой. Гёте связал цвета с чувствами: оранжевый с радостью, синий с грустью, зелёный со спокойствием.'
+		},
+		note: {
+			en: 'These are associations of authors, not laws: they depend on culture, experience and context.',
+			ru: 'Это ассоциации авторов, а не законы: они зависят от культуры, опыта и обстановки.'
+		},
+		source: { en: 'filmstrip, frames 54 and 61', ru: 'диафильм, кадры 54 и 61' }
+	},
+	'color-mix-law': {
+		title: { en: 'Three laws of optical mixing', ru: 'Три закона оптического смешения' },
+		text: {
+			en: 'Every color has a partner with which it fades to gray. Any two other colors give a color between them. And the result depends only on how the colors look, not on what light they are made of.',
+			ru: 'У каждого цвета есть пара, с которой он гаснет до серого. Любые два других цвета дают промежуточный. А результат зависит только от того, как цвета выглядят, а не от того, из какого света они составлены.'
+		},
+		note: {
+			en: 'The sums are calculated for light from a screen, so they differ from the printed ones, and some pairs leave a slight tint. Paints mix by another rule.',
+			ru: 'Суммы рассчитаны для света экрана, поэтому отличаются от напечатанных, а у некоторых пар остаётся лёгкий оттенок. Краски смешиваются по другому правилу.'
+		},
+		source: { en: 'filmstrip, frames 44–46', ru: 'диафильм, кадры 44–46' }
+	},
+	'color-disc': {
+		title: { en: 'Maxwell’s disc', ru: 'Вертушка Максвелла' },
+		text: {
+			en: 'Sectors of a fast disc follow each other so quickly that the eye adds them up into one color. The size of a sector is its share in the mixture.',
+			ru: 'Секторы быстрого диска сменяются так скоро, что глаз складывает их в один цвет. Размер сектора — это его доля в смеси.'
+		},
+		note: {
+			en: 'The figure does not really spin: flicker on a screen is unpleasant and may be dangerous. The mixture is calculated.',
+			ru: 'Диск на экране не вращается по-настоящему: мерцание неприятно и бывает опасно. Смесь рассчитана.'
+		},
+		source: {
+			en: 'filmstrip, frame 41; Prometheus, figure 4',
+			ru: 'диафильм, кадр 41; «Прометей», рисунок 4'
+		}
+	},
+	'chromaticity-diagram': {
+		title: { en: 'Color graph', ru: 'Цветовой график' },
+		text: {
+			en: 'The curve holds pure spectral colors, numbers are wavelengths in nanometers, white is inside. A mixture of two lights lies on the straight line between them; if the line passes through white, the colors are complementary.',
+			ru: 'На кривой лежат чистые спектральные цвета, числа — длины волн в нанометрах, белый внутри. Смесь двух лучей лежит на прямой между ними; если прямая проходит через белый, цвета дополнительные.'
+		},
+		note: {
+			en: 'Only the dashed triangle can be shown on an ordinary screen. The lines of Yuryev’s pairs pass near white, not always through it.',
+			ru: 'Обычный экран показывает только цвета внутри пунктирного треугольника. Прямые пар Юрьева проходят рядом с белым, но не всегда через него.'
+		},
+		source: { en: 'filmstrip, frame 41; CIE 1931', ru: 'диафильм, кадр 41; CIE 1931' }
+	},
+	'color-solid': {
+		title: { en: 'Color solid', ru: 'Цветовое тело' },
+		text: {
+			en: 'Hue is not enough to name a color: it also has lightness and saturation. Going up the color gets lighter, away from the gray axis it gets purer. Every hue has its own shape, because the purest yellow is light and the purest blue is dark.',
+			ru: 'Чтобы назвать цвет, мало оттенка: у него есть ещё светлота и насыщенность. Вверх цвет светлеет, от серой оси становится чище. У каждого оттенка своя форма, потому что самый чистый жёлтый светлый, а самый чистый синий тёмный.'
+		},
+		note: {
+			en: 'The idea is that of Munsell’s atlas, but the cells are calculated in OKLCH and are not Munsell’s samples.',
+			ru: 'Устройство такое же, как у атласа Манселла, но клетки рассчитаны в OKLCH и не повторяют его образцы.'
+		},
+		source: { en: 'filmstrip, frame 42', ru: 'диафильм, кадр 42' }
+	},
+	'color-palette': {
+		title: {
+			en: 'Sixteen steps and twenty-four colors',
+			ru: 'Шестнадцать ступеней и двадцать четыре цвета'
+		},
+		text: {
+			en: 'A scale does not have to have twelve steps. In the scale of sixteen the pair of every step is eight places away. Gidoni’s console for light and color has twenty-four colors and a separate row of brightness.',
+			ru: 'В цветоряду не обязательно двенадцать ступеней. В ряду из шестнадцати пара каждой ступени стоит через восемь мест. На пульте свето-цветового аппарата Гидони двадцать четыре цвета и отдельный ряд яркости.'
+		},
+		note: {
+			en: 'The source prints the pairs without a caption; we read them as opposite colors.',
+			ru: 'В источнике пары напечатаны без подписи; мы понимаем их как противоположные цвета.'
+		},
+		source: { en: 'Prometheus, tables 3 and 9b', ru: '«Прометей», таблицы 3 и 9б' }
+	},
+	'color-note-table': {
+		title: { en: 'One note, many colors', ru: 'Одна нота — разные цвета' },
+		text: {
+			en: 'People have matched notes and colors for more than two thousand years, and the results disagree: C is white in China, crimson for Newton, red for Scriabin. That is why a color melody needs its scale to be named.',
+			ru: 'Ноты с цветами сопоставляют больше двух тысяч лет, и ответы расходятся: до в Китае белое, у Ньютона малиновое, у Скрябина красное. Поэтому у цветной мелодии надо называть цветоряд.'
+		},
+		note: {
+			en: 'The colors are measured on the filmstrip and may differ from the works of the authors: other sources give Castel a blue C, and the five Chinese degrees other colors.',
+			ru: 'Цвета сняты с кадров и могут расходиться с трудами самих авторов: по другим источникам, до у Кастеля синее, а у пяти китайских ступеней иные цвета.'
+		},
+		source: { en: 'filmstrip, frames 63 and 76', ru: 'диафильм, кадры 63 и 76' }
+	},
+	'color-vowel-table': {
+		title: { en: 'One letter, many colors', ru: 'Одна буква — разные цвета' },
+		text: {
+			en: 'Poets and scholars colored letters each in their own way: А is black for Rimbaud, white for Bely, pink for Zhuravlev, yellow for Yuryev. Only О is red for several of them.',
+			ru: 'Поэты и учёные красили буквы по-своему: «а» у Рембо чёрная, у Белого белая, у Журавлёва розовая, у Юрьева жёлтая. Только «о» красная сразу у нескольких.'
+		},
+		note: {
+			en: 'Rimbaud’s letters are French, the others are Russian. In the survey some letters got two colors. The black letter of Khlebnikov is hard to read in the frame.',
+			ru: 'У Рембо буквы французские, у остальных русские. В опросе некоторые буквы получили по два цвета. Чёрная буква Хлебникова в кадре читается плохо.'
+		},
+		source: { en: 'filmstrip, frame 96', ru: 'диафильм, кадр 96' }
 	}
 };

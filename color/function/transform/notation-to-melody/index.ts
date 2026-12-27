@@ -4,7 +4,8 @@ import type { ColorTone } from '$stylist/color/type/object/color-tone';
 
 /**
  * Reads `C4 F#4:2 Bb3:0.5 -:1 C4+E4+G4[la]`: a note with its octave (4 when omitted) or several
- * notes joined by a plus, a syllable in brackets and beats after a colon (1 when omitted).
+ * notes joined by a plus, a syllable in brackets, beats after a colon (1 when omitted) and loudness
+ * after a tilde: `C4:2~p` or `C4~ff`.
  * Words that are not notes are returned in `unknown` and skipped.
  */
 export function transformNotationToMelody(notation: string): {
@@ -26,7 +27,7 @@ export function transformNotationToMelody(notation: string): {
 		};
 	};
 	for (const word of notation.split(/\s+/).filter(Boolean)) {
-		const match = /^([^[\]:]+)(?:\[([^[\]]+)\])?(?::(\d+(?:\.\d+)?))?$/.exec(word);
+		const match = /^([^[\]:~]+)(?:\[([^[\]]+)\])?(?::(\d+(?:\.\d+)?))?(?:~(p|ff))?$/.exec(word);
 		const beats = Number(match?.[3] ?? 1);
 		const tones = match && match[1] !== '-' ? match[1].split('+').map(read) : [];
 		const known = tones.filter((tone) => tone !== undefined);
@@ -39,6 +40,7 @@ export function transformNotationToMelody(notation: string): {
 			...(tone && { tone }),
 			...(chord.length && { chord }),
 			beats,
+			...(tone && match[4] && { loudness: match[4] === 'p' ? ('p' as const) : ('ff' as const) }),
 			...(tone && match[2] && { lyric: match[2] })
 		});
 	}

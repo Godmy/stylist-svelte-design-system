@@ -1,12 +1,27 @@
 /** AREA: STYLIST CODER MODEL -> AUTO-GENERATED */
+export { TOKEN_COLOR_ACCIDENTAL } from './color-accidental';
+export { TOKEN_COLOR_CHARACTER_SYSTEM } from './color-character-system';
+export { TOKEN_COLOR_CONSOLE } from './color-console';
+export { TOKEN_COLOR_CONSOLE_GRAY } from './color-console-gray';
+export { TOKEN_COLOR_HARMONY_AUTHOR } from './color-harmony-author';
+export { TOKEN_COLOR_IMPRESSION_QUALITY } from './color-impression-quality';
 export { TOKEN_COLOR_KEY } from './color-key';
 export { TOKEN_COLOR_KEY_AUTHOR } from './color-key-author';
+export { TOKEN_COLOR_MELODY_VIEW } from './color-melody-view';
 export { TOKEN_COLOR_MODE } from './color-mode';
+export { TOKEN_COLOR_NOTE_AUTHOR } from './color-note-author';
+export { TOKEN_COLOR_OCTAVE_SYSTEM } from './color-octave-system';
 export { TOKEN_COLOR_SCALE_ACHROMATIC } from './color-scale-achromatic';
 export { TOKEN_COLOR_SCALE_LAYER } from './color-scale-layer';
+export { TOKEN_COLOR_SCALE_SIXTEEN } from './color-scale-sixteen';
 export { TOKEN_COLOR_SCALE_STEP } from './color-scale-step';
+export { TOKEN_COLOR_SCRIPT } from './color-script';
+export { TOKEN_COLOR_TIMBRE } from './color-timbre';
 export { TOKEN_COLOR_TOPIC } from './color-topic';
+export { TOKEN_COLOR_VOWEL_AUTHOR } from './color-vowel-author';
 export { TOKEN_COLOR_VOWEL_PAIR } from './color-vowel-pair';
+export { TOKEN_COLOR_VOWEL_SWATCH } from './color-vowel-swatch';
 export { TOKEN_ELECTROMAGNETIC_BAND } from './electromagnetic-band';
 export { TOKEN_EYE_PART } from './eye-part';
+export { TOKEN_SPECTRAL_LOCUS } from './spectral-locus';
 export { TOKEN_SPECTRUM_MARK } from './spectrum-mark';
