@@ -108,6 +108,47 @@ describe('colour music components', () => {
 		expect(screen.getByText(/не сходятся тактовые черты.*: 2$/)).toBeTruthy();
 	});
 
+	it('writes a second voice with a tremolo and a fermata', async () => {
+		vi.spyOn(ManagerColorMelodyPlayer.prototype, 'sound').mockImplementation(() => {});
+		const view = render(ColorComposer, { props: { notation: '4/4 E5:2 D5:2' }, context: ru() });
+		const notes = screen.getByRole<HTMLTextAreaElement>('textbox', { name: 'Ноты' });
+		await fireEvent.change(screen.getByRole('combobox', { name: 'Голос' }), {
+			target: { value: '1' }
+		});
+		expect(screen.getByRole<HTMLButtonElement>('button', { name: 'Отменить' }).disabled).toBe(true);
+		await fireEvent.click(screen.getByRole('checkbox', { name: 'Тремоло' }));
+		await fireEvent.click(screen.getByRole('checkbox', { name: 'Фермата' }));
+		await fireEvent.click(screen.getByRole('button', { name: 'C4, алый' }));
+		expect(notes.value).toBe('4/4 E5:2 D5:2 | // C4*^');
+		expect(screen.getByRole('list', { name: 'Голос 2' })).toBeTruthy();
+		expect(screen.getByRole('img', { name: 'фермата' })).toBeTruthy();
+		expect(view.container.querySelectorAll('.c-color-melody__layer--tremolo')).toHaveLength(1);
+		await fireEvent.click(screen.getByRole('button', { name: 'Отменить' }));
+		expect(notes.value).toBe('4/4 E5:2 D5:2 |');
+	});
+
+	it('changes the light at most six times a second', async () => {
+		vi.useFakeTimers();
+		vi.spyOn(ManagerColorMelodyPlayer.prototype, 'play').mockImplementation(
+			(_voices, _tempo, onnote) => {
+				onnote([0]);
+				setTimeout(() => onnote([1]), 50);
+				setTimeout(() => onnote([2]), 100);
+			}
+		);
+		render(ColorComposer, { props: { notation: 'C4:0.25 D4:0.25 G4:4' }, context: ru() });
+		const light = () =>
+			screen.getByRole('img', { name: 'Цвет текущего звука' }).querySelector('span')?.style
+				.backgroundColor;
+		await fireEvent.click(screen.getByRole('button', { name: 'Играть' }));
+		await vi.advanceTimersByTimeAsync(10);
+		const first = light();
+		await vi.advanceTimersByTimeAsync(120);
+		expect(light()).toBe(first);
+		await vi.advanceTimersByTimeAsync(60);
+		expect(light()).not.toBe(first);
+	});
+
 	it('turns the rests of a verse off', async () => {
 		render(ColorComposer, { props: { text: 'мама, у' }, context: ru() });
 		await fireEvent.click(screen.getByRole('checkbox', { name: 'Паузы на знаках препинания' }));
@@ -149,7 +190,7 @@ describe('colour music components', () => {
 
 	it('lists the rules and skips unknown keys', async () => {
 		const view = render(ColorRules, { context: ru() });
-		expect(screen.getAllByRole('listitem')).toHaveLength(13);
+		expect(screen.getAllByRole('listitem')).toHaveLength(16);
 		expect(screen.getByText('Гласная — это цвет и нота')).toBeTruthy();
 		await view.rerender({ rules: ['note', 'missing'] });
 		expect(screen.getAllByRole('listitem')).toHaveLength(1);

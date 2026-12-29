@@ -7,6 +7,9 @@ export {
 	createMelodyBars,
 	createMelodyColumns,
 	createPrismRay,
+	createScoreLayout,
+	createScoreSlices,
+	createScoreSounds,
 	createSmoothPath,
 	createSpectrumGradient,
 	createVerseLines
@@ -18,6 +21,7 @@ export {
 	mergeColorSubtractive
 } from './merge';
 export {
+	resolveActiveSpan,
 	resolveChordTones,
 	resolveColorCombinations,
 	resolveColorComplement,
@@ -33,6 +37,7 @@ export {
 	resolveNoteValue,
 	resolveRefraction,
 	resolveRelativeTonic,
+	resolveScoreLayers,
 	resolveStepKey,
 	resolveStepName,
 	resolveSyllableColor,
@@ -42,10 +47,7 @@ export {
 	resolveToneName,
 	resolveToneNumber
 } from './resolve';
-export {
-	serializeMelodyNames,
-	serializeMelodyNotation
-} from './serialize';
+export { serializeMelodyNames, serializeMelodyNotation } from './serialize';
 export {
 	transformHexToChromaticity,
 	transformHexToOklch,

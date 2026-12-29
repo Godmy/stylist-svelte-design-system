@@ -12,4 +12,8 @@ export type ColorNote = {
 	readonly lyric?: string;
 	/** Goes on into the next note under one slur; both may share a syllable. */
 	readonly slurred?: boolean;
+	/** Trembles: a single tone repeats quickly, the tones of a chord take turns with the lowest. */
+	readonly tremolo?: boolean;
+	/** Held longer than written, together with everything that sounds. */
+	readonly fermata?: boolean;
 };

@@ -97,6 +97,36 @@ export const COLOR_RULE: Readonly<Record<string, ColorRuleEntry>> = {
 			ru: 'восстановлено по кадрам 103 и 104; «Прометей», таблица 28'
 		}
 	},
+	voices: {
+		title: {
+			en: 'Every voice lives its own time',
+			ru: 'Голоса живут своей длительностью'
+		},
+		text: {
+			en: 'Several melodies may sound together, each in its own row: while the lower color lasts, the upper ones change. In the notes voices are divided by //, from the top down: 4/4 E5:2 D5:2 // C4:4.',
+			ru: 'Несколько мелодий могут звучать вместе, каждая своим рядом: пока нижний цвет длится, верхние меняются. В нотах голоса разделяют знаком // сверху вниз: 4/4 E5:2 D5:2 // C4:4.'
+		},
+		source: {
+			en: 'reconstructed from frame 80; Prometheus, table 28a',
+			ru: 'восстановлено по кадру 80; «Прометей», таблица 28а'
+		}
+	},
+	tremolo: {
+		title: { en: 'A tremolo is striped', ru: 'Тремоло — это полосы' },
+		text: {
+			en: 'Two notes that quickly take turns are striped with each other’s color. In the notes it is an asterisk after the beats: Bb4+Db5:2*. The light does not flash, that would be dangerous.',
+			ru: 'Две ноты, которые быстро чередуются, исчерчены цветом друг друга. В нотах это звёздочка после долей: Bb4+Db5:2*. Свет при этом не мигает: это было бы опасно.'
+		},
+		source: { en: 'frame 80', ru: 'кадр 80' }
+	},
+	fermata: {
+		title: { en: 'A fermata stops time', ru: 'Фермата останавливает время' },
+		text: {
+			en: 'A note under a fermata lasts longer than written, and all the voices wait for it. The width of the color stays the same. In the notes it is a caret: C4:4^. We hold it half as long again; the source does not say how long.',
+			ru: 'Нота под ферматой длится дольше, чем записано, и её ждут все голоса. Ширина цвета не меняется. В нотах это крышечка: C4:4^. Мы держим её в полтора раза дольше: точного времени источник не даёт.'
+		},
+		source: { en: 'frame 80', ru: 'кадр 80' }
+	},
 	rest: {
 		title: { en: 'Silence is black', ru: 'Тишина — это чёрный' },
 		text: {

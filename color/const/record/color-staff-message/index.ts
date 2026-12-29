@@ -4,17 +4,14 @@ import type { MessageCatalog } from '$stylist/localization/type/object/message-c
 export const COLOR_STAFF_MESSAGE = {
 	id: 'color/component/molecule/color-staff',
 	role: {
-		label: 'aria-label',
-		rest: 'value'
+		label: 'aria-label'
 	},
 	text: {
 		en: {
-			label: 'Color staff: {notes}',
-			rest: 'rest'
+			label: 'Color staff: {notes}'
 		},
 		ru: {
-			label: 'Цветной нотный стан: {notes}',
-			rest: 'пауза'
+			label: 'Цветной нотный стан: {notes}'
 		}
 	}
 } as const satisfies MessageCatalog;

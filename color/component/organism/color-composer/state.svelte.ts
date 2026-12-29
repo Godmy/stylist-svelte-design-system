@@ -2,7 +2,9 @@ import { ManagerColorMelodyPlayer } from '$stylist/color/class/manager/color-mel
 import { COLOR_KEY_TONIC } from '$stylist/color/const/record/color-key-tonic';
 import { COLOR_WORK } from '$stylist/color/const/record/color-work';
 import { resolveKeyScale } from '$stylist/color/function/resolve/key-scale';
+import { createScoreSlices } from '$stylist/color/function/create/score-slices';
 import { resolveNoteLayers } from '$stylist/color/function/resolve/note-layers';
+import { resolveScoreLayers } from '$stylist/color/function/resolve/score-layers';
 import { serializeMelodyNotation } from '$stylist/color/function/serialize/melody-notation';
 import { transformNotationToMelody } from '$stylist/color/function/transform/notation-to-melody';
 import { transformTextToMelody } from '$stylist/color/function/transform/text-to-melody';
@@ -15,7 +17,12 @@ export function createColorComposerState(getProps: () => RecipeColorComposer) {
 	const props = $derived(getProps());
 	const player = new ManagerColorMelodyPlayer();
 	let beats = $state(1);
-	let active = $state<number>();
+	let active = $state<readonly number[]>();
+	/** Notes shown by the light; it changes less often than the sound when notes are very short. */
+	let lit = $state<readonly number[]>();
+	let voice = $state(0);
+	let tremolo = $state(false);
+	let fermata = $state(false);
 	let pressed = $state<ColorNote>();
 	let stacking = $state(false);
 	let work = $state('');
@@ -31,27 +38,87 @@ export function createColorComposerState(getProps: () => RecipeColorComposer) {
 	const system = $derived({ author: props.author, octaves: props.octaves });
 	const verse = $derived(transformTextToMelody(props.text ?? '', 4, language, rests));
 	const fromVerse = $derived(
-		verse.length > 0 && serializeMelodyNotation(verse) === serializeMelodyNotation(parsed.notes)
+		verse.length > 0 &&
+			parsed.voices.length < 2 &&
+			serializeMelodyNotation(verse) === serializeMelodyNotation(parsed.notes)
 	);
 	const notes = $derived(parsed.notes);
-	const current = $derived(active === undefined ? pressed : notes[active]);
+	const voices = $derived(parsed.voices);
+	const slices = $derived(createScoreSlices(voices));
+	/** The chosen voice; a new one goes under the others. */
+	const chosen = $derived(Math.min(voice, voices.length));
+	const row = $derived(voices[chosen] ?? []);
 	const scale = $derived(
 		props.key ? resolveKeyScale(COLOR_KEY_TONIC[props.key], props.mode) : undefined
 	);
 	const tempo = $derived(Math.min(Math.max(props.tempo || 120, 30), 300));
 	const syllable = $derived(
-		fromVerse && active !== undefined && notes[active]?.tone
-			? notes.slice(0, active).filter((note) => note.tone).length
+		fromVerse && active && notes[active[0]]?.tone
+			? notes.slice(0, active[0]).filter((note) => note.tone).length
 			: undefined
 	);
 	const stop = () => {
 		player.stop();
 		active = undefined;
+		clearTimeout(timer);
+		lit = undefined;
 	};
-	$effect(() => () => player.destroy());
+	let timer: ReturnType<typeof setTimeout> | undefined;
+	let changed = 0;
+	/** Light changes at most six times a second: that is three flashes, the limit of safety. */
+	const light = (next?: readonly number[]) => {
+		clearTimeout(timer);
+		const wait = changed + 170 - Date.now();
+		if (next && wait > 0) {
+			timer = setTimeout(() => light(next), wait);
+			return;
+		}
+		changed = Date.now();
+		lit = next;
+	};
+	/** Notation in which the chosen voice is replaced. */
+	const write = (next: readonly ColorNote[]) => {
+		const all = [...voices];
+		all[chosen] = next;
+		return serializeMelodyNotation(all[0], parsed.metre, all.slice(1));
+	};
+	$effect(() => () => {
+		clearTimeout(timer);
+		player.destroy();
+	});
 	return {
 		get notes() {
 			return notes;
+		},
+		/** Voices under the first one. */
+		get lower() {
+			return voices.slice(1);
+		},
+		get voices() {
+			return voices;
+		},
+		/** Voice that the keyboard writes to. */
+		get voice() {
+			return chosen;
+		},
+		set voice(value) {
+			voice = value;
+		},
+		/** Whether the chosen voice has notes to undo. */
+		get filled() {
+			return row.length > 0;
+		},
+		get tremolo() {
+			return tremolo;
+		},
+		set tremolo(value) {
+			tremolo = value;
+		},
+		get fermata() {
+			return fermata;
+		},
+		set fermata(value) {
+			fermata = value;
 		},
 		/** Duration of the notes added from the keyboard. */
 		get beats() {
@@ -87,9 +154,13 @@ export function createColorComposerState(getProps: () => RecipeColorComposer) {
 		get active() {
 			return active;
 		},
+		get lit() {
+			return lit;
+		},
 		/** Tones that sound now. */
 		get current() {
-			return current?.tone ? [current.tone, ...(current.chord ?? [])] : [];
+			const sounding = active ? active.map((note, index) => voices[index]?.[note]) : [pressed];
+			return sounding.flatMap((note) => (note?.tone ? [note.tone, ...(note.chord ?? [])] : []));
 		},
 		/** Whether the keyboard adds tones to the last chord instead of new notes. */
 		get stacking() {
@@ -111,9 +182,12 @@ export function createColorComposerState(getProps: () => RecipeColorComposer) {
 		get system() {
 			return system;
 		},
-		/** Length of the sounding note in seconds; the light of a timbre lasts as long. */
+		/** Seconds until the sound changes; the light of a timbre lasts as long. */
 		get seconds() {
-			return current ? (current.beats * 60) / tempo : 0;
+			const slice = slices.find((item) =>
+				item.notes.every((note, index) => note === (lit?.[index] ?? -2))
+			);
+			return ((slice?.length ?? 0) * 60) / tempo;
 		},
 		get works() {
 			return works;
@@ -133,11 +207,20 @@ export function createColorComposerState(getProps: () => RecipeColorComposer) {
 		},
 		/** Colours of the sounding tones from the highest to the lowest. */
 		get screen() {
-			return current ? resolveNoteLayers(current, system).map((layer) => layer.hex) : [];
+			if (active) return resolveScoreLayers(voices, lit ?? [], system);
+			return pressed ? resolveNoteLayers(pressed, system) : [];
 		},
 		stop,
 		play() {
-			player.play(notes, tempo, (index) => (active = index), props.timbre);
+			player.play(
+				voices,
+				tempo,
+				(next) => {
+					active = next;
+					light(next);
+				},
+				props.timbre
+			);
 		},
 		/** Notation made from the verse. */
 		compose() {
@@ -152,25 +235,30 @@ export function createColorComposerState(getProps: () => RecipeColorComposer) {
 				metre && (parsed.metre?.upbeat ?? 0) < (metre.count * 4) / metre.unit
 					? parsed.metre?.upbeat
 					: undefined;
-			return serializeMelodyNotation(parsed.notes, metre && { ...metre, upbeat: fits });
+			return serializeMelodyNotation(
+				parsed.notes,
+				metre && { ...metre, upbeat: fits },
+				voices.slice(1)
+			);
 		},
 		/** Chooses an example and returns what the fields should hold. */
 		open(key: string) {
 			stop();
 			pressed = undefined;
+			voice = 0;
 			work = key;
-			const chosen = works[key];
+			const item = works[key];
 			return (
-				chosen && {
-					text: chosen.text ?? '',
+				item && {
+					text: item.text ?? '',
 					notation:
-						chosen.notation ??
+						item.notation ??
 						serializeMelodyNotation(
-							transformTextToMelody(chosen.text ?? '', 4, chosen.language, rests)
+							transformTextToMelody(item.text ?? '', 4, item.language, rests)
 						),
-					tempo: chosen.tempo,
-					key: chosen.key ?? ('' as const),
-					mode: chosen.mode ?? ('major' as const)
+					tempo: item.tempo,
+					key: item.key ?? ('' as const),
+					mode: item.mode ?? ('major' as const)
 				}
 			);
 		},
@@ -178,24 +266,28 @@ export function createColorComposerState(getProps: () => RecipeColorComposer) {
 		append(tone?: ColorTone) {
 			stop();
 			if (tone) player.sound(tone);
-			const last = parsed.notes.at(-1);
+			const last = row.at(-1);
 			if (tone && stacking && last?.tone) {
 				const tones = [last.tone, ...(last.chord ?? [])];
 				const known = tones.some((item) => item.step === tone.step && item.octave === tone.octave);
 				pressed = known ? last : { ...last, chord: [...(last.chord ?? []), tone] };
-				return serializeMelodyNotation([...parsed.notes.slice(0, -1), pressed], parsed.metre);
+				return write([...row.slice(0, -1), pressed]);
 			}
-			pressed = { tone, beats, ...(tone && loudness && { loudness }) };
+			pressed = {
+				tone,
+				beats,
+				...(tone && loudness && { loudness }),
+				...(tone && tremolo && { tremolo }),
+				...(fermata && { fermata })
+			};
 			const before =
-				tone && slurring && last?.tone
-					? [...parsed.notes.slice(0, -1), { ...last, slurred: true }]
-					: parsed.notes;
-			return serializeMelodyNotation([...before, pressed], parsed.metre);
+				tone && slurring && last?.tone ? [...row.slice(0, -1), { ...last, slurred: true }] : row;
+			return write([...before, pressed]);
 		},
-		/** Notation without the last note. */
+		/** Notation without the last note of the chosen voice. */
 		undo() {
 			stop();
-			return serializeMelodyNotation(parsed.notes.slice(0, -1), parsed.metre);
+			return write(row.slice(0, -1));
 		}
 	};
 }

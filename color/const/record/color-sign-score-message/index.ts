@@ -4,17 +4,14 @@ import type { MessageCatalog } from '$stylist/localization/type/object/message-c
 export const COLOR_SIGN_SCORE_MESSAGE = {
 	id: 'color/component/molecule/color-sign-score',
 	role: {
-		label: 'aria-label',
-		rest: 'value'
+		label: 'aria-label'
 	},
 	text: {
 		en: {
-			label: 'Melody in color signs: {notes}',
-			rest: 'rest'
+			label: 'Melody in color signs: {notes}'
 		},
 		ru: {
-			label: 'Мелодия знаками цветов: {notes}',
-			rest: 'пауза'
+			label: 'Мелодия знаками цветов: {notes}'
 		}
 	}
 } as const satisfies MessageCatalog;

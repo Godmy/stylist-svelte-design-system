@@ -1,13 +1,24 @@
 <script lang="ts">
 	import createColorStaffState from '$stylist/color/component/molecule/color-staff/state.svelte';
+	import { COLOR_FERMATA_PATH } from '$stylist/color/const/value/color-fermata-path';
+	import { COLOR_MELODY_MESSAGE } from '$stylist/color/const/record/color-melody-message';
 	import { COLOR_STAFF_MESSAGE } from '$stylist/color/const/record/color-staff-message';
 	import type { RecipeColorStaff } from '$stylist/color/interface/recipe/color-staff';
 	import { useMessage } from '$stylist/localization/function/hook/use-message';
 
-	let { notes, metre, active, system, class: className, ...rest }: RecipeColorStaff = $props();
+	let {
+		notes,
+		voices,
+		metre,
+		active,
+		system,
+		class: className,
+		...rest
+	}: RecipeColorStaff = $props();
 
 	const t = useMessage(COLOR_STAFF_MESSAGE);
-	const state = createColorStaffState(() => ({ notes, metre, system }));
+	const word = useMessage(COLOR_MELODY_MESSAGE);
+	const state = createColorStaffState(() => ({ notes, voices, metre, active, system }));
 </script>
 
 <div class="c-color-staff">
@@ -18,7 +29,7 @@
 		{...rest}
 		class={className}
 		role="img"
-		aria-label={t('label', { notes: state.names(t('rest')) })}
+		aria-label={t('label', { notes: state.names(word) })}
 	>
 		{#each state.bands as band (band.number)}
 			<rect x="28" y={band.y} width={state.width - 28} height={band.height} fill={band.hex} />
@@ -28,20 +39,31 @@
 			<text class="c-color-staff__metre" x="42" y={state.height / 2 - 8}>{metre.count}</text>
 			<text class="c-color-staff__metre" x="42" y={state.height / 2 + 8}>{metre.unit}</text>
 		{/if}
+		{#if state.active}
+			<rect
+				x={state.active.x}
+				y="0"
+				width={state.active.width}
+				height={state.height}
+				fill="#ffffff"
+				opacity="0.4"
+			/>
+		{/if}
+		{#each state.silences as silence (silence.x)}
+			<rect {...silence} y="0" height={state.height} fill="#231f20" />
+		{/each}
 		{#each state.columns as column, index (index)}
-			{#if !column.heads.length}
-				<rect x={column.x} y="0" width={column.width} height={state.height} fill="#231f20" />
-			{:else}
-				{#if index === active}
-					<rect
-						x={column.x}
-						y="0"
-						width={column.width}
-						height={state.height}
-						fill="#ffffff"
-						opacity="0.4"
-					/>
-				{/if}
+			{#if column.stem}
+				<line {...column.stem} stroke="#231f20" stroke-width="2" />
+			{/if}
+			{#if column.fermata}
+				<path
+					d={COLOR_FERMATA_PATH}
+					transform="translate({column.x + 12} {column.fermata})"
+					fill="#231f20"
+				/>
+			{/if}
+			{#if column.heads.length}
 				{#each column.heads as head, order (order)}
 					<line
 						x1={column.x + 11}
@@ -49,8 +71,9 @@
 						y1={head.y}
 						y2={head.y}
 						stroke="#231f20"
-						stroke-width="3"
-						stroke-linecap="round"
+						stroke-width={column.tremolo ? 9 : 3}
+						stroke-dasharray={column.tremolo ? '2 3' : undefined}
+						stroke-linecap={column.tremolo ? 'butt' : 'round'}
 					/>
 					<circle cx={column.x + 12} cy={head.y} r="10.5" fill="#231f20" />
 					{#if order === 0 && column.lyric}
@@ -64,7 +87,7 @@
 		{#each state.bars as x (x)}
 			<line x1={x} x2={x} y1="0" y2={state.height} stroke="#231f20" stroke-width="2" />
 		{/each}
-		{#each state.slurs as slur (slur.start)}
+		{#each state.slurs as slur, index (index)}
 			<path
 				d="M{slur.start} {slur.y}Q{(slur.start + slur.end) / 2} {slur.y + 14} {slur.end} {slur.y}"
 				fill="none"

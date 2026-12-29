@@ -1,4 +1,5 @@
 /** AREA: STYLIST CODER MODEL -> AUTO-GENERATED */
+export { resolveActiveSpan } from './active-span';
 export { resolveChordTones } from './chord-tones';
 export { resolveColorCombinations } from './color-combinations';
 export { resolveColorComplement } from './color-complement';
@@ -14,6 +15,7 @@ export { resolveNoteLayers } from './note-layers';
 export { resolveNoteValue } from './note-value';
 export { resolveRefraction } from './refraction';
 export { resolveRelativeTonic } from './relative-tonic';
+export { resolveScoreLayers } from './score-layers';
 export { resolveStepKey } from './step-key';
 export { resolveStepName } from './step-name';
 export { resolveSyllableColor } from './syllable-color';

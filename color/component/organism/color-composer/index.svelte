@@ -57,7 +57,7 @@
 <div {...rest} class={['c-color-composer', className]}>
 	<div class="c-color-composer__screen" role="img" aria-label={t('screen')}>
 		<!-- A new note starts the timbre again; notes too short for it shine evenly. -->
-		{#key timbre === 'steady' ? undefined : state.active}
+		{#key timbre === 'steady' ? undefined : state.lit}
 			<div
 				class={[
 					'c-color-composer__light',
@@ -65,7 +65,14 @@
 				]}
 				style:--note="{state.seconds}s"
 			>
-				{#each state.screen as hex, order (order)}<span style:background-color={hex}></span>{/each}
+				{#each state.screen as { hex, stripe }, order (order)}
+					<!-- A tremolo is striped, not flashing. -->
+					<span
+						class={[stripe && 'c-color-composer__stripes']}
+						style:background-color={hex}
+						style:--stripe={stripe}
+					></span>
+				{/each}
 			</div>
 		{/key}
 	</div>
@@ -169,15 +176,22 @@
 		{#if view === 'staff'}
 			<ColorStaff
 				notes={state.notes}
+				voices={state.lower}
 				metre={state.metre}
 				active={state.active}
 				system={state.system}
 			/>
 		{:else if view === 'signs'}
-			<ColorSignScore notes={state.notes} metre={state.metre} active={state.active} />
+			<ColorSignScore
+				notes={state.notes}
+				voices={state.lower}
+				metre={state.metre}
+				active={state.active}
+			/>
 		{:else if view === 'spiral'}
 			<ColorSpiral
 				notes={state.notes}
+				voices={state.lower}
 				metre={state.metre}
 				active={state.active}
 				system={state.system}
@@ -185,6 +199,7 @@
 		{:else}
 			<ColorMelody
 				notes={state.notes}
+				voices={state.lower}
 				metre={state.metre}
 				active={state.active}
 				scale={state.scale}
@@ -222,6 +237,19 @@
 		/>
 		<div class="c-color-composer__bar">
 			<label
+				>{t('voice')}
+				<select bind:value={state.voice}>
+					{#each { length: state.voices.length || 1 }, index (index)}
+						<option value={index}>{index + 1}</option>
+					{/each}
+					{#if state.voices.length}
+						<option value={state.voices.length}
+							>{t('newVoice', { number: state.voices.length + 1 })}</option
+						>
+					{/if}
+				</select>
+			</label>
+			<label
 				>{t('beats')}
 				<select bind:value={state.beats}>
 					{#each [0.25, 0.5, 1, 1.5, 2, 3, 4] as value (value)}<option {value}>{value}</option
@@ -244,8 +272,16 @@
 				><input type="checkbox" bind:checked={state.slurring} />
 				{t('slur')}</label
 			>
+			<label class="c-color-composer__check"
+				><input type="checkbox" bind:checked={state.tremolo} />
+				{t('tremolo')}</label
+			>
+			<label class="c-color-composer__check"
+				><input type="checkbox" bind:checked={state.fermata} />
+				{t('fermata')}</label
+			>
 			<button type="button" onclick={() => (notation = state.append())}>{t('rest')}</button>
-			<button type="button" disabled={!state.notes.length} onclick={() => (notation = state.undo())}
+			<button type="button" disabled={!state.filled} onclick={() => (notation = state.undo())}
 				>{t('undo')}</button
 			>
 			<button
@@ -341,6 +377,10 @@
 	.c-color-composer__screen span {
 		flex: 1;
 		transition: background-color 180ms ease;
+	}
+
+	.c-color-composer__screen .c-color-composer__stripes {
+		background-image: repeating-linear-gradient(90deg, transparent 0 14px, var(--stripe) 14px 20px);
 	}
 
 	@media (prefers-reduced-motion: reduce) {

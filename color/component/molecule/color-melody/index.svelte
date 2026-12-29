@@ -1,5 +1,6 @@
 <script lang="ts">
 	import createColorMelodyState from '$stylist/color/component/molecule/color-melody/state.svelte';
+	import { COLOR_FERMATA_PATH } from '$stylist/color/const/value/color-fermata-path';
 	import { COLOR_MELODY_MESSAGE } from '$stylist/color/const/record/color-melody-message';
 	import { COLOR_SCALE_MESSAGE } from '$stylist/color/const/record/color-scale-message';
 	import type { RecipeColorMelody } from '$stylist/color/interface/recipe/color-melody';
@@ -7,6 +8,7 @@
 
 	let {
 		notes,
+		voices,
 		metre,
 		active,
 		scale,
@@ -17,44 +19,56 @@
 
 	const t = useMessage(COLOR_MELODY_MESSAGE);
 	const name = useMessage(COLOR_SCALE_MESSAGE);
-	const state = createColorMelodyState(() => ({ notes, metre, scale, system }));
+	const state = createColorMelodyState(() => ({ notes, voices, metre, active, scale, system }));
 </script>
 
-<ol aria-label={t('label')} {...rest} class={['c-color-melody', className]}>
-	{#if metre}
-		<li class="c-color-melody__metre">
-			<span class="c-color-melody__hidden">{t('metre')} {metre.count}/{metre.unit}</span>
-			<span aria-hidden="true">{metre.count}</span>
-			<span aria-hidden="true">{metre.unit}</span>
-		</li>
-	{/if}
-	{#each state.items as { note, layers, ...item }, index (index)}
+{#snippet strip(items: (typeof state.voices)[number]['items'])}
+	{#each items as { note, layers, ...item }, index (index)}
 		<li
 			class={[
 				'c-color-melody__note',
 				layers.length > 1 && 'c-color-melody__note--chord',
 				item.joined && 'c-color-melody__note--joined',
 				item.joins && 'c-color-melody__note--joins',
-				index === active && 'c-color-melody__note--active'
+				item.active && 'c-color-melody__note--active'
 			]}
 			style:width="{item.width}rem"
 			style:color={item.ink}
-			title={note.tone
-				? layers.length > 1
-					? layers.map((layer) => layer.name).join(', ')
-					: name(note.tone.step)
-				: t('rest')}
-			aria-current={index === active ? 'true' : undefined}
+			title={[
+				note.tone
+					? layers.length > 1
+						? layers.map((layer) => layer.name).join(', ')
+						: name(note.tone.step)
+					: t('rest'),
+				note.tremolo && t('tremolo'),
+				note.fermata && t('fermata')
+			]
+				.filter(Boolean)
+				.join(', ')}
+			aria-current={item.active ? 'true' : undefined}
 		>
 			<div class="c-color-melody__body">
 				<!-- The highest tone is on top, as in the scores of frames 80 and 82. -->
 				{#each layers as layer, order (order)}
 					<span
-						class="c-color-melody__layer"
-						style:top="{(order / layers.length) * 100}%"
+						class={['c-color-melody__layer', layer.stripe && 'c-color-melody__layer--tremolo']}
+						style:--from="{(order / layers.length) * 100}%"
+						style:--to="{(1 - (order + 1) / layers.length) * 100}%"
+						style:--order={layers.length - order}
+						style:--stripe={layer.stripe}
 						style:background-color={layer.hex}
 					></span>
 				{/each}
+				{#if note.fermata}
+					<svg
+						class="c-color-melody__fermata"
+						viewBox="-10 -10 20 11"
+						role="img"
+						aria-label={t('fermata')}
+						style:color={item.light}><path d={COLOR_FERMATA_PATH} /></svg
+					>
+				{/if}
+				{#if note.tremolo}<span class="c-color-melody__hidden">{t('tremolo')}</span>{/if}
 				{#if note.tone}
 					{#if note.loudness}<em>{note.loudness}</em>{/if}
 					<span>{item.lyric}</span>
@@ -76,6 +90,36 @@
 			{/each}
 		</li>
 	{/each}
+{/snippet}
+
+<ol
+	aria-label={t('label')}
+	{...rest}
+	class={['c-color-melody', state.voices.length > 1 && 'c-color-melody--voices', className]}
+>
+	{#if metre}
+		<li class="c-color-melody__metre">
+			<span class="c-color-melody__hidden">{t('metre')} {metre.count}/{metre.unit}</span>
+			<span aria-hidden="true">{metre.count}</span>
+			<span aria-hidden="true">{metre.unit}</span>
+		</li>
+	{/if}
+	{#if state.voices.length > 1}
+		<!-- Voices meet at a common line, as the two halves of frame 80 do. -->
+		<li class="c-color-melody__score">
+			{#each state.voices as voice, index (index)}
+				<ol
+					class="c-color-melody__voice"
+					aria-label={t('voice', { number: index + 1 })}
+					style:--height="{voice.height}rem"
+				>
+					{@render strip(voice.items)}
+				</ol>
+			{/each}
+		</li>
+	{:else}
+		{@render strip(state.voices[0].items)}
+	{/if}
 </ol>
 
 <style>
@@ -148,7 +192,82 @@
 
 	.c-color-melody__layer {
 		position: absolute;
-		inset: 0;
+		inset: var(--from) 0 0;
+	}
+
+	.c-color-melody__layer--tremolo {
+		background-image: repeating-linear-gradient(90deg, transparent 0 5px, var(--stripe) 5px 7px);
+	}
+
+	.c-color-melody__body > .c-color-melody__fermata {
+		position: absolute;
+		top: 0.3rem;
+		width: min(1.25rem, 90%);
+		fill: currentColor;
+	}
+
+	/* Voices keep one time, so the score does not wrap. */
+	.c-color-melody--voices {
+		flex-wrap: nowrap;
+		overflow-x: auto;
+	}
+
+	.c-color-melody--voices > .c-color-melody__metre {
+		flex: none;
+		height: auto;
+	}
+
+	.c-color-melody__score {
+		flex: none;
+		background: #231f20;
+	}
+
+	.c-color-melody__voice {
+		display: flex;
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+
+	.c-color-melody__voice > .c-color-melody__note {
+		flex: none;
+		height: var(--height);
+		border-radius: 0;
+	}
+
+	.c-color-melody__voice:first-child > .c-color-melody__note {
+		border-start-start-radius: 1rem;
+		border-start-end-radius: 1rem;
+	}
+
+	/* The lowest voice is the upper one turned over: its layers hang from the common line. */
+	.c-color-melody__voice:last-child > .c-color-melody__note {
+		border-end-start-radius: 1rem;
+		border-end-end-radius: 1rem;
+	}
+
+	.c-color-melody__voice:last-child .c-color-melody__layer {
+		inset: 0 0 var(--to);
+		z-index: var(--order);
+		border-radius: 0;
+	}
+
+	.c-color-melody__voice:last-child
+		.c-color-melody__layer:not(:nth-last-child(1 of .c-color-melody__layer)) {
+		border-radius: 0 0 50% 50% / 0 0 1rem 1rem;
+	}
+
+	.c-color-melody__voice .c-color-melody__body {
+		isolation: isolate;
+	}
+
+	.c-color-melody__voice .c-color-melody__body > :not(.c-color-melody__layer) {
+		z-index: 20;
+	}
+
+	.c-color-melody__voice .c-color-melody__bar {
+		inset-block: 0;
+		background: #f6ecd2;
 	}
 
 	.c-color-melody__layer + .c-color-melody__layer {
@@ -156,7 +275,8 @@
 	}
 
 	/* The text stays above the layers. */
-	.c-color-melody__body > :not(.c-color-melody__layer, .c-color-melody__hidden) {
+	.c-color-melody__body
+		> :not(.c-color-melody__layer, .c-color-melody__hidden, .c-color-melody__fermata) {
 		position: relative;
 	}
 
@@ -173,6 +293,22 @@
 		z-index: 1;
 		transform: translateY(-4px);
 		box-shadow: 0 0 0 3px var(--color-text-primary);
+	}
+
+	.c-color-melody__voice > .c-color-melody__note--active {
+		transform: none;
+		box-shadow: none;
+	}
+
+	/* The frame lies over the layers of colour. */
+	.c-color-melody__voice > .c-color-melody__note--active::after {
+		position: absolute;
+		z-index: 3;
+		inset: 0;
+		border: 3px solid #ffffff;
+		border-radius: inherit;
+		box-shadow: inset 0 0 0 2px #231f20;
+		content: '';
 	}
 
 	.c-color-melody__hidden {

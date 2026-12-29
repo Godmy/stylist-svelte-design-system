@@ -1,40 +1,46 @@
-import { createMelodyColumns } from '$stylist/color/function/create/melody-columns';
-import { resolveNoteLayers } from '$stylist/color/function/resolve/note-layers';
+import { createScoreLayout } from '$stylist/color/function/create/score-layout';
+import { createScoreSlices } from '$stylist/color/function/create/score-slices';
+import { resolveScoreLayers } from '$stylist/color/function/resolve/score-layers';
 import { serializeMelodyNames } from '$stylist/color/function/serialize/melody-names';
 import type { RecipeColorSpiral } from '$stylist/color/interface/recipe/color-spiral';
 
-/** Beads of ColorSpiral on an Archimedean spiral, at equal distances along it. */
+/**
+ * Beads of ColorSpiral on an Archimedean spiral, at equal distances along it. A bead holds all that
+ * sounds together, so several voices get a new one whenever any of them changes.
+ */
 export function createColorSpiralState(getProps: () => RecipeColorSpiral) {
 	const props = $derived(getProps());
+	const voices = $derived([props.notes, ...(props.voices ?? [])]);
+	const slices = $derived(createScoreSlices(voices));
 	const beads = $derived.by(() => {
 		let angle = Math.PI * 1.5;
-		return props.notes.map((note) => {
+		const active = typeof props.active === 'number' ? [props.active] : (props.active ?? []);
+		return slices.map((slice) => {
+			const layers = resolveScoreLayers(voices, slice.notes, props.system);
 			const distance = (angle * 34) / (2 * Math.PI);
 			const bead = {
 				angle,
 				x: distance * Math.sin(angle),
 				y: -distance * Math.cos(angle),
 				// Long notes are bigger; a rest is a small black bead.
-				radius: note.tone ? Math.min(8 + note.beats * 1.5, 12) : 4,
-				colors: note.tone
-					? resolveNoteLayers(note, props.system)
-							.map((layer) => layer.hex)
-							.toReversed()
-					: ['#231f20']
+				radius: layers.length ? Math.min(8 + slice.beats * 1.5, 12) : 4,
+				colors: layers.length ? layers.toReversed() : [{ hex: '#231f20', stripe: undefined }],
+				fermata: slice.length > slice.beats,
+				active: active.length > 0 && active.every((note, voice) => slice.notes[voice] === note)
 			};
 			angle += 25 / distance;
 			return bead;
 		});
 	});
-	const layout = $derived(createMelodyColumns(props.notes, 0, props.metre));
+	const layout = $derived(createScoreLayout(voices, 0, props.metre));
 	const bars = $derived(
 		layout.bars.flatMap((bar) => {
-			const index = layout.columns.findLastIndex((column) => column.start < bar + 0.01);
+			const index = slices.findLastIndex((slice) => slice.start < bar + 0.01);
 			const bead = beads[index];
 			if (!bead) return [];
 			// A bead takes the way between the middles of the gaps around it.
 			const half = 12.5 / ((bead.angle * 34) / (2 * Math.PI));
-			const share = (bar - layout.columns[index].start) / layout.columns[index].note.beats;
+			const share = (bar - slices[index].start) / slices[index].beats;
 			const angle = bead.angle + half * (2 * Math.max(share, 0) - 1);
 			const distance = (angle * 34) / (2 * Math.PI);
 			return [
@@ -53,11 +59,16 @@ export function createColorSpiralState(getProps: () => RecipeColorSpiral) {
 		},
 		/** Lines that link the beads under a slur. */
 		get slurs() {
-			return layout.slurs.map(({ from, to }) =>
-				beads
-					.slice(from, to + 1)
-					.map((bead) => `${bead.x.toFixed(1)},${bead.y.toFixed(1)}`)
-					.join(' ')
+			return layout.voices.flatMap(({ slurs }, voice) =>
+				slurs.map(({ from, to }) =>
+					beads
+						.filter((_, index) => {
+							const note = slices[index].notes[voice];
+							return note >= from && note <= to;
+						})
+						.map((bead) => `${bead.x.toFixed(1)},${bead.y.toFixed(1)}`)
+						.join(' ')
+				)
 			);
 		},
 		get beads() {
@@ -70,8 +81,8 @@ export function createColorSpiralState(getProps: () => RecipeColorSpiral) {
 			return 18 + Math.max(24, ...beads.map((bead) => Math.hypot(bead.x, bead.y)));
 		},
 		/** Notes in turn for assistive technology. */
-		names(rest: string) {
-			return serializeMelodyNames(props.notes, rest, props.metre);
+		names(word: Parameters<typeof serializeMelodyNames>[1]) {
+			return serializeMelodyNames(voices, word, props.metre);
 		}
 	};
 }

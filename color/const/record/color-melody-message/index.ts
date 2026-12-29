@@ -3,9 +3,33 @@ import type { MessageCatalog } from '$stylist/localization/type/object/message-c
 /** Messages of ColorMelody. */
 export const COLOR_MELODY_MESSAGE = {
 	id: 'color/component/molecule/color-melody',
-	role: { label: 'aria-label', rest: 'value', metre: 'label', outside: 'hint' },
+	role: {
+		label: 'aria-label',
+		voice: 'aria-label',
+		rest: 'value',
+		metre: 'label',
+		outside: 'hint',
+		tremolo: 'value',
+		fermata: 'value'
+	},
 	text: {
-		en: { label: 'Color melody', rest: 'rest', metre: 'Metre', outside: 'outside the key' },
-		ru: { label: 'Цветная мелодия', rest: 'пауза', metre: 'Размер', outside: 'вне тональности' }
+		en: {
+			label: 'Color melody',
+			voice: 'Voice {number}',
+			rest: 'rest',
+			metre: 'Metre',
+			outside: 'outside the key',
+			tremolo: 'tremolo',
+			fermata: 'fermata'
+		},
+		ru: {
+			label: 'Цветная мелодия',
+			voice: 'Голос {number}',
+			rest: 'пауза',
+			metre: 'Размер',
+			outside: 'вне тональности',
+			tremolo: 'тремоло',
+			fermata: 'фермата'
+		}
 	}
 } as const satisfies MessageCatalog;

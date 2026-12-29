@@ -4,17 +4,14 @@ import type { MessageCatalog } from '$stylist/localization/type/object/message-c
 export const COLOR_SPIRAL_MESSAGE = {
 	id: 'color/component/molecule/color-spiral',
 	role: {
-		label: 'aria-label',
-		rest: 'value'
+		label: 'aria-label'
 	},
 	text: {
 		en: {
-			label: 'Melody as a spiral from the center: {notes}',
-			rest: 'rest'
+			label: 'Melody as a spiral from the center: {notes}'
 		},
 		ru: {
-			label: 'Мелодия спиралью от центра: {notes}',
-			rest: 'пауза'
+			label: 'Мелодия спиралью от центра: {notes}'
 		}
 	}
 } as const satisfies MessageCatalog;

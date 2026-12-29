@@ -175,14 +175,14 @@ describe('player', () => {
 		const player = new ManagerColorMelodyPlayer();
 		const seen: (number | undefined)[] = [];
 		const { notes } = transformNotationToMelody('A4 - A5:2');
-		player.play(notes, 60, (index) => seen.push(index));
+		player.play([notes], 60, (active) => seen.push(active?.[0]));
 		vi.advanceTimersByTime(2000);
 		expect(seen).toEqual([0, 1, 2]);
 		expect(oscillators.map((voice) => voice.frequency.value)).toEqual([440, 880]);
 		vi.advanceTimersByTime(2000);
 		expect(seen).toEqual([0, 1, 2, undefined]);
 
-		player.play(notes, 60, (index) => seen.push(index));
+		player.play([notes], 60, (active) => seen.push(active?.[0]));
 		player.stop();
 		vi.advanceTimersByTime(5000);
 		expect(seen).toHaveLength(5);

@@ -12,6 +12,8 @@ export type { ColorPoint } from './color-point';
 export type { ColorRgb } from './color-rgb';
 export type { ColorRuleEntry } from './color-rule-entry';
 export type { ColorScaleEntry } from './color-scale-entry';
+export type { ColorScoreSlice } from './color-score-slice';
+export type { ColorScoreSound } from './color-score-sound';
 export type { ColorSyllable } from './color-syllable';
 export type { ColorSystem } from './color-system';
 export type { ColorTone } from './color-tone';

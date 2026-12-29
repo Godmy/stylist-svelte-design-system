@@ -7,19 +7,23 @@ import type { ColorTone } from '$stylist/color/type/object/color-tone';
 /**
  * Reads `C4 F#4:2 Bb3:0.5 -:1 C4+E4+G4[la]`: a note with its octave (4 when omitted) or several
  * notes joined by a plus, a syllable in brackets, beats after a colon (1 when omitted) and loudness
- * after a tilde: `C4:2~p` or `C4~ff`. Notes in parentheses are under one slur: `(D4[ga] E4)`.
+ * after a tilde: `C4:2~p` or `C4~ff`. Notes in parentheses are under one slur: `(D4[ga] E4)`. After
+ * the beats `*` is a tremolo and `^` a fermata: `C4+E4:2*^`. `//` begins the next voice, which sounds
+ * together with the previous ones: `E5 D5 // C4:2`; `notes` is the first voice.
  *
  * The melody may begin with a metre: `4/4`. Then `|` is a bar line: the first one may close an
- * incomplete bar, the others must agree with the metre. Numbers of those that do not are in
- * `uneven`; words that are not notes are returned in `unknown` and skipped.
+ * incomplete bar, the others must agree with the metre. Numbers of those that do not, counted through
+ * all the voices, are in `uneven`; words that are not notes are returned in `unknown` and skipped.
  */
 export function transformNotationToMelody(notation: string): {
 	readonly notes: readonly ColorNote[];
+	readonly voices: readonly (readonly ColorNote[])[];
 	readonly metre?: ColorMetre;
 	readonly unknown: readonly string[];
 	readonly uneven: readonly number[];
 } {
-	const notes: ColorNote[] = [];
+	let notes: ColorNote[] = [];
+	const voices = [notes];
 	const unknown: string[] = [];
 	const lines: number[] = [];
 	let metre: ColorMetre | undefined;
@@ -39,8 +43,15 @@ export function transformNotationToMelody(notation: string): {
 	};
 	for (const word of notation.split(/\s+/).filter(Boolean)) {
 		const signature = /^([1-9]\d?)\/(1|2|4|8|16)$/.exec(word);
-		if (signature && !metre && !notes.length) {
+		if (signature && !metre && !notes.length && voices.length === 1) {
 			metre = { count: Number(signature[1]), unit: Number(signature[2]) };
+			continue;
+		}
+		if (word === '//') {
+			notes = [];
+			voices.push(notes);
+			position = 0;
+			slurred = false;
 			continue;
 		}
 		if (word === '|' && metre) {
@@ -48,12 +59,14 @@ export function transformNotationToMelody(notation: string): {
 			continue;
 		}
 		const match =
-			/^(\()?([^[\]:~()|]+)(?:\[([^[\]]+)\])?(?::(\d+(?:\.\d+)?))?(?:~(p|ff))?(\))?$/.exec(word);
+			/^(\()?([^[\]:~()|*^/]+)(?:\[([^[\]]+)\])?(?::(\d+(?:\.\d+)?))?(\*)?(\^)?(?:~(p|ff))?(\))?$/.exec(
+				word
+			);
 		const beats = Number(match?.[4] ?? 1);
 		const tones = match && match[2] !== '-' ? match[2].split('+').map(read) : [];
 		const known = tones.filter((tone) => tone !== undefined);
 		const opens = !!match?.[1];
-		const closes = !!match?.[6];
+		const closes = !!match?.[8];
 		if (
 			!match ||
 			beats <= 0 ||
@@ -71,9 +84,11 @@ export function transformNotationToMelody(notation: string): {
 			...(tone && { tone }),
 			...(chord.length && { chord }),
 			beats,
-			...(tone && match[5] && { loudness: match[5] === 'p' ? ('p' as const) : ('ff' as const) }),
+			...(tone && match[7] && { loudness: match[7] === 'p' ? ('p' as const) : ('ff' as const) }),
 			...(tone && match[3] && { lyric: match[3] }),
-			...(slurred && { slurred })
+			...(slurred && { slurred }),
+			...(tone && match[5] && { tremolo: true }),
+			...(match[6] && { fermata: true })
 		});
 		position += beats;
 	}
@@ -82,5 +97,6 @@ export function transformNotationToMelody(notation: string): {
 	const uneven = lines.flatMap((line, index) =>
 		metre && !checkMelodyBar(line, metre) ? [index + 1] : []
 	);
-	return { notes, ...(metre && { metre }), unknown, uneven };
+	const heard = voices.filter((voice) => voice.length);
+	return { notes: heard[0] ?? [], voices: heard, ...(metre && { metre }), unknown, uneven };
 }

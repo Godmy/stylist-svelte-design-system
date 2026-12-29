@@ -4,9 +4,12 @@ import type { ColorNote } from '$stylist/color/type/object/color-note';
 import type { ComputeIntersectAll } from '$stylist/theme/type/compute/intersect-all';
 
 export interface RecipeColorSignScore extends ComputeIntersectAll<[SVGAttributes<SVGSVGElement>]> {
+	/** The melody, or the highest of several voices. */
 	notes: readonly ColorNote[];
+	/** Voices below it, from the top; each note has its own duration. */
+	voices?: readonly (readonly ColorNote[])[];
 	/** Metre that gives the bar lines; none without it. */
 	metre?: ColorMetre;
-	/** Index of the note that sounds now. */
-	active?: number;
+	/** Index of the note that sounds now, or one for every voice. */
+	active?: number | readonly number[];
 }

@@ -37,6 +37,8 @@ export type {
 	ColorRgb,
 	ColorRuleEntry,
 	ColorScaleEntry,
+	ColorScoreSlice,
+	ColorScoreSound,
 	ColorSyllable,
 	ColorSystem,
 	ColorTone,
