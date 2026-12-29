@@ -8,6 +8,7 @@
 	import createColorComposerState from '$stylist/color/component/organism/color-composer/state.svelte';
 	import { TOKEN_COLOR_KEY } from '$stylist/color/const/array/color-key';
 	import { TOKEN_COLOR_MELODY_VIEW } from '$stylist/color/const/array/color-melody-view';
+	import { TOKEN_COLOR_METRE } from '$stylist/color/const/array/color-metre';
 	import { TOKEN_COLOR_MODE } from '$stylist/color/const/array/color-mode';
 	import { TOKEN_COLOR_NOTE_AUTHOR } from '$stylist/color/const/array/color-note-author';
 	import { TOKEN_COLOR_TIMBRE } from '$stylist/color/const/array/color-timbre';
@@ -97,6 +98,18 @@
 			</select>
 		</label>
 		<label
+			>{t('metre')}
+			<select
+				value={state.metre ? `${state.metre.count}/${state.metre.unit}` : ''}
+				onchange={(event) => (notation = state.measure(event.currentTarget.value))}
+			>
+				<option value="">{t('free')}</option>
+				{#each new Set( [...TOKEN_COLOR_METRE, ...(state.metre ? [`${state.metre.count}/${state.metre.unit}`] : [])] ) as item (item)}
+					<option value={item}>{item}</option>
+				{/each}
+			</select>
+		</label>
+		<label
 			>{t('work')}
 			<select
 				onchange={(event) => {
@@ -154,14 +167,25 @@
 
 	{#if state.notes.length}
 		{#if view === 'staff'}
-			<ColorStaff notes={state.notes} active={state.active} system={state.system} />
+			<ColorStaff
+				notes={state.notes}
+				metre={state.metre}
+				active={state.active}
+				system={state.system}
+			/>
 		{:else if view === 'signs'}
-			<ColorSignScore notes={state.notes} active={state.active} />
+			<ColorSignScore notes={state.notes} metre={state.metre} active={state.active} />
 		{:else if view === 'spiral'}
-			<ColorSpiral notes={state.notes} active={state.active} system={state.system} />
+			<ColorSpiral
+				notes={state.notes}
+				metre={state.metre}
+				active={state.active}
+				system={state.system}
+			/>
 		{:else}
 			<ColorMelody
 				notes={state.notes}
+				metre={state.metre}
 				active={state.active}
 				scale={state.scale}
 				system={state.system}
@@ -178,6 +202,10 @@
 		</label>
 		<p class="c-color-composer__hint">{t('hint')}</p>
 		{#if text}<ColorText {text} language={state.language} active={state.syllable} />{/if}
+		<label class="c-color-composer__check"
+			><input type="checkbox" bind:checked={state.rests} />
+			{t('rests')}</label
+		>
 		<button type="button" disabled={!text.trim()} onclick={() => (notation = state.compose())}
 			>{t('compose')}</button
 		>
@@ -196,7 +224,8 @@
 			<label
 				>{t('beats')}
 				<select bind:value={state.beats}>
-					{#each [0.5, 1, 2, 3, 4] as value (value)}<option {value}>{value}</option>{/each}
+					{#each [0.25, 0.5, 1, 1.5, 2, 3, 4] as value (value)}<option {value}>{value}</option
+						>{/each}
 				</select>
 			</label>
 			<label
@@ -210,6 +239,10 @@
 			<label class="c-color-composer__check"
 				><input type="checkbox" bind:checked={state.stacking} />
 				{t('stack')}</label
+			>
+			<label class="c-color-composer__check"
+				><input type="checkbox" bind:checked={state.slurring} />
+				{t('slur')}</label
 			>
 			<button type="button" onclick={() => (notation = state.append())}>{t('rest')}</button>
 			<button type="button" disabled={!state.notes.length} onclick={() => (notation = state.undo())}
@@ -229,6 +262,9 @@
 			<textarea rows="2" spellcheck="false" bind:value={notation} oninput={() => state.stop()}
 			></textarea>
 		</label>
+		{#if state.uneven.length}
+			<p>{t('uneven', { numbers: state.uneven.join(', ') })}</p>
+		{/if}
 		{#if state.unknown.length}
 			<p role="alert">{t('unknown', { words: state.unknown.join(', ') })}</p>
 		{/if}

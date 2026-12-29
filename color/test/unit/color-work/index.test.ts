@@ -25,7 +25,8 @@ describe('works coloured by Yuryev', () => {
 		['blessing', 'emerald sky violet violet orange yellow warm-green emerald'],
 		[
 			'basho',
-			'sky sky yellow-green yellow scarlet sky sky pink sky sky scarlet sky yellow sky scarlet yellow warm-green'
+			// The opening chord, then the syllables; ё is on B-flat, though painted like B.
+			'sky sky sky yellow-green yellow scarlet sky sky purple sky sky scarlet sky yellow sky scarlet yellow warm-green warm-green'
 		],
 		[
 			'mayakovsky',

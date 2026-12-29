@@ -21,6 +21,7 @@ export { ColorSpiral } from './color-spiral/index';
 export { ColorStaff } from './color-staff/index';
 export { ColorText } from './color-text/index';
 export { ColorTranslation } from './color-translation/index';
+export { ColorVerse } from './color-verse/index';
 export { ColorVisionModel } from './color-vision-model/index';
 export { ElectromagneticScale } from './electromagnetic-scale/index';
 export { EyeDiagram } from './eye-diagram/index';

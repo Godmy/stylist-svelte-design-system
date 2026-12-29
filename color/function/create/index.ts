@@ -2,7 +2,9 @@
 export { createAccidentalShape } from './accidental-shape';
 export { createColorMixture } from './color-mixture';
 export { createColorRingSegment } from './color-ring-segment';
+export { createMelodyBars } from './melody-bars';
 export { createMelodyColumns } from './melody-columns';
 export { createPrismRay } from './prism-ray';
 export { createSmoothPath } from './smooth-path';
 export { createSpectrumGradient } from './spectrum-gradient';
+export { createVerseLines } from './verse-lines';

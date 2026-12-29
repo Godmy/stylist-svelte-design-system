@@ -10,4 +10,6 @@ export type ColorNote = {
 	readonly loudness?: 'p' | 'ff';
 	/** Syllable the note was made from. */
 	readonly lyric?: string;
+	/** Goes on into the next note under one slur; both may share a syllable. */
+	readonly slurred?: boolean;
 };

@@ -75,6 +75,28 @@ export const COLOR_RULE: Readonly<Record<string, ColorRuleEntry>> = {
 			ru: 'восстановлено по кадрам 97, 98 и 102'
 		}
 	},
+	width: {
+		title: { en: 'Width is time', ru: 'Ширина — это время' },
+		text: {
+			en: 'The longer a note, the wider its color. A note twice as long is exactly twice as wide, so the rhythm can be seen without hearing it.',
+			ru: 'Чем дольше нота, тем шире её цвет. Нота вдвое длиннее ровно вдвое шире, поэтому ритм виден глазами.'
+		},
+		source: {
+			en: 'reconstructed from frames 80 and 97',
+			ru: 'восстановлено по кадрам 80 и 97'
+		}
+	},
+	metre: {
+		title: { en: 'A bar is an equal share of time', ru: 'Такт — это равная доля времени' },
+		text: {
+			en: 'Lines cut a melody into bars of one length; only the first one may be shorter. In the notes the metre comes first and the lines divide the bars: 4/4 C4:2 E4:2 | G4:4. A beat is a quarter note. Notes in parentheses are joined by a slur and may share a syllable: (D4[ga] E4).',
+			ru: 'Черты делят мелодию на такты одной длины, короче может быть только первый. В нотах сначала пишут размер, а черты разделяют такты: 4/4 C4:2 E4:2 | G4:4. Доля — это четвертная нота. Ноты в скобках связаны лигой и могут делить один слог: (D4[га] E4).'
+		},
+		source: {
+			en: 'reconstructed from frames 103 and 104; Prometheus, table 28',
+			ru: 'восстановлено по кадрам 103 и 104; «Прометей», таблица 28'
+		}
+	},
 	rest: {
 		title: { en: 'Silence is black', ru: 'Тишина — это чёрный' },
 		text: {

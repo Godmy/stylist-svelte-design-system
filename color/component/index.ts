@@ -1,5 +1,8 @@
 /** AREA: STYLIST CODER MODEL -> AUTO-GENERATED */
-export { ColorHatch, ColorSign } from './atom';
+export {
+	ColorHatch,
+	ColorSign
+} from './atom';
 export {
 	ChromaticityDiagram,
 	ColorAlphabet,
@@ -23,6 +26,7 @@ export {
 	ColorStaff,
 	ColorText,
 	ColorTranslation,
+	ColorVerse,
 	ColorVisionModel,
 	ElectromagneticScale,
 	EyeDiagram,

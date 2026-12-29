@@ -8,9 +8,15 @@ export default {
 	component: StoryComponent,
 	title: 'ColorStaff',
 	description: 'Staff with a coloured band for every semitone; a black column is a rest.',
-	args: { notes: transformNotationToMelody(COLOR_WORK['ave-maria'].notation ?? '').notes },
+	args: {
+		notes: transformNotationToMelody(COLOR_WORK['ave-maria'].notation ?? '').notes,
+		metre: { count: 4, unit: 4 }
+	},
 	controls: { active: { type: 'number', min: 0, max: 5 } },
 	presets: {
-		blessing: { notes: transformNotationToMelody(COLOR_WORK.blessing.notation ?? '').notes }
+		blessing: {
+			notes: transformNotationToMelody(COLOR_WORK.blessing.notation ?? '').notes,
+			metre: { count: 4, unit: 4, upbeat: 3.5 }
+		}
 	}
 } satisfies ContractStory<RecipeColorStaff>;

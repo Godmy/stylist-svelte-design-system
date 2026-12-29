@@ -287,5 +287,17 @@ export const COLOR_TOPIC: Readonly<Record<ColorTopicKey, ColorTopicEntry>> = {
 			ru: 'У Рембо буквы французские, у остальных русские. В опросе некоторые буквы получили по два цвета. Чёрная буква Хлебникова в кадре читается плохо.'
 		},
 		source: { en: 'filmstrip, frame 96', ru: 'диафильм, кадр 96' }
+	},
+	'color-verse': {
+		title: { en: 'Rhythm of a verse', ru: 'Ритм стиха' },
+		text: {
+			en: 'A stressed syllable is twice as wide as the others, and all lines have one scale. So it is seen that both lines of The Twelve have the same length and nearly the same step. Even bars suit a march; in a soft verse the stressed vowel swells and its neighbors lie on it.',
+			ru: 'Ударный слог вдвое шире остальных, а масштаб у всех строк один. Поэтому видно, что обе строки «Двенадцати» одной длины и шагают почти одинаково. Маршу подходят ровные полосы, а в мягком стихе ударная гласная разрастается, и соседние ложатся на неё.'
+		},
+		note: {
+			en: 'Yuryev does not explain the rhythm in words; the proportion is measured on his picture. Gaps separate words and are not pauses. Real speech is freer than two lengths.',
+			ru: 'Словами Юрьев ритм не объясняет, пропорция измерена по его рисунку. Просветы отделяют слова и не означают пауз. Живая речь свободнее, чем две длительности.'
+		},
+		source: { en: 'filmstrip, frame 97', ru: 'диафильм, кадр 97' }
 	}
 };

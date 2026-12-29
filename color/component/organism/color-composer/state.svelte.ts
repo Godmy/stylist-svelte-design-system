@@ -19,6 +19,8 @@ export function createColorComposerState(getProps: () => RecipeColorComposer) {
 	let pressed = $state<ColorNote>();
 	let stacking = $state(false);
 	let work = $state('');
+	let slurring = $state(false);
+	let rests = $state(true);
 	let loudness = $state<ColorNote['loudness'] | ''>('');
 	const parsed = $derived(transformNotationToMelody(props.notation ?? ''));
 	const works = $derived(props.works ?? COLOR_WORK);
@@ -27,7 +29,7 @@ export function createColorComposerState(getProps: () => RecipeColorComposer) {
 		props.text && works[work]?.text === props.text ? works[work].language : undefined
 	);
 	const system = $derived({ author: props.author, octaves: props.octaves });
-	const verse = $derived(transformTextToMelody(props.text ?? '', 4, language));
+	const verse = $derived(transformTextToMelody(props.text ?? '', 4, language, rests));
 	const fromVerse = $derived(
 		verse.length > 0 && serializeMelodyNotation(verse) === serializeMelodyNotation(parsed.notes)
 	);
@@ -57,6 +59,27 @@ export function createColorComposerState(getProps: () => RecipeColorComposer) {
 		},
 		set beats(value) {
 			beats = value;
+		},
+		get metre() {
+			return parsed.metre;
+		},
+		/** Numbers of the bar lines that disagree with the metre. */
+		get uneven() {
+			return parsed.uneven;
+		},
+		/** Whether the keyboard joins a new note to the last one by a slur. */
+		get slurring() {
+			return slurring;
+		},
+		set slurring(value) {
+			slurring = value;
+		},
+		/** Whether punctuation marks of the verse become rests. */
+		get rests() {
+			return rests;
+		},
+		set rests(value) {
+			rests = value;
 		},
 		get unknown() {
 			return parsed.unknown;
@@ -119,7 +142,17 @@ export function createColorComposerState(getProps: () => RecipeColorComposer) {
 		/** Notation made from the verse. */
 		compose() {
 			stop();
-			return serializeMelodyNotation(verse);
+			return serializeMelodyNotation(verse, parsed.metre && { ...parsed.metre, upbeat: undefined });
+		},
+		/** Notation in another metre, such as `3/4`, or without bars. */
+		measure(value: string) {
+			stop();
+			const metre = transformNotationToMelody(value).metre;
+			const fits =
+				metre && (parsed.metre?.upbeat ?? 0) < (metre.count * 4) / metre.unit
+					? parsed.metre?.upbeat
+					: undefined;
+			return serializeMelodyNotation(parsed.notes, metre && { ...metre, upbeat: fits });
 		},
 		/** Chooses an example and returns what the fields should hold. */
 		open(key: string) {
@@ -132,10 +165,12 @@ export function createColorComposerState(getProps: () => RecipeColorComposer) {
 					text: chosen.text ?? '',
 					notation:
 						chosen.notation ??
-						serializeMelodyNotation(transformTextToMelody(chosen.text ?? '', 4, chosen.language)),
+						serializeMelodyNotation(
+							transformTextToMelody(chosen.text ?? '', 4, chosen.language, rests)
+						),
 					tempo: chosen.tempo,
 					key: chosen.key ?? ('' as const),
-					mode: 'major' as const
+					mode: chosen.mode ?? ('major' as const)
 				}
 			);
 		},
@@ -148,15 +183,19 @@ export function createColorComposerState(getProps: () => RecipeColorComposer) {
 				const tones = [last.tone, ...(last.chord ?? [])];
 				const known = tones.some((item) => item.step === tone.step && item.octave === tone.octave);
 				pressed = known ? last : { ...last, chord: [...(last.chord ?? []), tone] };
-				return serializeMelodyNotation([...parsed.notes.slice(0, -1), pressed]);
+				return serializeMelodyNotation([...parsed.notes.slice(0, -1), pressed], parsed.metre);
 			}
 			pressed = { tone, beats, ...(tone && loudness && { loudness }) };
-			return serializeMelodyNotation([...parsed.notes, pressed]);
+			const before =
+				tone && slurring && last?.tone
+					? [...parsed.notes.slice(0, -1), { ...last, slurred: true }]
+					: parsed.notes;
+			return serializeMelodyNotation([...before, pressed], parsed.metre);
 		},
 		/** Notation without the last note. */
 		undo() {
 			stop();
-			return serializeMelodyNotation(parsed.notes.slice(0, -1));
+			return serializeMelodyNotation(parsed.notes.slice(0, -1), parsed.metre);
 		}
 	};
 }

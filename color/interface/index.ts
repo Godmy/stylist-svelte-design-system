@@ -34,6 +34,7 @@ export type {
 	RecipeColorText,
 	RecipeColorTopic,
 	RecipeColorTranslation,
+	RecipeColorVerse,
 	RecipeColorVisionModel,
 	RecipeColorVowelTable,
 	RecipeElectromagneticScale,

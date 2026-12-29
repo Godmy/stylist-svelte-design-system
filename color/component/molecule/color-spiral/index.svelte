@@ -4,10 +4,10 @@
 	import type { RecipeColorSpiral } from '$stylist/color/interface/recipe/color-spiral';
 	import { useMessage } from '$stylist/localization/function/hook/use-message';
 
-	let { notes, active, system, class: className, ...rest }: RecipeColorSpiral = $props();
+	let { notes, metre, active, system, class: className, ...rest }: RecipeColorSpiral = $props();
 
 	const t = useMessage(COLOR_SPIRAL_MESSAGE);
-	const state = createColorSpiralState(() => ({ notes, system }));
+	const state = createColorSpiralState(() => ({ notes, metre, system }));
 </script>
 
 <svg
@@ -18,6 +18,16 @@
 	aria-label={t('label', { notes: state.names(t('rest')) })}
 >
 	<polyline class="c-color-spiral__path" points={state.path} />
+	{#if metre}
+		<text class="c-color-spiral__metre" y="-7">{metre.count}</text>
+		<text class="c-color-spiral__metre" y="7">{metre.unit}</text>
+	{/if}
+	{#each state.bars as bar, index (index)}
+		<line {...bar} class="c-color-spiral__bar" />
+	{/each}
+	{#each state.slurs as points, index (index)}
+		<polyline class="c-color-spiral__slur" {points} />
+	{/each}
 	{#each state.beads as bead, index (index)}
 		{#if index === active}
 			<circle cx={bead.x} cy={bead.y} r={bead.radius + 3} class="c-color-spiral__active" />
@@ -47,6 +57,25 @@
 		stroke-width: 28;
 		stroke-linecap: round;
 		stroke-linejoin: round;
+	}
+
+	.c-color-spiral__bar {
+		stroke: #231f20;
+		stroke-width: 2;
+	}
+
+	.c-color-spiral__slur {
+		fill: none;
+		stroke: #231f20;
+		stroke-width: 6;
+	}
+
+	.c-color-spiral__metre {
+		fill: var(--color-text-primary);
+		font-size: 14px;
+		font-weight: 700;
+		text-anchor: middle;
+		dominant-baseline: central;
 	}
 
 	.c-color-spiral__active {

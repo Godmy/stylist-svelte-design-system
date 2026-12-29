@@ -8,19 +8,19 @@ export const COLOR_WORK: Readonly<Record<string, ColorWork>> = {
 		source: { en: 'frame 103', ru: 'кадр 103' },
 		tempo: 70,
 		notation:
-			'D4[ki] C4[mi] D4[ga] E4 G4[yo] E4 D4[wa]:2 E4[chi] G4[yo] A4[ni] G4:0.5 A4:0.5 D5[ya] B4[chi] A4[yo] G4[ni]'
+			'4/4 D4[ki] C4[mi] (D4[ga] E4) | (G4[yo] E4) D4[wa]:2 | E4[chi] G4[yo] (A4[ni] G4:0.5 A4:0.5) | D5[ya] B4[chi] A4[yo] G4[ni]'
 	},
 	'ave-maria': {
 		title: { en: 'Ave Maria, the opening', ru: '«Аве Мария», начало' },
 		author: { en: 'Franz Schubert', ru: 'Франц Шуберт' },
 		source: { en: 'Prometheus, table 28b', ru: '«Прометей», таблица 28б' },
 		note: {
-			en: 'Written in C major, as in the table.',
-			ru: 'Записано в до мажоре, как в таблице.'
+			en: 'Written in C major, as in the table. The metre is worked out from the bar line.',
+			ru: 'Записано в до мажоре, как в таблице. Размер выведен из тактовой черты.'
 		},
 		tempo: 50,
 		key: 'c',
-		notation: 'C5[А]:1.5 B4[вэ]:0.25 C5[Ма]:0.25 E5[ри]:1.75 D5[и]:0.25 C5[я]'
+		notation: '4/4 C5[А]:1.5 B4[вэ]:0.25 C5[Ма]:0.25 E5[ри]:1.75 D5[и]:0.25 | C5[я]'
 	},
 	blessing: {
 		title: { en: 'I Bless You, Forests, the opening', ru: '«Благословляю вас, леса», начало' },
@@ -35,18 +35,22 @@ export const COLOR_WORK: Readonly<Record<string, ColorWork>> = {
 		tempo: 60,
 		key: 'd',
 		notation:
-			'F#3[Бла]:0.5 G3[го]:0.5 A3[слов]:0.5 A3[ля]:0.5 C#3[ю]:0.5 D3[вас]:0.5 E3[ле]:0.5 F#3[са]:1.5'
+			'4/4 F#3[Бла]:0.5 G3[го]:0.5 A3[слов]:0.5 A3[ля]:0.5 C#3[ю]:0.5 D3[вас]:0.5 E3[ле]:0.5 | F#3[са]:1.5'
 	},
 	basho: {
 		title: { en: 'Haiku about the autumn wind', ru: 'Хайку об осеннем ветре' },
 		author: { en: 'Matsuo Bashō', ru: 'Мацуо Басё' },
 		source: { en: 'frame 104', ru: 'кадр 104' },
 		note: {
-			en: 'Japanese written in Cyrillic. The last syllable is spelled дзэ, as it sounds and as it is colored in the frame.',
-			ru: 'Японский текст кириллицей. Последний слог записан как «дзэ»: так он звучит и так раскрашен в кадре.'
+			en: 'Japanese written in Cyrillic. The last syllable is spelled дзэ, as it sounds and as it is colored in the frame. The note of ё stands on B-flat but has the color of B; the staff is followed.',
+			ru: 'Японский текст кириллицей. Последний слог записан как «дзэ»: так он звучит и так раскрашен в кадре. Нота слога «ё» стоит на си-бемоле, но окрашена как си; мы верим стану.'
 		},
-		tempo: 90,
-		text: 'Иси яма-но\nиси ёри сироси\nаки-но кадзэ'
+		tempo: 160,
+		key: 'c',
+		mode: 'minor',
+		text: 'Иси яма-но\nиси ёри сироси\nаки-но кадзэ',
+		notation:
+			'4/4 G5+Eb5+C5:4 | G5[и]:2 G5[си]:2 | Eb5[я]:2 D5[ма]:2 | C5[но]:4 | G4[и]:2 G4[си]:2 | Bb4[ё]:4 | G4[ри]:2 G4[си]:2 | C5[ро]:4 | G4[си]:4 | D5[а]:2 G4[ки]:2 | C5[но]:4 | D5[ка]:2 E5+C5+G4[дзэ]:2 | E5+C5+G4:4'
 	},
 	mayakovsky: {
 		title: {

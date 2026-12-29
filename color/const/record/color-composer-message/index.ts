@@ -44,7 +44,12 @@ export const COLOR_COMPOSER_MESSAGE = {
 		loudness: 'label',
 		ordinary: 'value',
 		quiet: 'value',
-		loud: 'value'
+		loud: 'value',
+		metre: 'label',
+		free: 'value',
+		slur: 'label',
+		rests: 'label',
+		uneven: 'hint'
 	},
 	text: {
 		en: {
@@ -88,7 +93,12 @@ export const COLOR_COMPOSER_MESSAGE = {
 			loudness: 'Loudness',
 			ordinary: 'ordinary',
 			quiet: 'quiet, p',
-			loud: 'very loud, ff'
+			loud: 'very loud, ff',
+			metre: 'Metre',
+			free: 'no bars',
+			slur: 'Slur from the last note',
+			rests: 'Rests at punctuation marks',
+			uneven: 'These bar lines do not agree with the metre, count from the start: {numbers}'
 		},
 		ru: {
 			work: 'Пример',
@@ -131,7 +141,12 @@ export const COLOR_COMPOSER_MESSAGE = {
 			loudness: 'Громкость',
 			ordinary: 'обычная',
 			quiet: 'тихо, p',
-			loud: 'очень громко, ff'
+			loud: 'очень громко, ff',
+			metre: 'Размер',
+			free: 'без тактов',
+			slur: 'Лига от последней ноты',
+			rests: 'Паузы на знаках препинания',
+			uneven: 'С размером не сходятся тактовые черты, номера от начала: {numbers}'
 		}
 	}
 } as const satisfies MessageCatalog;

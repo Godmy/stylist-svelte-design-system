@@ -1,12 +1,15 @@
 /** AREA: STYLIST CODER MODEL -> AUTO-GENERATED */
+export { checkMelodyBar } from './check';
 export {
 	createAccidentalShape,
 	createColorMixture,
 	createColorRingSegment,
+	createMelodyBars,
 	createMelodyColumns,
 	createPrismRay,
 	createSmoothPath,
-	createSpectrumGradient
+	createSpectrumGradient,
+	createVerseLines
 } from './create';
 export {
 	mergeColorAdditive,
@@ -25,7 +28,9 @@ export {
 	resolveKeyColor,
 	resolveKeyScale,
 	resolveLetterColor,
+	resolveMelodyUnit,
 	resolveNoteLayers,
+	resolveNoteValue,
 	resolveRefraction,
 	resolveRelativeTonic,
 	resolveStepKey,
@@ -37,7 +42,10 @@ export {
 	resolveToneName,
 	resolveToneNumber
 } from './resolve';
-export { serializeMelodyNotation } from './serialize';
+export {
+	serializeMelodyNames,
+	serializeMelodyNotation
+} from './serialize';
 export {
 	transformHexToChromaticity,
 	transformHexToOklch,

@@ -33,6 +33,7 @@ export type { RecipeColorStaff } from './color-staff';
 export type { RecipeColorText } from './color-text';
 export type { RecipeColorTopic } from './color-topic';
 export type { RecipeColorTranslation } from './color-translation';
+export type { RecipeColorVerse } from './color-verse';
 export type { RecipeColorVisionModel } from './color-vision-model';
 export type { RecipeColorVowelTable } from './color-vowel-table';
 export type { RecipeElectromagneticScale } from './electromagnetic-scale';

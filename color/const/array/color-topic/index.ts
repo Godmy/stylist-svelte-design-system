@@ -21,5 +21,6 @@ export const TOKEN_COLOR_TOPIC = [
 	'color-solid',
 	'color-row',
 	'color-note-table',
-	'color-vowel-table'
+	'color-vowel-table',
+	'color-verse'
 ] as const;

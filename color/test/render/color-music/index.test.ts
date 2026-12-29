@@ -6,6 +6,7 @@ import ColorChord from '$stylist/color/component/molecule/color-chord/index.svel
 import ColorKeyScale from '$stylist/color/component/molecule/color-key-scale/index.svelte';
 import ColorKeyboard from '$stylist/color/component/molecule/color-keyboard/index.svelte';
 import ColorText from '$stylist/color/component/molecule/color-text/index.svelte';
+import ColorVerse from '$stylist/color/component/molecule/color-verse/index.svelte';
 import ColorComposer from '$stylist/color/component/organism/color-composer/index.svelte';
 import ColorLightPart from '$stylist/color/component/organism/color-light-part/index.svelte';
 import ColorRules from '$stylist/color/component/organism/color-rules/index.svelte';
@@ -82,12 +83,45 @@ describe('colour music components', () => {
 		expect(notes.value).toContain('C5[А]:1.5');
 		expect(screen.getByText(/Франц Шуберт/)).toBeTruthy();
 		await fireEvent.input(notes, { target: { value: 'C4' } });
-		await fireEvent.click(screen.getByRole('checkbox'));
+		await fireEvent.click(screen.getByRole('checkbox', { name: 'Добавлять к последнему аккорду' }));
 		vi.stubGlobal('AudioContext', undefined);
 		vi.spyOn(ManagerColorMelodyPlayer.prototype, 'sound').mockImplementation(() => {});
 		await fireEvent.click(screen.getByRole('button', { name: 'E4, тёплый зелёный' }));
 		await fireEvent.click(screen.getByRole('button', { name: 'E4, тёплый зелёный' }));
 		expect(notes.value).toBe('C4+E4');
+	});
+
+	it('sets a metre, joins notes by a slur and names wrong bar lines', async () => {
+		vi.spyOn(ManagerColorMelodyPlayer.prototype, 'sound').mockImplementation(() => {});
+		render(ColorComposer, { props: { notation: 'C4:3 D4' }, context: ru() });
+		const notes = screen.getByRole<HTMLTextAreaElement>('textbox', { name: 'Ноты' });
+		await fireEvent.change(screen.getByRole('combobox', { name: 'Размер' }), {
+			target: { value: '3/4' }
+		});
+		expect(notes.value).toBe('3/4 C4:3 | D4');
+		await fireEvent.click(screen.getByRole('checkbox', { name: 'Лига от последней ноты' }));
+		await fireEvent.click(screen.getByRole('button', { name: 'E4, тёплый зелёный' }));
+		expect(notes.value).toBe('3/4 C4:3 | (D4 E4)');
+		await fireEvent.click(screen.getByRole('button', { name: 'Отменить' }));
+		expect(notes.value).toBe('3/4 C4:3 | D4');
+		await fireEvent.input(notes, { target: { value: '3/4 C4:3 | D4 | E4:2' } });
+		expect(screen.getByText(/не сходятся тактовые черты.*: 2$/)).toBeTruthy();
+	});
+
+	it('turns the rests of a verse off', async () => {
+		render(ColorComposer, { props: { text: 'мама, у' }, context: ru() });
+		await fireEvent.click(screen.getByRole('checkbox', { name: 'Паузы на знаках препинания' }));
+		await fireEvent.click(screen.getByRole('button', { name: 'Превратить стихи в мелодию' }));
+		expect(screen.getByRole<HTMLTextAreaElement>('textbox', { name: 'Ноты' }).value).toBe(
+			'D4[ма] D4[ма] A#4[у]'
+		);
+	});
+
+	it('counts the beats of verse lines', () => {
+		render(ColorVerse, { props: { text: 'держИте шаг!\nне дрЕмлет' }, context: ru() });
+		expect(screen.getByRole('img').getAttribute('aria-label')).toBe(
+			'Ритм стиха: дер-жи-те шаг (долей: 6); не дрем-лет (долей: 4)'
+		);
 	});
 
 	it('moves the light through the bars', async () => {
@@ -115,7 +149,7 @@ describe('colour music components', () => {
 
 	it('lists the rules and skips unknown keys', async () => {
 		const view = render(ColorRules, { context: ru() });
-		expect(screen.getAllByRole('listitem')).toHaveLength(11);
+		expect(screen.getAllByRole('listitem')).toHaveLength(13);
 		expect(screen.getByText('Гласная — это цвет и нота')).toBeTruthy();
 		await view.rerender({ rules: ['note', 'missing'] });
 		expect(screen.getAllByRole('listitem')).toHaveLength(1);

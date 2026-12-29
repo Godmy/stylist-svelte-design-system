@@ -17,6 +17,7 @@ export type {
 	ColorTimbre,
 	ColorTopicKey,
 	ColorTriple,
+	ColorVerseView,
 	ColorVowelAuthor,
 	ColorVowelSwatch,
 	ElectromagneticBand,
@@ -27,6 +28,7 @@ export type {
 	ColorHarmonySet,
 	ColorLightRemark,
 	ColorLightRun,
+	ColorMetre,
 	ColorMixture,
 	ColorNote,
 	ColorOklch,
@@ -39,5 +41,6 @@ export type {
 	ColorSystem,
 	ColorTone,
 	ColorTopicEntry,
+	ColorVerseSyllable,
 	ColorWork
 } from './object';

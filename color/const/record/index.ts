@@ -39,6 +39,7 @@ export { COLOR_SPIRAL_MESSAGE } from './color-spiral-message';
 export { COLOR_STAFF_MESSAGE } from './color-staff-message';
 export { COLOR_TOPIC } from './color-topic';
 export { COLOR_TOPIC_MESSAGE } from './color-topic-message';
+export { COLOR_VERSE_MESSAGE } from './color-verse-message';
 export { COLOR_VISION_MODEL_MESSAGE } from './color-vision-model-message';
 export { COLOR_VOWEL_ASSOCIATION } from './color-vowel-association';
 export { COLOR_VOWEL_STEP } from './color-vowel-step';

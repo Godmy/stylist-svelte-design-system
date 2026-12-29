@@ -23,6 +23,8 @@
 	import ColorNoteTable from '$stylist/color/component/organism/color-note-table/index.svelte';
 	import ColorVowelTable from '$stylist/color/component/organism/color-vowel-table/index.svelte';
 	import { TOKEN_COLOR_SCALE_STEP } from '$stylist/color/const/array/color-scale-step';
+	import ColorVerse from '$stylist/color/component/molecule/color-verse/index.svelte';
+	import { COLOR_WORK } from '$stylist/color/const/record/color-work';
 	import type { RecipeColorTopic } from '$stylist/color/interface/recipe/color-topic';
 
 	let props: RecipeColorTopic = $props();
@@ -54,5 +56,8 @@
 	{:else if props.topic === 'color-solid'}<ColorSolid />
 	{:else if props.topic === 'color-row'}<ColorRow />
 	{:else if props.topic === 'color-note-table'}<ColorNoteTable />
-	{:else if props.topic === 'color-vowel-table'}<ColorVowelTable />{/if}
+	{:else if props.topic === 'color-vowel-table'}<ColorVowelTable />
+	{:else if props.topic === 'color-verse'}<ColorVerse
+			text={COLOR_WORK['blok-twelve'].text ?? ''}
+		/>{/if}
 </ColorTopic>

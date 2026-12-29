@@ -1,4 +1,5 @@
 import type { ColorKey } from '$stylist/color/type/alias/color-key';
+import type { ColorMode } from '$stylist/color/type/alias/color-mode';
 import type { LocalizedText } from '$stylist/localization/type/object/localized-text';
 
 /** Example of colour music: a verse coloured by its vowels or a melody coloured by its notes. */
@@ -9,6 +10,8 @@ export type ColorWork = {
 	readonly note?: LocalizedText;
 	readonly tempo: number;
 	readonly key?: ColorKey;
+	/** Mode of the key; major when omitted. */
+	readonly mode?: ColorMode;
 	/** Language whose digraphs matter for the colours. */
 	readonly language?: 'de';
 	/** Verse with marked stress. Its melody is made from it when there is no notation. */

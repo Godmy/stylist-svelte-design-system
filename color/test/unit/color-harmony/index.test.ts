@@ -168,8 +168,8 @@ describe('systems and writing', () => {
 	it('places notes in columns', () => {
 		const { notes } = transformNotationToMelody('C4 C4+G4:0.5 -:2');
 		const layout = createMelodyColumns(notes);
-		expect(layout.columns.map((column) => column.start)).toEqual([0, 1, 1.75]);
-		expect([layout.low, layout.high, layout.beats]).toEqual([47, 56, 3.75]);
+		expect(layout.columns.map((column) => column.start)).toEqual([0, 1, 1.5]);
+		expect([layout.low, layout.high, layout.beats]).toEqual([47, 56, 3.5]);
 		expect(createMelodyColumns([]).beats).toBe(0);
 	});
 });

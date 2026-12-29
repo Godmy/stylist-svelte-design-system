@@ -9,6 +9,7 @@
 	import ColorRow from '$stylist/color/component/molecule/color-row/index.svelte';
 	import ColorSolid from '$stylist/color/component/molecule/color-solid/index.svelte';
 	import ColorTranslation from '$stylist/color/component/molecule/color-translation/index.svelte';
+	import ColorVerse from '$stylist/color/component/molecule/color-verse/index.svelte';
 	import ColorCombination from '$stylist/color/component/organism/color-combination/index.svelte';
 	import ColorComposer from '$stylist/color/component/organism/color-composer/index.svelte';
 	import ColorHarmony from '$stylist/color/component/organism/color-harmony/index.svelte';
@@ -80,6 +81,12 @@
 		{#each TOKEN_COLOR_SCRIPT as script (script)}<ColorAlphabet {script} />{/each}
 	</div>
 	<ColorTopic topic="color-vowel-table"><ColorVowelTable /></ColorTopic>
+	<ColorTopic topic="color-verse">
+		<div class="c-color-atlas__stack">
+			<ColorVerse text={COLOR_WORK['blok-twelve'].text ?? ''} />
+			<ColorVerse text={COLOR_WORK['blok-azure'].text ?? ''} view="wave" />
+		</div>
+	</ColorTopic>
 	<h3>{t('works')}</h3>
 	<!-- The translation is ours. -->
 	<ColorTranslation

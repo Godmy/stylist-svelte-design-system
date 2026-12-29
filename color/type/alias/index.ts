@@ -16,6 +16,7 @@ export type { ColorScript } from './color-script';
 export type { ColorTimbre } from './color-timbre';
 export type { ColorTopicKey } from './color-topic';
 export type { ColorTriple } from './color-triple';
+export type { ColorVerseView } from './color-verse-view';
 export type { ColorVowelAuthor } from './color-vowel-author';
 export type { ColorVowelSwatch } from './color-vowel-swatch';
 export type { ElectromagneticBand } from './electromagnetic-band';
