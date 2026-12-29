@@ -278,7 +278,7 @@ flowchart LR
 | modules/global/maplibre            |      2 |            1 |             1 |
 | modules/interaction                |      2 |            1 |             1 |
 | modules/design-system/layout       |      1 |            0 |             1 |
-| modules/business/school            |      1 |            0 |             1 |
+| modules/school            |      1 |            0 |             1 |
 | modules/business/admin             |      1 |            0 |             1 |
 
 Наиболее частые точные адреса: useMessage — 338 declarations, MessageCatalog — 325, useFormat — 76; дополнительно есть package-alias imports. Поэтому resolver/catalog changes требуют проверки соседних доменов. Строковые упоминания, generated re-exports и внешние приложения в эти числа не входят. Полный cycle analysis не выполнялся.

@@ -139,7 +139,7 @@ Dialog управляет show/showModal/close через state, а native close
 | `modules/business/travel`                           |                0 |      56 |     0 |    56 |
 | `modules/global`                                    |                0 |      53 |     0 |    53 |
 | `modules/customer`                                  |                0 |      51 |     0 |    51 |
-| `modules/business/school`                           |                0 |      47 |     0 |    47 |
+| `modules/school`                           |                0 |      47 |     0 |    47 |
 | `modules/design-system/mathml`                      |                3 |      32 |     2 |    37 |
 | `modules/prototype`                                 |                0 |      32 |     0 |    32 |
 | `modules/customer/auth`                             |                2 |      25 |     0 |    27 |
