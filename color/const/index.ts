@@ -86,4 +86,8 @@ export {
 	EYE_PART_POSITION,
 	EYE_SENSITIVITY
 } from './record';
-export { COLOR_BROWN, COLOR_FERMATA_PATH } from './value';
+export {
+	COLOR_BROWN,
+	COLOR_FERMATA_PATH,
+	COLOR_SCORE_SAMPLE
+} from './value';

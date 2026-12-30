@@ -47,7 +47,10 @@ export {
 	resolveToneName,
 	resolveToneNumber
 } from './resolve';
-export { serializeMelodyNames, serializeMelodyNotation } from './serialize';
+export {
+	serializeMelodyNames,
+	serializeMelodyNotation
+} from './serialize';
 export {
 	transformHexToChromaticity,
 	transformHexToOklch,
