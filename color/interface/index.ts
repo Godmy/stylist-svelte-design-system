@@ -23,6 +23,7 @@ export type {
 	RecipeColorMixLaw,
 	RecipeColorMixSubtractive,
 	RecipeColorNoteTable,
+	RecipeColorPlaylist,
 	RecipeColorRow,
 	RecipeColorRules,
 	RecipeColorScale,

@@ -206,7 +206,7 @@
 			{"code":"he","name":"Hebrew","native_name":"עברית","dir":"rtl","fallback":"en","enabled":1,"revision":1},
 			{"code":"hi","name":"Hindi","native_name":"हिन्दी","dir":"ltr","fallback":"en","enabled":1,"revision":1},
 			{"code":"ka","name":"Georgian","native_name":"ქართული","dir":"ltr","fallback":"en","enabled":1,"revision":1},
-			{"code":"ru","name":"Russian","native_name":"русский","dir":"ltr","fallback":"en","enabled":1,"revision":29},
+			{"code":"ru","name":"Russian","native_name":"русский","dir":"ltr","fallback":"en","enabled":1,"revision":30},
 			{"code":"zh","name":"Chinese","native_name":"中文","dir":"ltr","fallback":"en","enabled":1,"revision":1}
 		],
 		"node": [
@@ -1464,6 +1464,9 @@
 			{"id":"color/component/page/color-atlas#title","kind":"text","parent_id":"color/component/page/color-atlas","role":"title","plural":0,"placeholders":"[]","source":"Atlas of color","source_hash":"edf425523187e64d","file":"modules/design-system/color/const/record/color-atlas-message/index.ts","removed_at":null},
 			{"id":"color/component/page/color-atlas#works","kind":"text","parent_id":"color/component/page/color-atlas","role":"title","plural":0,"placeholders":"[]","source":"A translation in the colors of the original","source_hash":"643a1db2bdc7603d","file":"modules/design-system/color/const/record/color-atlas-message/index.ts","removed_at":null},
 			{"id":"color/component/page/color-atlas#writing","kind":"text","parent_id":"color/component/page/color-atlas","role":"title","plural":0,"placeholders":"[]","source":"Letter and color","source_hash":"fb3974cdf48b7692","file":"modules/design-system/color/const/record/color-atlas-message/index.ts","removed_at":null},
+			{"id":"color/component/page/color-playlist","kind":"component","parent_id":null,"role":null,"plural":0,"placeholders":null,"source":null,"source_hash":null,"file":"modules/design-system/color/const/record/color-playlist-message/index.ts","removed_at":null},
+			{"id":"color/component/page/color-playlist#label","kind":"text","parent_id":"color/component/page/color-playlist","role":"aria-label","plural":0,"placeholders":"[]","source":"Color music to choose from","source_hash":"46f616cbad780933","file":"modules/design-system/color/const/record/color-playlist-message/index.ts","removed_at":null},
+			{"id":"color/component/page/color-playlist#pieces","kind":"text","parent_id":"color/component/page/color-playlist","role":"aria-label","plural":0,"placeholders":"[]","source":"Pieces","source_hash":"dd05d0e247c8a1ea","file":"modules/design-system/color/const/record/color-playlist-message/index.ts","removed_at":null},
 			{"id":"color/const/record/color-key-minor-message","kind":"component","parent_id":null,"role":null,"plural":0,"placeholders":null,"source":null,"source_hash":null,"file":"modules/design-system/color/const/record/color-key-minor-message/index.ts","removed_at":null},
 			{"id":"color/const/record/color-key-minor-message#a","kind":"text","parent_id":"color/const/record/color-key-minor-message","role":"value","plural":0,"placeholders":"[]","source":"A minor","source_hash":"c76d73664513e43e","file":"modules/design-system/color/const/record/color-key-minor-message/index.ts","removed_at":null},
 			{"id":"color/const/record/color-key-minor-message#a-flat","kind":"text","parent_id":"color/const/record/color-key-minor-message","role":"value","plural":0,"placeholders":"[]","source":"G-sharp minor","source_hash":"707d78965683303e","file":"modules/design-system/color/const/record/color-key-minor-message/index.ts","removed_at":null},
@@ -6504,6 +6507,8 @@
 			{"node_id":"color/component/page/color-atlas#title","locale":"ru","value":"Атлас цвета","status":"translated","updated_by":"code","updated_at":"2026-12-27T03:13:25.680Z"},
 			{"node_id":"color/component/page/color-atlas#works","locale":"ru","value":"Перевод в цветах оригинала","status":"translated","updated_by":"code","updated_at":"2026-12-27T03:13:25.680Z"},
 			{"node_id":"color/component/page/color-atlas#writing","locale":"ru","value":"Буква и цвет","status":"translated","updated_by":"code","updated_at":"2026-12-27T03:13:25.680Z"},
+			{"node_id":"color/component/page/color-playlist#label","locale":"ru","value":"Цветомузыка на выбор","status":"translated","updated_by":"code","updated_at":"2026-12-30T08:58:54.434Z"},
+			{"node_id":"color/component/page/color-playlist#pieces","locale":"ru","value":"Композиции","status":"translated","updated_by":"code","updated_at":"2026-12-30T08:58:54.434Z"},
 			{"node_id":"color/const/record/color-key-minor-message#a","locale":"ru","value":"Ля минор","status":"translated","updated_by":"code","updated_at":"2026-12-27T03:13:25.680Z"},
 			{"node_id":"color/const/record/color-key-minor-message#a-flat","locale":"ru","value":"Соль-диез минор","status":"translated","updated_by":"code","updated_at":"2026-12-27T03:13:25.680Z"},
 			{"node_id":"color/const/record/color-key-minor-message#b","locale":"ru","value":"Си минор","status":"translated","updated_by":"code","updated_at":"2026-12-27T03:13:25.680Z"},

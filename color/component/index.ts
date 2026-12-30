@@ -46,4 +46,7 @@ export {
 	ColorTopic,
 	ColorVowelTable
 } from './organism';
-export { ColorAtlas } from './page';
+export {
+	ColorAtlas,
+	ColorPlaylist
+} from './page';
