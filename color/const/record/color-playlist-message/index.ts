@@ -5,16 +5,28 @@ export const COLOR_PLAYLIST_MESSAGE = {
 	id: 'color/component/page/color-playlist',
 	role: {
 		label: 'aria-label',
-		pieces: 'aria-label'
+		catalogs: 'aria-label',
+		pieces: 'aria-label',
+		winter: 'action',
+		birthday: 'action',
+		discovery: 'action'
 	},
 	text: {
 		en: {
 			label: 'Color music to choose from',
-			pieces: 'Pieces'
+			catalogs: 'Catalogs',
+			pieces: 'Pieces',
+			winter: 'New Year',
+			birthday: 'Birthday',
+			discovery: 'For discoverers'
 		},
 		ru: {
 			label: 'Цветомузыка на выбор',
-			pieces: 'Композиции'
+			catalogs: 'Каталоги',
+			pieces: 'Композиции',
+			winter: 'Новый год',
+			birthday: 'День рождения',
+			discovery: 'Первооткрывателям'
 		}
 	}
 } as const satisfies MessageCatalog;

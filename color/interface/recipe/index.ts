@@ -11,6 +11,7 @@ export type { RecipeColorDisc } from './color-disc';
 export type { RecipeColorHarmony } from './color-harmony';
 export type { RecipeColorHatch } from './color-hatch';
 export type { RecipeColorImpression } from './color-impression';
+export type { RecipeColorInstruments } from './color-instruments';
 export type { RecipeColorKeyCircle } from './color-key-circle';
 export type { RecipeColorKeyScale } from './color-key-scale';
 export type { RecipeColorKeyTable } from './color-key-table';

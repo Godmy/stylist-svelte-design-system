@@ -11,6 +11,7 @@ export {
 	ColorCircle,
 	ColorDisc,
 	ColorImpression,
+	ColorInstruments,
 	ColorKeyScale,
 	ColorKeyboard,
 	ColorMelody,

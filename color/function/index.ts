@@ -4,6 +4,8 @@ export {
 	createAccidentalShape,
 	createColorMixture,
 	createColorRingSegment,
+	createHallEcho,
+	createInstrumentSound,
 	createMelodyBars,
 	createMelodyColumns,
 	createPrismRay,
@@ -45,7 +47,8 @@ export {
 	resolveToneColor,
 	resolveToneFrequency,
 	resolveToneName,
-	resolveToneNumber
+	resolveToneNumber,
+	resolveVoiceInstruments
 } from './resolve';
 export {
 	serializeMelodyNames,

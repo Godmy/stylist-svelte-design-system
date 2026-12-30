@@ -1,8 +1,11 @@
 /** AREA: STYLIST CODER MODEL -> AUTO-GENERATED */
 export type { ColorAccidental } from './color-accidental';
+export type { ColorCatalog } from './color-catalog';
 export type { ColorCharacterSystem } from './color-character-system';
+export type { ColorEnsemble } from './color-ensemble';
 export type { ColorHarmonyAuthor } from './color-harmony-author';
 export type { ColorImpressionQuality } from './color-impression-quality';
+export type { ColorInstrument } from './color-instrument';
 export type { ColorKey } from './color-key';
 export type { ColorKeyAuthor } from './color-key-author';
 export type { ColorMelodyView } from './color-melody-view';

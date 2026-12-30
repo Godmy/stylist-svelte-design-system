@@ -24,3 +24,4 @@ export { resolveToneColor } from './tone-color';
 export { resolveToneFrequency } from './tone-frequency';
 export { resolveToneName } from './tone-name';
 export { resolveToneNumber } from './tone-number';
+export { resolveVoiceInstruments } from './voice-instruments';

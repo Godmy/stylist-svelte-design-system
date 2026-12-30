@@ -1,6 +1,7 @@
 /** AREA: STYLIST CODER MODEL -> AUTO-GENERATED */
 export type { ColorHarmonyEntry } from './color-harmony-entry';
 export type { ColorHarmonySet } from './color-harmony-set';
+export type { ColorInstrumentVoice } from './color-instrument-voice';
 export type { ColorLightRemark } from './color-light-remark';
 export type { ColorLightRun } from './color-light-run';
 export type { ColorMetre } from './color-metre';

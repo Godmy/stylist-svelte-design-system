@@ -1,10 +1,12 @@
 /** AREA: STYLIST CODER MODEL -> AUTO-GENERATED */
 export { TOKEN_COLOR_ACCIDENTAL } from './color-accidental';
+export { TOKEN_COLOR_CATALOG } from './color-catalog';
 export { TOKEN_COLOR_CHARACTER_SYSTEM } from './color-character-system';
 export { TOKEN_COLOR_CONSOLE } from './color-console';
 export { TOKEN_COLOR_CONSOLE_GRAY } from './color-console-gray';
 export { TOKEN_COLOR_HARMONY_AUTHOR } from './color-harmony-author';
 export { TOKEN_COLOR_IMPRESSION_QUALITY } from './color-impression-quality';
+export { TOKEN_COLOR_INSTRUMENT } from './color-instrument';
 export { TOKEN_COLOR_KEY } from './color-key';
 export { TOKEN_COLOR_KEY_AUTHOR } from './color-key-author';
 export { TOKEN_COLOR_MELODY_VIEW } from './color-melody-view';

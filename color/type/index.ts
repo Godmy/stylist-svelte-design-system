@@ -1,9 +1,12 @@
 /** AREA: STYLIST CODER MODEL -> AUTO-GENERATED */
 export type {
 	ColorAccidental,
+	ColorCatalog,
 	ColorCharacterSystem,
+	ColorEnsemble,
 	ColorHarmonyAuthor,
 	ColorImpressionQuality,
+	ColorInstrument,
 	ColorKey,
 	ColorKeyAuthor,
 	ColorMelodyView,
@@ -26,6 +29,7 @@ export type {
 export type {
 	ColorHarmonyEntry,
 	ColorHarmonySet,
+	ColorInstrumentVoice,
 	ColorLightRemark,
 	ColorLightRun,
 	ColorMetre,

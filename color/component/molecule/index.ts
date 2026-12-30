@@ -6,6 +6,7 @@ export { ColorChord } from './color-chord/index';
 export { ColorCircle } from './color-circle/index';
 export { ColorDisc } from './color-disc/index';
 export { ColorImpression } from './color-impression/index';
+export { ColorInstruments } from './color-instruments/index';
 export { ColorKeyScale } from './color-key-scale/index';
 export { ColorKeyboard } from './color-keyboard/index';
 export { ColorMelody } from './color-melody/index';

@@ -12,6 +12,7 @@ export type {
 	RecipeColorHarmony,
 	RecipeColorHatch,
 	RecipeColorImpression,
+	RecipeColorInstruments,
 	RecipeColorKeyCircle,
 	RecipeColorKeyScale,
 	RecipeColorKeyTable,
