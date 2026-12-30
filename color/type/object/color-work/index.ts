@@ -1,3 +1,4 @@
+import type { ColorEnsemble } from '$stylist/color/type/alias/color-ensemble';
 import type { ColorKey } from '$stylist/color/type/alias/color-key';
 import type { ColorMode } from '$stylist/color/type/alias/color-mode';
 import type { LocalizedText } from '$stylist/localization/type/object/localized-text';
@@ -17,4 +18,6 @@ export type ColorWork = {
 	/** Verse with marked stress. Its melody is made from it when there is no notation. */
 	readonly text?: string;
 	readonly notation?: string;
+	/** Instruments the voices are written for. */
+	readonly instruments?: ColorEnsemble;
 };

@@ -5,10 +5,12 @@ import { resolveKeyScale } from '$stylist/color/function/resolve/key-scale';
 import { createScoreSlices } from '$stylist/color/function/create/score-slices';
 import { resolveNoteLayers } from '$stylist/color/function/resolve/note-layers';
 import { resolveScoreLayers } from '$stylist/color/function/resolve/score-layers';
+import { resolveVoiceInstruments } from '$stylist/color/function/resolve/voice-instruments';
 import { serializeMelodyNotation } from '$stylist/color/function/serialize/melody-notation';
 import { transformNotationToMelody } from '$stylist/color/function/transform/notation-to-melody';
 import { transformTextToMelody } from '$stylist/color/function/transform/text-to-melody';
 import type { RecipeColorComposer } from '$stylist/color/interface/recipe/color-composer';
+import type { ColorInstrument } from '$stylist/color/type/alias/color-instrument';
 import type { ColorNote } from '$stylist/color/type/object/color-note';
 import type { ColorTone } from '$stylist/color/type/object/color-tone';
 
@@ -57,6 +59,7 @@ export function createColorComposerState(getProps: () => RecipeColorComposer) {
 			? notes.slice(0, active[0]).filter((note) => note.tone).length
 			: undefined
 	);
+	const instrumentsOf = (index: number) => resolveVoiceInstruments(props.instruments ?? [], index);
 	const stop = () => {
 		player.stop();
 		active = undefined;
@@ -219,8 +222,13 @@ export function createColorComposerState(getProps: () => RecipeColorComposer) {
 					active = next;
 					light(next);
 				},
-				props.timbre
+				props.timbre,
+				instrumentsOf
 			);
+		},
+		/** Lets an instrument be heard; during the melody it is heard in the melody. */
+		preview(instrument: ColorInstrument) {
+			if (!active) player.sound(notes[0]?.tone ?? { step: 'violet', octave: 4 }, 1, [instrument]);
 		},
 		/** Notation made from the verse. */
 		compose() {
@@ -258,14 +266,15 @@ export function createColorComposerState(getProps: () => RecipeColorComposer) {
 						),
 					tempo: item.tempo,
 					key: item.key ?? ('' as const),
-					mode: item.mode ?? ('major' as const)
+					mode: item.mode ?? ('major' as const),
+					instruments: item.instruments
 				}
 			);
 		},
 		/** Notation with one more note, chord tone or, without a tone, rest; the tone sounds at once. */
 		append(tone?: ColorTone) {
 			stop();
-			if (tone) player.sound(tone);
+			if (tone) player.sound(tone, 0.4, instrumentsOf(chosen));
 			const last = row.at(-1);
 			if (tone && stacking && last?.tone) {
 				const tones = [last.tone, ...(last.chord ?? [])];

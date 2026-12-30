@@ -34,6 +34,7 @@ export function createScoreSounds(
 				return [
 					{
 						tone,
+						voice,
 						slice: from,
 						length: slices[to].time + slices[to].length - slices[from].time,
 						crowd: Math.max(...crowds.slice(from, to + 1)),

@@ -1,4 +1,5 @@
 import type { HTMLAttributes } from 'svelte/elements';
+import type { ColorEnsemble } from '$stylist/color/type/alias/color-ensemble';
 import type { ColorKey } from '$stylist/color/type/alias/color-key';
 import type { ColorMelodyView } from '$stylist/color/type/alias/color-melody-view';
 import type { ColorMode } from '$stylist/color/type/alias/color-mode';
@@ -25,8 +26,12 @@ export interface RecipeColorComposer extends ComputeIntersectAll<[HTMLAttributes
 	author?: ColorNoteAuthor;
 	/** How Yuryev's scale colours octaves. Bindable. */
 	octaves?: ColorOctaveSystem;
-	/** Course of light and sound inside a note. Bindable. */
+	/** Course of light, and of a plain tone, inside a note. Bindable. */
 	timbre?: ColorTimbre;
+	/** Instruments of every voice; the timbre changes the sound of the plain tone only. Bindable. */
+	instruments?: ColorEnsemble;
+	/** Instruments the piece was written for. */
+	suggested?: ColorEnsemble;
 	/** How the melody is written. Bindable. */
 	view?: ColorMelodyView;
 }

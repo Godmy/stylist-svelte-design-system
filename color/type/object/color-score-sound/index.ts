@@ -4,6 +4,8 @@ import type { ColorTone } from '$stylist/color/type/object/color-tone';
 /** One tone from its beginning to its end; tied notes are one sound. */
 export type ColorScoreSound = {
 	readonly tone: ColorTone;
+	/** Index of the voice it belongs to. */
+	readonly voice: number;
 	/** Index of the slice in which it begins. */
 	readonly slice: number;
 	/** Duration in beats with the fermatas. */

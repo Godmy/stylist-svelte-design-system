@@ -1,4 +1,5 @@
 <script lang="ts">
+	import ColorInstruments from '$stylist/color/component/molecule/color-instruments/index.svelte';
 	import ColorKeyboard from '$stylist/color/component/molecule/color-keyboard/index.svelte';
 	import ColorMelody from '$stylist/color/component/molecule/color-melody/index.svelte';
 	import ColorSignScore from '$stylist/color/component/molecule/color-sign-score/index.svelte';
@@ -30,6 +31,8 @@
 		author = $bindable('yuryev'),
 		octaves = $bindable('saturation'),
 		timbre = $bindable('steady'),
+		instruments = $bindable([['tone']]),
+		suggested,
 		view = $bindable('strip'),
 		works,
 		class: className,
@@ -45,6 +48,7 @@
 		author,
 		octaves,
 		timbre,
+		instruments,
 		works
 	}));
 	const locale = useLocale();
@@ -121,7 +125,10 @@
 			<select
 				onchange={(event) => {
 					const chosen = state.open(event.currentTarget.value);
-					if (chosen) ({ text, notation, tempo, key, mode } = chosen);
+					if (!chosen) return;
+					({ text, notation, tempo, key, mode } = chosen);
+					suggested = chosen.instruments;
+					if (suggested) instruments = suggested;
 				}}
 			>
 				<option value="">{t('none')}</option>
@@ -163,6 +170,13 @@
 			</select>
 		</label>
 	</div>
+
+	<ColorInstruments
+		bind:instruments
+		voices={state.voices.length}
+		{suggested}
+		oninstrument={(instrument) => state.preview(instrument)}
+	/>
 
 	{#if state.work}
 		<p class="c-color-composer__hint">
